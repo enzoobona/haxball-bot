@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { SWRResponse } from 'swr';
 
 import SaveButton from '@components/buttons/save';
+import ProfileMultiSelect from '@components/forms/profile_multi_select';
 import { assert_not_none } from '@components/utils/assert';
 import { Club, Tournament, TournamentsResponse } from '@openapi';
 import { getBaseApiUrl, getClubs } from '@services/adapter';
@@ -55,6 +56,7 @@ function GeneralTournamentForm({
       auto_assign_courts: true,
       duration_minutes: 10,
       margin_minutes: 5,
+      profile_ids: [] as string[],
     },
 
     validate: {
@@ -81,6 +83,7 @@ function GeneralTournamentForm({
           values.start_time,
           values.duration_minutes,
           values.margin_minutes,
+          values.profile_ids.map((id) => parseInt(id, 10)),
         );
         await swrTournamentsResponse.mutate();
         setOpened(false);
@@ -148,6 +151,10 @@ function GeneralTournamentForm({
           />
         </Grid.Col>
       </Grid>
+
+      <div style={{ marginTop: 16 }}>
+        <ProfileMultiSelect {...form.getInputProps('profile_ids')} />
+      </div>
 
       <Checkbox
         mt="md"

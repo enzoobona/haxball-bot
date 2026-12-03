@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from heliclockter import datetime_utc
 
 from bracket.config import config
@@ -16,6 +18,7 @@ from bracket.models.db.profile import (
     ProfileStats,
     ProfileTournamentStats,
 )
+from bracket.schema import player_profiles
 from bracket.utils.id_types import PlayerProfileId, TournamentId, UserId
 
 
@@ -75,16 +78,35 @@ async def sql_rename_profile(profile_id: PlayerProfileId, name: str) -> PlayerPr
     return PlayerProfile.model_validate(dict(result._mapping))
 
 
-async def sql_search_profiles(search: str | None, limit: int) -> list[PlayerProfilePublic]:
-    where = ""
+async def sql_search_profiles(
+    search: str | None, limit: int, exclude_tournament_id: TournamentId | None = None
+) -> list[PlayerProfilePublic]:
+    """Busca jugadores con cuenta por nombre.
+
+    Con `exclude_tournament_id` deja afuera a los que ya tienen una fila en ese torneo, para que
+    el organizador solo vea a quienes todavia puede sumar.
+    """
+    conditions: list[str] = []
     values: dict[str, str | int] = {"limit": limit}
 
     if search:
         escaped = (
             normalize_player_name(search).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         )
-        where = "WHERE name_key LIKE :pattern"
+        conditions.append("name_key LIKE :pattern")
         values["pattern"] = f"%{escaped}%"
+
+    if exclude_tournament_id is not None:
+        conditions.append(
+            """NOT EXISTS (
+                SELECT 1 FROM players AS pl
+                WHERE pl.profile_id = player_profiles.id
+                AND pl.tournament_id = :exclude_tournament_id
+            )"""
+        )
+        values["exclude_tournament_id"] = exclude_tournament_id
+
+    where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
 
     result = await database.fetch_all(
         query=f"""
@@ -97,6 +119,21 @@ async def sql_search_profiles(search: str | None, limit: int) -> list[PlayerProf
         values=values,
     )
     return [PlayerProfilePublic.model_validate(dict(row._mapping)) for row in result]
+
+
+async def sql_get_profiles_by_ids(profile_ids: Sequence[PlayerProfileId]) -> list[PlayerProfile]:
+    """Los perfiles que existen de la lista, en el mismo orden en que se pidieron."""
+    unique_ids = list(dict.fromkeys(profile_ids))
+    if not unique_ids:
+        return []
+
+    result = await database.fetch_all(
+        query=player_profiles.select().where(player_profiles.c.id.in_(unique_ids))
+    )
+    by_id = {
+        row._mapping["id"]: PlayerProfile.model_validate(dict(row._mapping)) for row in result
+    }
+    return [by_id[profile_id] for profile_id in unique_ids if profile_id in by_id]
 
 
 # ---------------------------------------------------------------------------

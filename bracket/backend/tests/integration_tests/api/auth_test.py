@@ -6,11 +6,11 @@ import jwt
 import pytest
 
 from bracket.config import config
-from bracket.models.db.account import UserAccountType
+from bracket.models.db.account import UserAccountType, UserRole
 from bracket.utils.dummy_records import DUMMY_CLUB, DUMMY_TOURNAMENT
 from bracket.utils.http import HTTPMethod
 from bracket.utils.types import JsonDict
-from tests.integration_tests.api.shared import send_auth_request, send_request
+from tests.integration_tests.api.shared import send_request
 from tests.integration_tests.mocks import MOCK_NOW, get_mock_token, get_mock_user
 from tests.integration_tests.models import AuthContext
 from tests.integration_tests.sql import inserted_club, inserted_tournament, inserted_user
@@ -71,6 +71,7 @@ async def test_auth_on_protected_endpoint(startup_and_shutdown_uvicorn_server: N
                 "name": user_inserted.name,
                 "created": "2000-01-01T00:00:00Z",
                 "account_type": UserAccountType.REGULAR.value,
+                "role": UserRole.ADMIN.value,
             }
         }
 
@@ -87,15 +88,24 @@ async def test_invalid_token(startup_and_shutdown_uvicorn_server: None) -> None:
 async def test_not_authenticated_for_tournament(
     startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
 ) -> None:
-    async with inserted_club(DUMMY_CLUB) as club_inserted:
-        async with inserted_tournament(
-            DUMMY_TOURNAMENT.model_copy(
-                update={"club_id": club_inserted.id, "dashboard_endpoint": "some-slug"}
-            )
-        ) as tournament_inserted:
-            response = JsonDict(
-                await send_auth_request(
-                    HTTPMethod.GET, f"tournaments/{tournament_inserted.id}/players", auth_context
+    # El usuario de `auth_context` es administrador de la instalacion y ve todos los torneos. Para
+    # probar el acceso a un torneo ajeno hace falta un administrador que no sea global: una cuenta
+    # demo solo administra su propio club.
+    other_admin = get_mock_user().model_copy(update={"account_type": UserAccountType.DEMO})
+    headers = {"Authorization": f"Bearer {get_mock_token(other_admin.email)}"}
+
+    async with inserted_user(other_admin):
+        async with inserted_club(DUMMY_CLUB) as club_inserted:
+            async with inserted_tournament(
+                DUMMY_TOURNAMENT.model_copy(
+                    update={"club_id": club_inserted.id, "dashboard_endpoint": "some-slug"}
                 )
-            )
+            ) as tournament_inserted:
+                response = JsonDict(
+                    await send_request(
+                        HTTPMethod.GET,
+                        f"tournaments/{tournament_inserted.id}/players",
+                        headers=headers,
+                    )
+                )
     assert response == {"detail": "Could not validate credentials"}

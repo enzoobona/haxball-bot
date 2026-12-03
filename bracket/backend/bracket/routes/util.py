@@ -3,18 +3,28 @@ from starlette import status
 
 from bracket.database import database
 from bracket.models.db.match import Match
+from bracket.models.db.profile import PlayerProfile
 from bracket.models.db.round import Round
 from bracket.models.db.team import FullTeamWithPlayers, Team
 from bracket.models.db.tournament import Tournament, TournamentStatus
 from bracket.models.db.util import RoundWithMatches, StageItemWithRounds, StageWithStageItems
 from bracket.schema import matches, rounds, teams
+from bracket.sql.profiles import sql_get_profiles_by_ids
 from bracket.sql.rounds import get_round_by_id
 from bracket.sql.stage_items import get_stage_item
 from bracket.sql.stages import get_full_tournament_details
 from bracket.sql.teams import get_teams_with_members
 from bracket.sql.tournaments import sql_get_tournament
 from bracket.utils.db import fetch_one_parsed
-from bracket.utils.id_types import MatchId, RoundId, StageId, StageItemId, TeamId, TournamentId
+from bracket.utils.id_types import (
+    MatchId,
+    PlayerProfileId,
+    RoundId,
+    StageId,
+    StageItemId,
+    TeamId,
+    TournamentId,
+)
 
 
 async def round_dependency(tournament_id: TournamentId, round_id: RoundId) -> Round:
@@ -117,3 +127,16 @@ async def disallow_archived_tournament(tournament_id: TournamentId) -> Tournamen
         )
 
     return tournament
+
+
+async def get_profiles_or_404(profile_ids: list[PlayerProfileId]) -> list[PlayerProfile]:
+    """Carga los jugadores con cuenta elegidos; si alguno no existe, no se hace nada."""
+    profiles = await sql_get_profiles_by_ids(profile_ids)
+
+    if len(profiles) != len(set(profile_ids)):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No se encontró alguno de los jugadores con cuenta elegidos",
+        )
+
+    return profiles

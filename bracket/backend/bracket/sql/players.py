@@ -4,7 +4,14 @@ from heliclockter import datetime_utc
 
 from bracket.database import database
 from bracket.logic.ranking.statistics import START_ELO
-from bracket.models.db.player import Player, PlayerBody, PlayerToInsert, PlayerWithProfile
+from bracket.logic.tournament_profiles import ProfilesPlan
+from bracket.models.db.player import (
+    Player,
+    PlayerBody,
+    PlayersFromProfilesResult,
+    PlayerToInsert,
+    PlayerWithProfile,
+)
 from bracket.schema import players
 from bracket.sql.profiles import sql_find_profile_id_for_new_player
 from bracket.utils.id_types import PlayerId, PlayerProfileId, TournamentId
@@ -121,3 +128,61 @@ async def sql_set_player_profile(
         """,
         values={"profile_id": profile_id, "player_id": player_id, "tournament_id": tournament_id},
     )
+
+
+async def sql_add_profiles_to_tournament(
+    tournament_id: TournamentId, plan: ProfilesPlan, *, active: bool = True
+) -> PlayersFromProfilesResult:
+    """Aplica el plan de `plan_profiles_for_tournament`, todo o nada.
+
+    Las filas nuevas nacen vinculadas al perfil y con su nombre. Si dos pedidos se cruzan, el
+    indice unico (torneo, perfil) evita el duplicado: esa fila simplemente no se cuenta como
+    agregada.
+    """
+    added = 0
+    linked = 0
+
+    async with database.transaction():
+        for player_id, profile in plan.to_link:
+            updated = await database.fetch_val(
+                query="""
+                    UPDATE players
+                    SET profile_id = :profile_id
+                    WHERE id = :player_id
+                    AND tournament_id = :tournament_id
+                    AND profile_id IS NULL
+                    RETURNING id
+                """,
+                values={
+                    "profile_id": profile.id,
+                    "player_id": player_id,
+                    "tournament_id": tournament_id,
+                },
+            )
+            linked += int(updated is not None)
+
+        for profile in plan.to_insert:
+            inserted = await database.fetch_val(
+                query="""
+                    INSERT INTO players (
+                        name, active, tournament_id, elo_score, swiss_score, profile_id
+                    )
+                    VALUES (
+                        :name, :active, :tournament_id, :elo_score, :swiss_score, :profile_id
+                    )
+                    ON CONFLICT (tournament_id, profile_id) WHERE profile_id IS NOT NULL
+                    DO NOTHING
+                    RETURNING id
+                """,
+                values={
+                    "name": profile.name,
+                    "active": active,
+                    "tournament_id": tournament_id,
+                    "elo_score": float(START_ELO),
+                    "swiss_score": 0.0,
+                    "profile_id": profile.id,
+                },
+            )
+            added += int(inserted is not None)
+
+    return PlayersFromProfilesResult(added=added, linked=linked, skipped=len(plan.skipped))

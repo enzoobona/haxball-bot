@@ -417,5 +417,11 @@
     "create_account_player_description": "Create your account to see your stats across all tournaments and have the bot recognize you in the rooms.",
     "player_cancel": "Cancel",
     "player_copy": "Copy",
-    "player_copied": "Copied"
+    "player_copied": "Copied",
+    "registered_players_title": "Registered",
+    "registered_players_label": "Registered players",
+    "registered_players_description": "They join the tournament under their name and their stats add up on their profile.",
+    "registered_players_placeholder": "Search by name",
+    "registered_players_nothing_found": "No registered players to show",
+    "registered_players_validation": "Pick at least one player"
 }

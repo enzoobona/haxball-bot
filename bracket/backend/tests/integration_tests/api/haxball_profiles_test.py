@@ -301,3 +301,172 @@ async def test_new_player_row_is_linked_to_existing_profile(
 
         await database.execute(players.delete().where(players.c.id == row["id"]))
 
+
+async def _create_profile(headers: dict[str, str], name: str) -> int:
+    response = await send_request(
+        HTTPMethod.POST, "haxball/me/profile", json={"name": name}, headers=headers
+    )
+    return int(response["data"]["profile"]["id"])
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_add_registered_players_to_tournament(
+    startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
+) -> None:
+    tournament_id = auth_context.tournament.id
+
+    async with player_context() as (_, headers):
+        profile_id = await _create_profile(headers, "Registrado Uno")
+
+        # Aparece como opcion para el organizador...
+        options = await send_auth_request(
+            HTTPMethod.GET,
+            f"haxball/profiles?search=registrado uno&exclude_tournament_id={tournament_id}",
+            auth_context,
+        )
+        assert [option["id"] for option in options["data"]] == [profile_id]
+
+        # ...se suma al torneo con su nombre y vinculado a su perfil...
+        response = await send_tournament_request(
+            HTTPMethod.POST,
+            "players_from_profiles",
+            auth_context,
+            json={"profile_ids": [profile_id], "active": True},
+        )
+        assert response["data"] == {"added": 1, "linked": 0, "skipped": 0}
+
+        rows = await database.fetch_all(
+            players.select().where(
+                (players.c.tournament_id == tournament_id) & (players.c.profile_id == profile_id)
+            )
+        )
+        assert [row["name"] for row in rows] == ["Registrado Uno"]
+
+        # ...y ya no se ofrece de nuevo ni se duplica al repetir el pedido.
+        options = await send_auth_request(
+            HTTPMethod.GET,
+            f"haxball/profiles?search=registrado uno&exclude_tournament_id={tournament_id}",
+            auth_context,
+        )
+        assert options["data"] == []
+
+        again = await send_tournament_request(
+            HTTPMethod.POST,
+            "players_from_profiles",
+            auth_context,
+            json={"profile_ids": [profile_id]},
+        )
+        assert again["data"] == {"added": 0, "linked": 0, "skipped": 1}
+
+        await database.execute(players.delete().where(players.c.profile_id == profile_id))
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_add_registered_player_links_existing_manual_row(
+    startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
+) -> None:
+    tournament_id = auth_context.tournament.id
+
+    async with player_context() as (_, headers):
+        await send_tournament_request(
+            HTTPMethod.POST, "players", auth_context, json={"name": "Cargado Antes", "active": True}
+        )
+        # El nombre del perfil coincide con la fila manual, asi que se vincula sin duplicar.
+        profile_id = await _create_profile(headers, "cargado antes")
+        await database.execute(
+            players.update()
+            .where(players.c.tournament_id == tournament_id)
+            .values(profile_id=None)
+        )
+
+        response = await send_tournament_request(
+            HTTPMethod.POST,
+            "players_from_profiles",
+            auth_context,
+            json={"profile_ids": [profile_id]},
+        )
+        assert response["data"] == {"added": 0, "linked": 1, "skipped": 0}
+
+        rows = await database.fetch_all(
+            players.select().where(players.c.profile_id == profile_id)
+        )
+        assert len(rows) == 1
+
+        await database.execute(
+            players.delete().where(players.c.name == "Cargado Antes")
+        )
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_add_unknown_profile_is_rejected(
+    startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
+) -> None:
+    response = await send_tournament_request(
+        HTTPMethod.POST,
+        "players_from_profiles",
+        auth_context,
+        json={"profile_ids": [987654321]},
+    )
+    assert "detail" in response
+
+
+@pytest.mark.asyncio(loop_scope="session")
+async def test_create_tournament_with_registered_players(
+    startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
+) -> None:
+    async with player_context() as (_, headers):
+        profile_id = await _create_profile(headers, "Para Torneo Nuevo")
+
+        response = await send_auth_request(
+            HTTPMethod.POST,
+            "tournaments",
+            auth_context,
+            json={
+                "name": "Torneo con registrados",
+                "club_id": auth_context.club.id,
+                "dashboard_public": True,
+                "players_can_be_in_multiple_teams": False,
+                "auto_assign_courts": True,
+                "start_time": DUMMY_MOCK_TIME.isoformat(),
+                "duration_minutes": 10,
+                "margin_minutes": 5,
+                "profile_ids": [profile_id],
+            },
+        )
+        assert response == SUCCESS_RESPONSE
+
+        rows = await database.fetch_all(
+            players.select().where(players.c.profile_id == profile_id)
+        )
+        assert [row["name"] for row in rows] == ["Para Torneo Nuevo"]
+
+        # Un perfil inexistente frena la creacion: no queda un torneo a medias.
+        failed = await send_auth_request(
+            HTTPMethod.POST,
+            "tournaments",
+            auth_context,
+            json={
+                "name": "Torneo que no se crea",
+                "club_id": auth_context.club.id,
+                "dashboard_public": True,
+                "players_can_be_in_multiple_teams": False,
+                "auto_assign_courts": True,
+                "start_time": DUMMY_MOCK_TIME.isoformat(),
+                "duration_minutes": 10,
+                "margin_minutes": 5,
+                "profile_ids": [987654321],
+            },
+        )
+        assert "detail" in failed
+        assert (
+            await database.fetch_val(
+                "SELECT count(*) FROM tournaments WHERE name = 'Torneo que no se crea'"
+            )
+            == 0
+        )
+
+        await database.execute(players.delete().where(players.c.profile_id == profile_id))
+        created = "(SELECT id FROM tournaments WHERE name = 'Torneo con registrados')"
+        await database.execute(f"DELETE FROM players WHERE tournament_id IN {created}")
+        await database.execute(f"DELETE FROM rankings WHERE tournament_id IN {created}")
+        await database.execute("DELETE FROM tournaments WHERE name = 'Torneo con registrados'")

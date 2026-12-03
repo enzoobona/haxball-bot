@@ -11,6 +11,7 @@ export async function createTournament(
   start_time: Dayjs,
   duration_minutes: number,
   margin_minutes: number,
+  profile_ids: number[] = [],
 ) {
   return createAxios()
     .post('tournaments', {
@@ -23,6 +24,7 @@ export async function createTournament(
       start_time,
       duration_minutes,
       margin_minutes,
+      profile_ids,
     })
     .catch((response: any) => handleRequestError(response));
 }

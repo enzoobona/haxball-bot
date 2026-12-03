@@ -4,11 +4,13 @@ from starlette import status
 from bracket.config import config
 from bracket.database import database
 from bracket.logic.subscriptions import check_requirement
+from bracket.logic.tournament_profiles import plan_profiles_for_tournament
 from bracket.models.db.player import (
     Player,
     PlayerBody,
     PlayerMultiBody,
     PlayerProfileLinkBody,
+    PlayersFromProfilesBody,
     PlayerStatsBody,
 )
 from bracket.models.db.tournament import Tournament
@@ -16,17 +18,19 @@ from bracket.models.db.user import UserPublic
 from bracket.routes.auth import user_authenticated_for_tournament
 from bracket.routes.models import (
     PaginatedPlayers,
+    PlayersFromProfilesResponse,
     PlayersResponse,
     SinglePlayerResponse,
     SuccessResponse,
 )
-from bracket.routes.util import disallow_archived_tournament
+from bracket.routes.util import disallow_archived_tournament, get_profiles_or_404
 from bracket.schema import players
 from bracket.sql.players import (
     get_all_players_in_tournament,
     get_player_by_id,
     get_player_count,
     insert_player,
+    sql_add_profiles_to_tournament,
     sql_delete_player,
     sql_set_player_profile,
 )
@@ -195,3 +199,33 @@ async def create_multiple_players(
         await insert_player(PlayerBody(name=player_name, active=player_body.active), tournament_id)
 
     return SuccessResponse()
+
+
+@router.post(
+    "/tournaments/{tournament_id}/players_from_profiles",
+    response_model=PlayersFromProfilesResponse,
+)
+async def create_players_from_profiles(
+    player_body: PlayersFromProfilesBody,
+    tournament_id: TournamentId,
+    user: UserPublic = Depends(user_authenticated_for_tournament),
+    _: Tournament = Depends(disallow_archived_tournament),
+) -> PlayersFromProfilesResponse:
+    """Suma al torneo a jugadores con cuenta elegidos de la lista de registrados.
+
+    Cada uno entra con su nombre y ya vinculado a su perfil (sus estadisticas se acumulan ahi).
+    Los que ya estaban se saltean, y una fila cargada a mano con el mismo nombre se vincula en
+    vez de duplicarse.
+    """
+    profiles = await get_profiles_or_404(player_body.profile_ids)
+    existing_players = await get_all_players_in_tournament(tournament_id)
+
+    plan = plan_profiles_for_tournament(existing_players, profiles)
+    check_requirement(existing_players, user, "max_players", additions=len(plan.to_insert))
+
+    with check_unique_constraint_violation({UniqueIndex.ix_players_tournament_profile}):
+        result = await sql_add_profiles_to_tournament(
+            tournament_id, plan, active=player_body.active
+        )
+
+    return PlayersFromProfilesResponse(data=result)

@@ -417,5 +417,11 @@
     "create_account_player_description": "Creá tu cuenta para ver tus estadísticas de todos los torneos y que el bot te reconozca en las salas.",
     "player_cancel": "Cancelar",
     "player_copy": "Copiar",
-    "player_copied": "Copiado"
+    "player_copied": "Copiado",
+    "registered_players_title": "Registrados",
+    "registered_players_label": "Jugadores registrados",
+    "registered_players_description": "Entran al torneo con su nombre y sus estadísticas se acumulan en su perfil.",
+    "registered_players_placeholder": "Buscar por nombre",
+    "registered_players_nothing_found": "No hay jugadores registrados para mostrar",
+    "registered_players_validation": "Elegí al menos un jugador"
 }

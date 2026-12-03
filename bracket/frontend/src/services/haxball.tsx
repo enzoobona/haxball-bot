@@ -81,10 +81,22 @@ export async function deleteMyIdentity(identity_id: number) {
     .catch((response: any) => handleRequestError(response));
 }
 
-/** Para que el organizador vincule a mano una fila de jugador con un jugador con cuenta. */
-export async function searchProfiles(search: string): Promise<PlayerProfilePublic[]> {
+/**
+ * Jugadores registrados, para ofrecerlos al armar un torneo o vincular una fila a mano.
+ * Con `excludeTournamentId` salen solo los que todavía no están en ese torneo.
+ */
+export async function searchProfiles(
+  search: string,
+  excludeTournamentId?: number,
+): Promise<PlayerProfilePublic[]> {
   const response = await createAxios()
-    .get('haxball/profiles', { params: { search: search || undefined, limit: 20 } })
+    .get('haxball/profiles', {
+      params: {
+        search: search || undefined,
+        limit: 30,
+        exclude_tournament_id: excludeTournamentId,
+      },
+    })
     .catch((error: any) => handleRequestError(error));
 
   return response != null ? (response.data.data as PlayerProfilePublic[]) : [];

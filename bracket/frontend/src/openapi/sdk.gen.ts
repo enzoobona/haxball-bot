@@ -11,197 +11,238 @@ import {
 } from './client';
 import { client } from './client.gen';
 import type {
-  ActivateNextStageApiTournamentsTournamentIdStagesActivatePostData,
-  ActivateNextStageApiTournamentsTournamentIdStagesActivatePostErrors,
-  ActivateNextStageApiTournamentsTournamentIdStagesActivatePostResponses,
-  ChangeStatusApiTournamentsTournamentIdChangeStatusPostData,
-  ChangeStatusApiTournamentsTournamentIdChangeStatusPostErrors,
-  ChangeStatusApiTournamentsTournamentIdChangeStatusPostResponses,
-  CreateCourtApiTournamentsTournamentIdCourtsPostData,
-  CreateCourtApiTournamentsTournamentIdCourtsPostErrors,
-  CreateCourtApiTournamentsTournamentIdCourtsPostResponses,
-  CreateMatchApiTournamentsTournamentIdMatchesPostData,
-  CreateMatchApiTournamentsTournamentIdMatchesPostErrors,
-  CreateMatchApiTournamentsTournamentIdMatchesPostResponses,
-  CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostData,
-  CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostErrors,
-  CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostResponses,
-  CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostData,
-  CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostErrors,
-  CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostResponses,
-  CreateNewClubApiClubsPostData,
-  CreateNewClubApiClubsPostErrors,
-  CreateNewClubApiClubsPostResponses,
-  CreateRankingApiTournamentsTournamentIdRankingsPostData,
-  CreateRankingApiTournamentsTournamentIdRankingsPostErrors,
-  CreateRankingApiTournamentsTournamentIdRankingsPostResponses,
-  CreateRoundApiTournamentsTournamentIdRoundsPostData,
-  CreateRoundApiTournamentsTournamentIdRoundsPostErrors,
-  CreateRoundApiTournamentsTournamentIdRoundsPostResponses,
-  CreateSinglePlayerApiTournamentsTournamentIdPlayersPostData,
-  CreateSinglePlayerApiTournamentsTournamentIdPlayersPostErrors,
-  CreateSinglePlayerApiTournamentsTournamentIdPlayersPostResponses,
-  CreateStageApiTournamentsTournamentIdStagesPostData,
-  CreateStageApiTournamentsTournamentIdStagesPostErrors,
-  CreateStageApiTournamentsTournamentIdStagesPostResponses,
-  CreateStageItemApiTournamentsTournamentIdStageItemsPostData,
-  CreateStageItemApiTournamentsTournamentIdStageItemsPostErrors,
-  CreateStageItemApiTournamentsTournamentIdStageItemsPostResponses,
-  CreateTeamApiTournamentsTournamentIdTeamsPostData,
-  CreateTeamApiTournamentsTournamentIdTeamsPostErrors,
-  CreateTeamApiTournamentsTournamentIdTeamsPostResponses,
-  CreateTournamentApiTournamentsPostData,
-  CreateTournamentApiTournamentsPostErrors,
-  CreateTournamentApiTournamentsPostResponses,
-  DeleteClubApiClubsClubIdDeleteData,
-  DeleteClubApiClubsClubIdDeleteErrors,
-  DeleteClubApiClubsClubIdDeleteResponses,
-  DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteData,
-  DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteErrors,
-  DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteResponses,
-  DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteData,
-  DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteErrors,
-  DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteResponses,
-  DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteData,
-  DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
-  DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
-  DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteData,
-  DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteErrors,
-  DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteResponses,
-  DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteData,
-  DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteErrors,
-  DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteResponses,
-  DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteData,
-  DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteErrors,
-  DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteResponses,
-  DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteData,
-  DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
-  DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
-  DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteData,
-  DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteErrors,
-  DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteResponses,
-  DeleteTournamentApiTournamentsTournamentIdDeleteData,
-  DeleteTournamentApiTournamentsTournamentIdDeleteErrors,
-  DeleteTournamentApiTournamentsTournamentIdDeleteResponses,
-  FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostData,
-  FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
-  FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
-  FrontendFullPathGetData,
-  FrontendFullPathGetErrors,
-  FrontendFullPathGetResponses,
-  GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetData,
-  GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetErrors,
-  GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetResponses,
-  GetClubsApiClubsGetData,
-  GetClubsApiClubsGetResponses,
-  GetCourtsApiTournamentsTournamentIdCourtsGetData,
-  GetCourtsApiTournamentsTournamentIdCourtsGetErrors,
-  GetCourtsApiTournamentsTournamentIdCourtsGetResponses,
-  GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
-  GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
-  GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
-  GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetData,
-  GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetErrors,
-  GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetResponses,
-  GetMeApiUsersUserIdGetData,
-  GetMeApiUsersUserIdGetErrors,
-  GetMeApiUsersUserIdGetResponses,
-  GetMetricsApiMetricsGetData,
-  GetMetricsApiMetricsGetResponses,
-  GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetData,
-  GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetErrors,
-  GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetResponses,
-  GetPlayersApiTournamentsTournamentIdPlayersGetData,
-  GetPlayersApiTournamentsTournamentIdPlayersGetErrors,
-  GetPlayersApiTournamentsTournamentIdPlayersGetResponses,
-  GetRankingsApiTournamentsTournamentIdRankingsGetData,
-  GetRankingsApiTournamentsTournamentIdRankingsGetErrors,
-  GetRankingsApiTournamentsTournamentIdRankingsGetResponses,
-  GetStagesApiTournamentsTournamentIdStagesGetData,
-  GetStagesApiTournamentsTournamentIdStagesGetErrors,
-  GetStagesApiTournamentsTournamentIdStagesGetResponses,
-  GetTeamsApiTournamentsTournamentIdTeamsGetData,
-  GetTeamsApiTournamentsTournamentIdTeamsGetErrors,
-  GetTeamsApiTournamentsTournamentIdTeamsGetResponses,
-  GetTournamentApiTournamentsTournamentIdGetData,
-  GetTournamentApiTournamentsTournamentIdGetErrors,
-  GetTournamentApiTournamentsTournamentIdGetResponses,
-  GetTournamentsApiTournamentsGetData,
-  GetTournamentsApiTournamentsGetErrors,
-  GetTournamentsApiTournamentsGetResponses,
-  GetUserApiUsersMeGetData,
-  GetUserApiUsersMeGetResponses,
-  IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
-  IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
-  IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
-  LoginForAccessTokenApiTokenPostData,
-  LoginForAccessTokenApiTokenPostErrors,
-  LoginForAccessTokenApiTokenPostResponses,
-  PingApiPingGetData,
-  PingApiPingGetResponses,
-  PutUserPasswordApiUsersUserIdPasswordPutData,
-  PutUserPasswordApiUsersUserIdPasswordPutErrors,
-  PutUserPasswordApiUsersUserIdPasswordPutResponses,
-  RegisterDemoUserApiUsersRegisterDemoPostData,
-  RegisterDemoUserApiUsersRegisterDemoPostErrors,
-  RegisterDemoUserApiUsersRegisterDemoPostResponses,
-  RegisterUserApiUsersRegisterPostData,
-  RegisterUserApiUsersRegisterPostErrors,
-  RegisterUserApiUsersRegisterPostResponses,
-  RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostData,
-  RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
-  RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
-  ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostData,
-  ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostErrors,
-  ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostResponses,
-  ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostData,
-  ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostErrors,
-  ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostResponses,
-  StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
-  StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
-  StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
-  UpdateClubApiClubsClubIdPutData,
-  UpdateClubApiClubsClubIdPutErrors,
-  UpdateClubApiClubsClubIdPutResponses,
-  UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutData,
-  UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutErrors,
-  UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutResponses,
-  UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutData,
-  UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutErrors,
-  UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutResponses,
-  UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutData,
-  UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutErrors,
-  UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutResponses,
-  UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutData,
-  UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutErrors,
-  UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutResponses,
-  UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutData,
-  UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutErrors,
-  UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutResponses,
-  UpdateStageApiTournamentsTournamentIdStagesStageIdPutData,
-  UpdateStageApiTournamentsTournamentIdStagesStageIdPutErrors,
-  UpdateStageApiTournamentsTournamentIdStagesStageIdPutResponses,
-  UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutData,
-  UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutErrors,
-  UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutResponses,
-  UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutData,
-  UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
-  UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
-  UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutData,
-  UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutErrors,
-  UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutResponses,
-  UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostData,
-  UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
-  UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
-  UpdateTournamentByIdApiTournamentsTournamentIdPutData,
-  UpdateTournamentByIdApiTournamentsTournamentIdPutErrors,
-  UpdateTournamentByIdApiTournamentsTournamentIdPutResponses,
-  UpdateUserDetailsApiUsersUserIdPutData,
-  UpdateUserDetailsApiUsersUserIdPutErrors,
-  UpdateUserDetailsApiUsersUserIdPutResponses,
-  UploadLogoApiTournamentsTournamentIdLogoPostData,
-  UploadLogoApiTournamentsTournamentIdLogoPostErrors,
-  UploadLogoApiTournamentsTournamentIdLogoPostResponses,
+  ActivateNextStageTournamentsTournamentIdStagesActivatePostData,
+  ActivateNextStageTournamentsTournamentIdStagesActivatePostErrors,
+  ActivateNextStageTournamentsTournamentIdStagesActivatePostResponses,
+  ChangeStatusTournamentsTournamentIdChangeStatusPostData,
+  ChangeStatusTournamentsTournamentIdChangeStatusPostErrors,
+  ChangeStatusTournamentsTournamentIdChangeStatusPostResponses,
+  CreateCourtTournamentsTournamentIdCourtsPostData,
+  CreateCourtTournamentsTournamentIdCourtsPostErrors,
+  CreateCourtTournamentsTournamentIdCourtsPostResponses,
+  CreateLinkCodeHaxballMeLinkCodePostData,
+  CreateLinkCodeHaxballMeLinkCodePostResponses,
+  CreateMatchTournamentsTournamentIdMatchesPostData,
+  CreateMatchTournamentsTournamentIdMatchesPostErrors,
+  CreateMatchTournamentsTournamentIdMatchesPostResponses,
+  CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostData,
+  CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostErrors,
+  CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponses,
+  CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostData,
+  CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostErrors,
+  CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostResponses,
+  CreateMyProfileHaxballMeProfilePostData,
+  CreateMyProfileHaxballMeProfilePostErrors,
+  CreateMyProfileHaxballMeProfilePostResponses,
+  CreateNewClubClubsPostData,
+  CreateNewClubClubsPostErrors,
+  CreateNewClubClubsPostResponses,
+  CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostData,
+  CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostErrors,
+  CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostResponses,
+  CreateRankingTournamentsTournamentIdRankingsPostData,
+  CreateRankingTournamentsTournamentIdRankingsPostErrors,
+  CreateRankingTournamentsTournamentIdRankingsPostResponses,
+  CreateRoundTournamentsTournamentIdRoundsPostData,
+  CreateRoundTournamentsTournamentIdRoundsPostErrors,
+  CreateRoundTournamentsTournamentIdRoundsPostResponses,
+  CreateSinglePlayerTournamentsTournamentIdPlayersPostData,
+  CreateSinglePlayerTournamentsTournamentIdPlayersPostErrors,
+  CreateSinglePlayerTournamentsTournamentIdPlayersPostResponses,
+  CreateStageItemTournamentsTournamentIdStageItemsPostData,
+  CreateStageItemTournamentsTournamentIdStageItemsPostErrors,
+  CreateStageItemTournamentsTournamentIdStageItemsPostResponses,
+  CreateStageTournamentsTournamentIdStagesPostData,
+  CreateStageTournamentsTournamentIdStagesPostErrors,
+  CreateStageTournamentsTournamentIdStagesPostResponses,
+  CreateTeamTournamentsTournamentIdTeamsPostData,
+  CreateTeamTournamentsTournamentIdTeamsPostErrors,
+  CreateTeamTournamentsTournamentIdTeamsPostResponses,
+  CreateTournamentTournamentsPostData,
+  CreateTournamentTournamentsPostErrors,
+  CreateTournamentTournamentsPostResponses,
+  DeleteClubClubsClubIdDeleteData,
+  DeleteClubClubsClubIdDeleteErrors,
+  DeleteClubClubsClubIdDeleteResponses,
+  DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteData,
+  DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteErrors,
+  DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteResponses,
+  DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteData,
+  DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteErrors,
+  DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteResponses,
+  DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteData,
+  DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteErrors,
+  DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteResponses,
+  DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteData,
+  DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
+  DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
+  DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteData,
+  DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteErrors,
+  DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteResponses,
+  DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteData,
+  DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteErrors,
+  DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteResponses,
+  DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteData,
+  DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
+  DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
+  DeleteStageTournamentsTournamentIdStagesStageIdDeleteData,
+  DeleteStageTournamentsTournamentIdStagesStageIdDeleteErrors,
+  DeleteStageTournamentsTournamentIdStagesStageIdDeleteResponses,
+  DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteData,
+  DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteErrors,
+  DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteResponses,
+  DeleteTournamentTournamentsTournamentIdDeleteData,
+  DeleteTournamentTournamentsTournamentIdDeleteErrors,
+  DeleteTournamentTournamentsTournamentIdDeleteResponses,
+  FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostData,
+  FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
+  FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
+  GetAvailableInputsTournamentsTournamentIdAvailableInputsGetData,
+  GetAvailableInputsTournamentsTournamentIdAvailableInputsGetErrors,
+  GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses,
+  GetClubsClubsGetData,
+  GetClubsClubsGetResponses,
+  GetCourtsTournamentsTournamentIdCourtsGetData,
+  GetCourtsTournamentsTournamentIdCourtsGetErrors,
+  GetCourtsTournamentsTournamentIdCourtsGetResponses,
+  GetIdentitiesHaxballIdentitiesGetData,
+  GetIdentitiesHaxballIdentitiesGetResponses,
+  GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
+  GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
+  GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
+  GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetData,
+  GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetErrors,
+  GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetResponses,
+  GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetData,
+  GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetErrors,
+  GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetResponses,
+  GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetData,
+  GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetErrors,
+  GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponses,
+  GetMetricsMetricsGetData,
+  GetMetricsMetricsGetResponses,
+  GetMeUsersUserIdGetData,
+  GetMeUsersUserIdGetErrors,
+  GetMeUsersUserIdGetResponses,
+  GetMyHaxballHaxballMeGetData,
+  GetMyHaxballHaxballMeGetResponses,
+  GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetData,
+  GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetErrors,
+  GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetResponses,
+  GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetData,
+  GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetErrors,
+  GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetResponses,
+  GetPlayersStatsTournamentsTournamentIdStatsPlayersGetData,
+  GetPlayersStatsTournamentsTournamentIdStatsPlayersGetErrors,
+  GetPlayersStatsTournamentsTournamentIdStatsPlayersGetResponses,
+  GetPlayersTournamentsTournamentIdPlayersGetData,
+  GetPlayersTournamentsTournamentIdPlayersGetErrors,
+  GetPlayersTournamentsTournamentIdPlayersGetResponses,
+  GetPublicTournamentsPublicTournamentsGetData,
+  GetPublicTournamentsPublicTournamentsGetResponses,
+  GetRankingsTournamentsTournamentIdRankingsGetData,
+  GetRankingsTournamentsTournamentIdRankingsGetErrors,
+  GetRankingsTournamentsTournamentIdRankingsGetResponses,
+  GetStagesTournamentsTournamentIdStagesGetData,
+  GetStagesTournamentsTournamentIdStagesGetErrors,
+  GetStagesTournamentsTournamentIdStagesGetResponses,
+  GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetData,
+  GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetErrors,
+  GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetResponses,
+  GetTeamsTournamentsTournamentIdTeamsGetData,
+  GetTeamsTournamentsTournamentIdTeamsGetErrors,
+  GetTeamsTournamentsTournamentIdTeamsGetResponses,
+  GetTournamentsTournamentsGetData,
+  GetTournamentsTournamentsGetErrors,
+  GetTournamentsTournamentsGetResponses,
+  GetTournamentTournamentsTournamentIdGetData,
+  GetTournamentTournamentsTournamentIdGetErrors,
+  GetTournamentTournamentsTournamentIdGetResponses,
+  GetUserUsersMeGetData,
+  GetUserUsersMeGetResponses,
+  IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
+  IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
+  IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
+  LinkHaxballIdentityHaxballLinkPostData,
+  LinkHaxballIdentityHaxballLinkPostErrors,
+  LinkHaxballIdentityHaxballLinkPostResponses,
+  LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutData,
+  LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutErrors,
+  LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutResponses,
+  LoginForAccessTokenTokenPostData,
+  LoginForAccessTokenTokenPostErrors,
+  LoginForAccessTokenTokenPostResponses,
+  PingPingGetData,
+  PingPingGetResponses,
+  PutUserPasswordUsersUserIdPasswordPutData,
+  PutUserPasswordUsersUserIdPasswordPutErrors,
+  PutUserPasswordUsersUserIdPasswordPutResponses,
+  RegisterDemoUserUsersRegisterDemoPostData,
+  RegisterDemoUserUsersRegisterDemoPostErrors,
+  RegisterDemoUserUsersRegisterDemoPostResponses,
+  RegisterUserUsersRegisterPostData,
+  RegisterUserUsersRegisterPostErrors,
+  RegisterUserUsersRegisterPostResponses,
+  RenameMyProfileHaxballMeProfilePutData,
+  RenameMyProfileHaxballMeProfilePutErrors,
+  RenameMyProfileHaxballMeProfilePutResponses,
+  RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostData,
+  RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
+  RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
+  ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostData,
+  ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostErrors,
+  ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses,
+  ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostData,
+  ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostErrors,
+  ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses,
+  SearchProfilesHaxballProfilesGetData,
+  SearchProfilesHaxballProfilesGetErrors,
+  SearchProfilesHaxballProfilesGetResponses,
+  StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
+  StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
+  StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
+  UpdateClubClubsClubIdPutData,
+  UpdateClubClubsClubIdPutErrors,
+  UpdateClubClubsClubIdPutResponses,
+  UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutData,
+  UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutErrors,
+  UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses,
+  UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutData,
+  UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutErrors,
+  UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutResponses,
+  UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutData,
+  UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutErrors,
+  UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutResponses,
+  UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutData,
+  UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutErrors,
+  UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutResponses,
+  UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutData,
+  UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutErrors,
+  UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutResponses,
+  UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutData,
+  UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
+  UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
+  UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutData,
+  UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutErrors,
+  UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutResponses,
+  UpdateStageTournamentsTournamentIdStagesStageIdPutData,
+  UpdateStageTournamentsTournamentIdStagesStageIdPutErrors,
+  UpdateStageTournamentsTournamentIdStagesStageIdPutResponses,
+  UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutData,
+  UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutErrors,
+  UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutResponses,
+  UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostData,
+  UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
+  UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
+  UpdateTournamentByIdTournamentsTournamentIdPutData,
+  UpdateTournamentByIdTournamentsTournamentIdPutErrors,
+  UpdateTournamentByIdTournamentsTournamentIdPutResponses,
+  UpdateUserDetailsUsersUserIdPutData,
+  UpdateUserDetailsUsersUserIdPutErrors,
+  UpdateUserDetailsUsersUserIdPutResponses,
+  UploadLogoTournamentsTournamentIdLogoPostData,
+  UploadLogoTournamentsTournamentIdLogoPostErrors,
+  UploadLogoTournamentsTournamentIdLogoPostResponses,
 } from './types.gen';
 
 export type Options<
@@ -223,61 +264,32 @@ export type Options<
 };
 
 /**
- * Login For Access Token
- */
-export const loginForAccessTokenApiTokenPost = <ThrowOnError extends boolean = false>(
-  options: Options<LoginForAccessTokenApiTokenPostData, ThrowOnError>,
-): RequestResult<
-  LoginForAccessTokenApiTokenPostResponses,
-  LoginForAccessTokenApiTokenPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    LoginForAccessTokenApiTokenPostResponses,
-    LoginForAccessTokenApiTokenPostErrors,
-    ThrowOnError
-  >({
-    ...urlSearchParamsBodySerializer,
-    responseType: 'json',
-    url: '/api/token',
-    ...options,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      ...options.headers,
-    },
-  });
-
-/**
  * Get Clubs
  */
-export const getClubsApiClubsGet = <ThrowOnError extends boolean = false>(
-  options?: Options<GetClubsApiClubsGetData, ThrowOnError>,
-): RequestResult<GetClubsApiClubsGetResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).get<GetClubsApiClubsGetResponses, unknown, ThrowOnError>({
+export const getClubsClubsGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetClubsClubsGetData, ThrowOnError>,
+): RequestResult<GetClubsClubsGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetClubsClubsGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/clubs',
+    url: '/clubs',
     ...options,
   });
 
 /**
  * Create New Club
  */
-export const createNewClubApiClubsPost = <ThrowOnError extends boolean = false>(
-  options: Options<CreateNewClubApiClubsPostData, ThrowOnError>,
-): RequestResult<
-  CreateNewClubApiClubsPostResponses,
-  CreateNewClubApiClubsPostErrors,
-  ThrowOnError
-> =>
+export const createNewClubClubsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateNewClubClubsPostData, ThrowOnError>,
+): RequestResult<CreateNewClubClubsPostResponses, CreateNewClubClubsPostErrors, ThrowOnError> =>
   (options.client ?? client).post<
-    CreateNewClubApiClubsPostResponses,
-    CreateNewClubApiClubsPostErrors,
+    CreateNewClubClubsPostResponses,
+    CreateNewClubClubsPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/clubs',
+    url: '/clubs',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -288,42 +300,38 @@ export const createNewClubApiClubsPost = <ThrowOnError extends boolean = false>(
 /**
  * Delete Club
  */
-export const deleteClubApiClubsClubIdDelete = <ThrowOnError extends boolean = false>(
-  options: Options<DeleteClubApiClubsClubIdDeleteData, ThrowOnError>,
+export const deleteClubClubsClubIdDelete = <ThrowOnError extends boolean = false>(
+  options: Options<DeleteClubClubsClubIdDeleteData, ThrowOnError>,
 ): RequestResult<
-  DeleteClubApiClubsClubIdDeleteResponses,
-  DeleteClubApiClubsClubIdDeleteErrors,
+  DeleteClubClubsClubIdDeleteResponses,
+  DeleteClubClubsClubIdDeleteErrors,
   ThrowOnError
 > =>
   (options.client ?? client).delete<
-    DeleteClubApiClubsClubIdDeleteResponses,
-    DeleteClubApiClubsClubIdDeleteErrors,
+    DeleteClubClubsClubIdDeleteResponses,
+    DeleteClubClubsClubIdDeleteErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/clubs/{club_id}',
+    url: '/clubs/{club_id}',
     ...options,
   });
 
 /**
  * Update Club
  */
-export const updateClubApiClubsClubIdPut = <ThrowOnError extends boolean = false>(
-  options: Options<UpdateClubApiClubsClubIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateClubApiClubsClubIdPutResponses,
-  UpdateClubApiClubsClubIdPutErrors,
-  ThrowOnError
-> =>
+export const updateClubClubsClubIdPut = <ThrowOnError extends boolean = false>(
+  options: Options<UpdateClubClubsClubIdPutData, ThrowOnError>,
+): RequestResult<UpdateClubClubsClubIdPutResponses, UpdateClubClubsClubIdPutErrors, ThrowOnError> =>
   (options.client ?? client).put<
-    UpdateClubApiClubsClubIdPutResponses,
-    UpdateClubApiClubsClubIdPutErrors,
+    UpdateClubClubsClubIdPutResponses,
+    UpdateClubClubsClubIdPutErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/clubs/{club_id}',
+    url: '/clubs/{club_id}',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -332,45 +340,44 @@ export const updateClubApiClubsClubIdPut = <ThrowOnError extends boolean = false
   });
 
 /**
- * Get Courts
+ * Get Identities
+ *
+ * Lista `auth -> perfil` para que el bot reconozca a los jugadores que entran a la sala.
  */
-export const getCourtsApiTournamentsTournamentIdCourtsGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetCourtsApiTournamentsTournamentIdCourtsGetData, ThrowOnError>,
-): RequestResult<
-  GetCourtsApiTournamentsTournamentIdCourtsGetResponses,
-  GetCourtsApiTournamentsTournamentIdCourtsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetCourtsApiTournamentsTournamentIdCourtsGetResponses,
-    GetCourtsApiTournamentsTournamentIdCourtsGetErrors,
+export const getIdentitiesHaxballIdentitiesGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetIdentitiesHaxballIdentitiesGetData, ThrowOnError>,
+): RequestResult<GetIdentitiesHaxballIdentitiesGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    GetIdentitiesHaxballIdentitiesGetResponses,
+    unknown,
     ThrowOnError
   >({
     responseType: 'json',
-    url: '/api/tournaments/{tournament_id}/courts',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/haxball/identities',
     ...options,
   });
 
 /**
- * Create Court
+ * Link Haxball Identity
+ *
+ * El bot confirma un `!vincular CODIGO`: guarda auth <-> perfil y gasta el codigo.
  */
-export const createCourtApiTournamentsTournamentIdCourtsPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateCourtApiTournamentsTournamentIdCourtsPostData, ThrowOnError>,
+export const linkHaxballIdentityHaxballLinkPost = <ThrowOnError extends boolean = false>(
+  options: Options<LinkHaxballIdentityHaxballLinkPostData, ThrowOnError>,
 ): RequestResult<
-  CreateCourtApiTournamentsTournamentIdCourtsPostResponses,
-  CreateCourtApiTournamentsTournamentIdCourtsPostErrors,
+  LinkHaxballIdentityHaxballLinkPostResponses,
+  LinkHaxballIdentityHaxballLinkPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    CreateCourtApiTournamentsTournamentIdCourtsPostResponses,
-    CreateCourtApiTournamentsTournamentIdCourtsPostErrors,
+    LinkHaxballIdentityHaxballLinkPostResponses,
+    LinkHaxballIdentityHaxballLinkPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/courts',
+    url: '/haxball/link',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -379,1108 +386,245 @@ export const createCourtApiTournamentsTournamentIdCourtsPost = <
   });
 
 /**
- * Delete Court
+ * Get My Haxball
+ *
+ * Mi jugador: perfil, navegadores vinculados y estadisticas acumuladas.
  */
-export const deleteCourtApiTournamentsTournamentIdCourtsCourtIdDelete = <
+export const getMyHaxballHaxballMeGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetMyHaxballHaxballMeGetData, ThrowOnError>,
+): RequestResult<GetMyHaxballHaxballMeGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetMyHaxballHaxballMeGetResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/haxball/me',
+    ...options,
+  });
+
+/**
+ * Delete My Identity
+ */
+export const deleteMyIdentityHaxballMeIdentitiesIdentityIdDelete = <
   ThrowOnError extends boolean = false,
 >(
-  options: Options<DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteData, ThrowOnError>,
+  options: Options<DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteData, ThrowOnError>,
 ): RequestResult<
-  DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteResponses,
-  DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteErrors,
+  DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteResponses,
+  DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteErrors,
   ThrowOnError
 > =>
   (options.client ?? client).delete<
-    DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteResponses,
-    DeleteCourtApiTournamentsTournamentIdCourtsCourtIdDeleteErrors,
+    DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteResponses,
+    DeleteMyIdentityHaxballMeIdentitiesIdentityIdDeleteErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/courts/{court_id}',
+    url: '/haxball/me/identities/{identity_id}',
     ...options,
   });
 
 /**
- * Update Court By Id
+ * Create Link Code
+ *
+ * Codigo de un solo uso para vincular un navegador. Reemplaza al anterior, si lo habia.
  */
-export const updateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutResponses,
-  UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutResponses,
-    UpdateCourtByIdApiTournamentsTournamentIdCourtsCourtIdPutErrors,
+export const createLinkCodeHaxballMeLinkCodePost = <ThrowOnError extends boolean = false>(
+  options?: Options<CreateLinkCodeHaxballMeLinkCodePostData, ThrowOnError>,
+): RequestResult<CreateLinkCodeHaxballMeLinkCodePostResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CreateLinkCodeHaxballMeLinkCodePostResponses,
+    unknown,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/courts/{court_id}',
+    url: '/haxball/me/link-code',
+    ...options,
+  });
+
+/**
+ * Create My Profile
+ *
+ * Crea mi jugador. El nombre queda reservado: nadie mas puede usarlo en las salas.
+ */
+export const createMyProfileHaxballMeProfilePost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateMyProfileHaxballMeProfilePostData, ThrowOnError>,
+): RequestResult<
+  CreateMyProfileHaxballMeProfilePostResponses,
+  CreateMyProfileHaxballMeProfilePostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateMyProfileHaxballMeProfilePostResponses,
+    CreateMyProfileHaxballMeProfilePostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/haxball/me/profile',
     ...options,
     headers: {
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * Rename My Profile
+ */
+export const renameMyProfileHaxballMeProfilePut = <ThrowOnError extends boolean = false>(
+  options: Options<RenameMyProfileHaxballMeProfilePutData, ThrowOnError>,
+): RequestResult<
+  RenameMyProfileHaxballMeProfilePutResponses,
+  RenameMyProfileHaxballMeProfilePutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    RenameMyProfileHaxballMeProfilePutResponses,
+    RenameMyProfileHaxballMeProfilePutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/haxball/me/profile',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Search Profiles
+ *
+ * Jugadores registrados: para ofrecerlos al armar un torneo o vincular una fila a mano.
+ *
+ * Con `exclude_tournament_id` salen solo los que todavia no estan en ese torneo.
+ */
+export const searchProfilesHaxballProfilesGet = <ThrowOnError extends boolean = false>(
+  options?: Options<SearchProfilesHaxballProfilesGetData, ThrowOnError>,
+): RequestResult<
+  SearchProfilesHaxballProfilesGetResponses,
+  SearchProfilesHaxballProfilesGetErrors,
+  ThrowOnError
+> =>
+  (options?.client ?? client).get<
+    SearchProfilesHaxballProfilesGetResponses,
+    SearchProfilesHaxballProfilesGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/haxball/profiles',
+    ...options,
   });
 
 /**
  * Get Metrics
  */
-export const getMetricsApiMetricsGet = <ThrowOnError extends boolean = false>(
-  options?: Options<GetMetricsApiMetricsGetData, ThrowOnError>,
-): RequestResult<GetMetricsApiMetricsGetResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).get<GetMetricsApiMetricsGetResponses, unknown, ThrowOnError>({
+export const getMetricsMetricsGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetMetricsMetricsGetData, ThrowOnError>,
+): RequestResult<GetMetricsMetricsGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetMetricsMetricsGetResponses, unknown, ThrowOnError>({
     responseType: 'text',
-    url: '/api/metrics',
+    url: '/metrics',
     ...options,
   });
 
 /**
  * Healthcheck ping
  */
-export const pingApiPingGet = <ThrowOnError extends boolean = false>(
-  options?: Options<PingApiPingGetData, ThrowOnError>,
-): RequestResult<PingApiPingGetResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).get<PingApiPingGetResponses, unknown, ThrowOnError>({
+export const pingPingGet = <ThrowOnError extends boolean = false>(
+  options?: Options<PingPingGetData, ThrowOnError>,
+): RequestResult<PingPingGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<PingPingGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
-    url: '/api/ping',
+    url: '/ping',
     ...options,
   });
 
 /**
- * Get Matches To Schedule
- */
-export const getMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGet =
-  <ThrowOnError extends boolean = false>(
-    options: Options<
-      GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
-      ThrowOnError
-    >,
-  ): RequestResult<
-    GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
-    GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
-    ThrowOnError
-  > =>
-    (options.client ?? client).get<
-      GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
-      GetMatchesToScheduleApiTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
-      ThrowOnError
-    >({
-      responseType: 'json',
-      security: [{ scheme: 'bearer', type: 'http' }],
-      url: '/api/tournaments/{tournament_id}/stage_items/{stage_item_id}/upcoming_matches',
-      ...options,
-    });
-
-/**
- * Delete Match
- */
-export const deleteMatchApiTournamentsTournamentIdMatchesMatchIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteData, ThrowOnError>,
-): RequestResult<
-  DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteResponses,
-  DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteResponses,
-    DeleteMatchApiTournamentsTournamentIdMatchesMatchIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}',
-    ...options,
-  });
-
-/**
- * Get Match Haxball
- */
-export const getMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetData, ThrowOnError>,
-): RequestResult<
-  GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetResponses,
-  GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetResponses,
-    GetMatchHaxballApiTournamentsTournamentIdMatchesMatchIdGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}',
-    ...options,
-  });
-
-/**
- * Update Match By Id
- */
-export const updateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutResponses,
-  UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutResponses,
-    UpdateMatchByIdApiTournamentsTournamentIdMatchesMatchIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Create Match
- */
-export const createMatchApiTournamentsTournamentIdMatchesPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateMatchApiTournamentsTournamentIdMatchesPostData, ThrowOnError>,
-): RequestResult<
-  CreateMatchApiTournamentsTournamentIdMatchesPostResponses,
-  CreateMatchApiTournamentsTournamentIdMatchesPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateMatchApiTournamentsTournamentIdMatchesPostResponses,
-    CreateMatchApiTournamentsTournamentIdMatchesPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Schedule Matches
- */
-export const scheduleMatchesApiTournamentsTournamentIdScheduleMatchesPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostData, ThrowOnError>,
-): RequestResult<
-  ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostResponses,
-  ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostResponses,
-    ScheduleMatchesApiTournamentsTournamentIdScheduleMatchesPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/schedule_matches',
-    ...options,
-  });
-
-/**
- * Reschedule Match
- */
-export const rescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostData,
-    ThrowOnError
-  >,
-): RequestResult<
-  RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
-  RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
-    RescheduleMatchApiTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}/reschedule',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Finish Match
- */
-export const finishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostData, ThrowOnError>,
-): RequestResult<
-  FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
-  FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
-    FinishMatchApiTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}/finish',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Reset Match
- */
-export const resetMatchApiTournamentsTournamentIdMatchesMatchIdResetPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostData, ThrowOnError>,
-): RequestResult<
-  ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostResponses,
-  ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostResponses,
-    ResetMatchApiTournamentsTournamentIdMatchesMatchIdResetPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/matches/{match_id}/reset',
-    ...options,
-  });
-
-/**
- * Get Players
- */
-export const getPlayersApiTournamentsTournamentIdPlayersGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<GetPlayersApiTournamentsTournamentIdPlayersGetData, ThrowOnError>,
-): RequestResult<
-  GetPlayersApiTournamentsTournamentIdPlayersGetResponses,
-  GetPlayersApiTournamentsTournamentIdPlayersGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetPlayersApiTournamentsTournamentIdPlayersGetResponses,
-    GetPlayersApiTournamentsTournamentIdPlayersGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players',
-    ...options,
-  });
-
-/**
- * Create Single Player
- */
-export const createSinglePlayerApiTournamentsTournamentIdPlayersPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateSinglePlayerApiTournamentsTournamentIdPlayersPostData, ThrowOnError>,
-): RequestResult<
-  CreateSinglePlayerApiTournamentsTournamentIdPlayersPostResponses,
-  CreateSinglePlayerApiTournamentsTournamentIdPlayersPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateSinglePlayerApiTournamentsTournamentIdPlayersPostResponses,
-    CreateSinglePlayerApiTournamentsTournamentIdPlayersPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Delete Player
- */
-export const deletePlayerApiTournamentsTournamentIdPlayersPlayerIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteData, ThrowOnError>,
-): RequestResult<
-  DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
-  DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
-    DeletePlayerApiTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players/{player_id}',
-    ...options,
-  });
-
-/**
- * Update Player By Id
- */
-export const updatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutResponses,
-  UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutResponses,
-    UpdatePlayerByIdApiTournamentsTournamentIdPlayersPlayerIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players/{player_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Increment Player Stats
- */
-export const incrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
-    ThrowOnError
-  >,
-): RequestResult<
-  IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
-  IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
-    IncrementPlayerStatsApiTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players/{player_id}/stats/increment',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Create Multiple Players
- */
-export const createMultiplePlayersApiTournamentsTournamentIdPlayersMultiPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostData,
-    ThrowOnError
-  >,
-): RequestResult<
-  CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostResponses,
-  CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostResponses,
-    CreateMultiplePlayersApiTournamentsTournamentIdPlayersMultiPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/players_multi',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Get Rankings
- */
-export const getRankingsApiTournamentsTournamentIdRankingsGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<GetRankingsApiTournamentsTournamentIdRankingsGetData, ThrowOnError>,
-): RequestResult<
-  GetRankingsApiTournamentsTournamentIdRankingsGetResponses,
-  GetRankingsApiTournamentsTournamentIdRankingsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetRankingsApiTournamentsTournamentIdRankingsGetResponses,
-    GetRankingsApiTournamentsTournamentIdRankingsGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    url: '/api/tournaments/{tournament_id}/rankings',
-    ...options,
-  });
-
-/**
- * Create Ranking
- */
-export const createRankingApiTournamentsTournamentIdRankingsPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateRankingApiTournamentsTournamentIdRankingsPostData, ThrowOnError>,
-): RequestResult<
-  CreateRankingApiTournamentsTournamentIdRankingsPostResponses,
-  CreateRankingApiTournamentsTournamentIdRankingsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateRankingApiTournamentsTournamentIdRankingsPostResponses,
-    CreateRankingApiTournamentsTournamentIdRankingsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rankings',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Delete Ranking
- */
-export const deleteRankingApiTournamentsTournamentIdRankingsRankingIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteData,
-    ThrowOnError
-  >,
-): RequestResult<
-  DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteResponses,
-  DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteResponses,
-    DeleteRankingApiTournamentsTournamentIdRankingsRankingIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rankings/{ranking_id}',
-    ...options,
-  });
-
-/**
- * Update Ranking By Id
- */
-export const updateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutData,
-    ThrowOnError
-  >,
-): RequestResult<
-  UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutResponses,
-  UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutResponses,
-    UpdateRankingByIdApiTournamentsTournamentIdRankingsRankingIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rankings/{ranking_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Delete Round
- */
-export const deleteRoundApiTournamentsTournamentIdRoundsRoundIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteData, ThrowOnError>,
-): RequestResult<
-  DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteResponses,
-  DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteResponses,
-    DeleteRoundApiTournamentsTournamentIdRoundsRoundIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rounds/{round_id}',
-    ...options,
-  });
-
-/**
- * Update Round By Id
- */
-export const updateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutResponses,
-  UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutResponses,
-    UpdateRoundByIdApiTournamentsTournamentIdRoundsRoundIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rounds/{round_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Create Round
- */
-export const createRoundApiTournamentsTournamentIdRoundsPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateRoundApiTournamentsTournamentIdRoundsPostData, ThrowOnError>,
-): RequestResult<
-  CreateRoundApiTournamentsTournamentIdRoundsPostResponses,
-  CreateRoundApiTournamentsTournamentIdRoundsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateRoundApiTournamentsTournamentIdRoundsPostResponses,
-    CreateRoundApiTournamentsTournamentIdRoundsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/rounds',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Delete Stage Item
- */
-export const deleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteData,
-    ThrowOnError
-  >,
-): RequestResult<
-  DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
-  DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
-    DeleteStageItemApiTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stage_items/{stage_item_id}',
-    ...options,
-  });
-
-/**
- * Update Stage Item
- */
-export const updateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutData,
-    ThrowOnError
-  >,
-): RequestResult<
-  UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutResponses,
-  UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutResponses,
-    UpdateStageItemApiTournamentsTournamentIdStageItemsStageItemIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stage_items/{stage_item_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Create Stage Item
- */
-export const createStageItemApiTournamentsTournamentIdStageItemsPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateStageItemApiTournamentsTournamentIdStageItemsPostData, ThrowOnError>,
-): RequestResult<
-  CreateStageItemApiTournamentsTournamentIdStageItemsPostResponses,
-  CreateStageItemApiTournamentsTournamentIdStageItemsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateStageItemApiTournamentsTournamentIdStageItemsPostResponses,
-    CreateStageItemApiTournamentsTournamentIdStageItemsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stage_items',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Start Next Round
- */
-export const startNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
-    ThrowOnError
-  >,
-): RequestResult<
-  StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
-  StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
-    StartNextRoundApiTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stage_items/{stage_item_id}/start_next_round',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Update Stage Item Input
- */
-export const updateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPut =
-  <ThrowOnError extends boolean = false>(
-    options: Options<
-      UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutData,
-      ThrowOnError
-    >,
-  ): RequestResult<
-    UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
-    UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
-    ThrowOnError
-  > =>
-    (options.client ?? client).put<
-      UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
-      UpdateStageItemInputApiTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
-      ThrowOnError
-    >({
-      responseType: 'json',
-      security: [{ scheme: 'bearer', type: 'http' }],
-      url: '/api/tournaments/{tournament_id}/stage_items/{stage_item_id}/inputs/{stage_item_input_id}',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-    });
-
-/**
- * Get Stages
- */
-export const getStagesApiTournamentsTournamentIdStagesGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetStagesApiTournamentsTournamentIdStagesGetData, ThrowOnError>,
-): RequestResult<
-  GetStagesApiTournamentsTournamentIdStagesGetResponses,
-  GetStagesApiTournamentsTournamentIdStagesGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetStagesApiTournamentsTournamentIdStagesGetResponses,
-    GetStagesApiTournamentsTournamentIdStagesGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    url: '/api/tournaments/{tournament_id}/stages',
-    ...options,
-  });
-
-/**
- * Create Stage
- */
-export const createStageApiTournamentsTournamentIdStagesPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateStageApiTournamentsTournamentIdStagesPostData, ThrowOnError>,
-): RequestResult<
-  CreateStageApiTournamentsTournamentIdStagesPostResponses,
-  CreateStageApiTournamentsTournamentIdStagesPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateStageApiTournamentsTournamentIdStagesPostResponses,
-    CreateStageApiTournamentsTournamentIdStagesPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stages',
-    ...options,
-  });
-
-/**
- * Delete Stage
- */
-export const deleteStageApiTournamentsTournamentIdStagesStageIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteData, ThrowOnError>,
-): RequestResult<
-  DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteResponses,
-  DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteResponses,
-    DeleteStageApiTournamentsTournamentIdStagesStageIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stages/{stage_id}',
-    ...options,
-  });
-
-/**
- * Update Stage
- */
-export const updateStageApiTournamentsTournamentIdStagesStageIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateStageApiTournamentsTournamentIdStagesStageIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateStageApiTournamentsTournamentIdStagesStageIdPutResponses,
-  UpdateStageApiTournamentsTournamentIdStagesStageIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateStageApiTournamentsTournamentIdStagesStageIdPutResponses,
-    UpdateStageApiTournamentsTournamentIdStagesStageIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stages/{stage_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Activate Next Stage
- */
-export const activateNextStageApiTournamentsTournamentIdStagesActivatePost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ActivateNextStageApiTournamentsTournamentIdStagesActivatePostData, ThrowOnError>,
-): RequestResult<
-  ActivateNextStageApiTournamentsTournamentIdStagesActivatePostResponses,
-  ActivateNextStageApiTournamentsTournamentIdStagesActivatePostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    ActivateNextStageApiTournamentsTournamentIdStagesActivatePostResponses,
-    ActivateNextStageApiTournamentsTournamentIdStagesActivatePostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/stages/activate',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Get Available Inputs
- */
-export const getAvailableInputsApiTournamentsTournamentIdAvailableInputsGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetData,
-    ThrowOnError
-  >,
-): RequestResult<
-  GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetResponses,
-  GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetResponses,
-    GetAvailableInputsApiTournamentsTournamentIdAvailableInputsGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/available_inputs',
-    ...options,
-  });
-
-/**
- * Get Next Stage Rankings
+ * Get Public Tournaments
  *
- * Get the rankings for the stage items in this stage.
+ * Lista los torneos públicos. No requiere iniciar sesión.
  */
-export const getNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetData,
-    ThrowOnError
-  >,
-): RequestResult<
-  GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetResponses,
-  GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetResponses,
-    GetNextStageRankingsApiTournamentsTournamentIdNextStageRankingsGetErrors,
+export const getPublicTournamentsPublicTournamentsGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetPublicTournamentsPublicTournamentsGetData, ThrowOnError>,
+): RequestResult<GetPublicTournamentsPublicTournamentsGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    GetPublicTournamentsPublicTournamentsGetResponses,
+    unknown,
     ThrowOnError
   >({
     responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/next_stage_rankings',
+    url: '/public/tournaments',
     ...options,
   });
 
 /**
- * Get Teams
+ * Login For Access Token
  */
-export const getTeamsApiTournamentsTournamentIdTeamsGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetTeamsApiTournamentsTournamentIdTeamsGetData, ThrowOnError>,
+export const loginForAccessTokenTokenPost = <ThrowOnError extends boolean = false>(
+  options: Options<LoginForAccessTokenTokenPostData, ThrowOnError>,
 ): RequestResult<
-  GetTeamsApiTournamentsTournamentIdTeamsGetResponses,
-  GetTeamsApiTournamentsTournamentIdTeamsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetTeamsApiTournamentsTournamentIdTeamsGetResponses,
-    GetTeamsApiTournamentsTournamentIdTeamsGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    url: '/api/tournaments/{tournament_id}/teams',
-    ...options,
-  });
-
-/**
- * Create Team
- */
-export const createTeamApiTournamentsTournamentIdTeamsPost = <ThrowOnError extends boolean = false>(
-  options: Options<CreateTeamApiTournamentsTournamentIdTeamsPostData, ThrowOnError>,
-): RequestResult<
-  CreateTeamApiTournamentsTournamentIdTeamsPostResponses,
-  CreateTeamApiTournamentsTournamentIdTeamsPostErrors,
+  LoginForAccessTokenTokenPostResponses,
+  LoginForAccessTokenTokenPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    CreateTeamApiTournamentsTournamentIdTeamsPostResponses,
-    CreateTeamApiTournamentsTournamentIdTeamsPostErrors,
+    LoginForAccessTokenTokenPostResponses,
+    LoginForAccessTokenTokenPostErrors,
     ThrowOnError
   >({
+    ...urlSearchParamsBodySerializer,
     responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/teams',
+    url: '/token',
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/x-www-form-urlencoded',
       ...options.headers,
     },
   });
 
 /**
- * Delete Team
+ * Get Tournaments
  */
-export const deleteTeamApiTournamentsTournamentIdTeamsTeamIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteData, ThrowOnError>,
+export const getTournamentsTournamentsGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetTournamentsTournamentsGetData, ThrowOnError>,
 ): RequestResult<
-  DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteResponses,
-  DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteErrors,
+  GetTournamentsTournamentsGetResponses,
+  GetTournamentsTournamentsGetErrors,
   ThrowOnError
 > =>
-  (options.client ?? client).delete<
-    DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteResponses,
-    DeleteTeamApiTournamentsTournamentIdTeamsTeamIdDeleteErrors,
+  (options?.client ?? client).get<
+    GetTournamentsTournamentsGetResponses,
+    GetTournamentsTournamentsGetErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/teams/{team_id}',
+    url: '/tournaments',
     ...options,
   });
 
 /**
- * Update Team By Id
+ * Create Tournament
  */
-export const updateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutData, ThrowOnError>,
+export const createTournamentTournamentsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateTournamentTournamentsPostData, ThrowOnError>,
 ): RequestResult<
-  UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutResponses,
-  UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutResponses,
-    UpdateTeamByIdApiTournamentsTournamentIdTeamsTeamIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/teams/{team_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Update Team Logo
- */
-export const updateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostData, ThrowOnError>,
-): RequestResult<
-  UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
-  UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
+  CreateTournamentTournamentsPostResponses,
+  CreateTournamentTournamentsPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
-    UpdateTeamLogoApiTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
-    ThrowOnError
-  >({
-    ...formDataBodySerializer,
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/teams/{team_id}/logo',
-    ...options,
-    headers: {
-      'Content-Type': null,
-      ...options.headers,
-    },
-  });
-
-/**
- * Create Multiple Teams
- */
-export const createMultipleTeamsApiTournamentsTournamentIdTeamsMultiPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostData, ThrowOnError>,
-): RequestResult<
-  CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostResponses,
-  CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostResponses,
-    CreateMultipleTeamsApiTournamentsTournamentIdTeamsMultiPostErrors,
+    CreateTournamentTournamentsPostResponses,
+    CreateTournamentTournamentsPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/teams_multi',
+    url: '/tournaments',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1491,66 +635,64 @@ export const createMultipleTeamsApiTournamentsTournamentIdTeamsMultiPost = <
 /**
  * Delete Tournament
  */
-export const deleteTournamentApiTournamentsTournamentIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteTournamentApiTournamentsTournamentIdDeleteData, ThrowOnError>,
+export const deleteTournamentTournamentsTournamentIdDelete = <ThrowOnError extends boolean = false>(
+  options: Options<DeleteTournamentTournamentsTournamentIdDeleteData, ThrowOnError>,
 ): RequestResult<
-  DeleteTournamentApiTournamentsTournamentIdDeleteResponses,
-  DeleteTournamentApiTournamentsTournamentIdDeleteErrors,
+  DeleteTournamentTournamentsTournamentIdDeleteResponses,
+  DeleteTournamentTournamentsTournamentIdDeleteErrors,
   ThrowOnError
 > =>
   (options.client ?? client).delete<
-    DeleteTournamentApiTournamentsTournamentIdDeleteResponses,
-    DeleteTournamentApiTournamentsTournamentIdDeleteErrors,
+    DeleteTournamentTournamentsTournamentIdDeleteResponses,
+    DeleteTournamentTournamentsTournamentIdDeleteErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}',
+    url: '/tournaments/{tournament_id}',
     ...options,
   });
 
 /**
  * Get Tournament
  */
-export const getTournamentApiTournamentsTournamentIdGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetTournamentApiTournamentsTournamentIdGetData, ThrowOnError>,
+export const getTournamentTournamentsTournamentIdGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetTournamentTournamentsTournamentIdGetData, ThrowOnError>,
 ): RequestResult<
-  GetTournamentApiTournamentsTournamentIdGetResponses,
-  GetTournamentApiTournamentsTournamentIdGetErrors,
+  GetTournamentTournamentsTournamentIdGetResponses,
+  GetTournamentTournamentsTournamentIdGetErrors,
   ThrowOnError
 > =>
   (options.client ?? client).get<
-    GetTournamentApiTournamentsTournamentIdGetResponses,
-    GetTournamentApiTournamentsTournamentIdGetErrors,
+    GetTournamentTournamentsTournamentIdGetResponses,
+    GetTournamentTournamentsTournamentIdGetErrors,
     ThrowOnError
   >({
     responseType: 'json',
-    url: '/api/tournaments/{tournament_id}',
+    url: '/tournaments/{tournament_id}',
     ...options,
   });
 
 /**
  * Update Tournament By Id
  */
-export const updateTournamentByIdApiTournamentsTournamentIdPut = <
+export const updateTournamentByIdTournamentsTournamentIdPut = <
   ThrowOnError extends boolean = false,
 >(
-  options: Options<UpdateTournamentByIdApiTournamentsTournamentIdPutData, ThrowOnError>,
+  options: Options<UpdateTournamentByIdTournamentsTournamentIdPutData, ThrowOnError>,
 ): RequestResult<
-  UpdateTournamentByIdApiTournamentsTournamentIdPutResponses,
-  UpdateTournamentByIdApiTournamentsTournamentIdPutErrors,
+  UpdateTournamentByIdTournamentsTournamentIdPutResponses,
+  UpdateTournamentByIdTournamentsTournamentIdPutErrors,
   ThrowOnError
 > =>
   (options.client ?? client).put<
-    UpdateTournamentByIdApiTournamentsTournamentIdPutResponses,
-    UpdateTournamentByIdApiTournamentsTournamentIdPutErrors,
+    UpdateTournamentByIdTournamentsTournamentIdPutResponses,
+    UpdateTournamentByIdTournamentsTournamentIdPutErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}',
+    url: '/tournaments/{tournament_id}',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1559,49 +701,26 @@ export const updateTournamentByIdApiTournamentsTournamentIdPut = <
   });
 
 /**
- * Get Tournaments
+ * Get Available Inputs
  */
-export const getTournamentsApiTournamentsGet = <ThrowOnError extends boolean = false>(
-  options?: Options<GetTournamentsApiTournamentsGetData, ThrowOnError>,
+export const getAvailableInputsTournamentsTournamentIdAvailableInputsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetAvailableInputsTournamentsTournamentIdAvailableInputsGetData, ThrowOnError>,
 ): RequestResult<
-  GetTournamentsApiTournamentsGetResponses,
-  GetTournamentsApiTournamentsGetErrors,
+  GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses,
+  GetAvailableInputsTournamentsTournamentIdAvailableInputsGetErrors,
   ThrowOnError
 > =>
-  (options?.client ?? client).get<
-    GetTournamentsApiTournamentsGetResponses,
-    GetTournamentsApiTournamentsGetErrors,
+  (options.client ?? client).get<
+    GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses,
+    GetAvailableInputsTournamentsTournamentIdAvailableInputsGetErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments',
+    url: '/tournaments/{tournament_id}/available_inputs',
     ...options,
-  });
-
-/**
- * Create Tournament
- */
-export const createTournamentApiTournamentsPost = <ThrowOnError extends boolean = false>(
-  options: Options<CreateTournamentApiTournamentsPostData, ThrowOnError>,
-): RequestResult<
-  CreateTournamentApiTournamentsPostResponses,
-  CreateTournamentApiTournamentsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateTournamentApiTournamentsPostResponses,
-    CreateTournamentApiTournamentsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
   });
 
 /**
@@ -1609,23 +728,118 @@ export const createTournamentApiTournamentsPost = <ThrowOnError extends boolean 
  *
  * Make a tournament archived or non-archived.
  */
-export const changeStatusApiTournamentsTournamentIdChangeStatusPost = <
+export const changeStatusTournamentsTournamentIdChangeStatusPost = <
   ThrowOnError extends boolean = false,
 >(
-  options: Options<ChangeStatusApiTournamentsTournamentIdChangeStatusPostData, ThrowOnError>,
+  options: Options<ChangeStatusTournamentsTournamentIdChangeStatusPostData, ThrowOnError>,
 ): RequestResult<
-  ChangeStatusApiTournamentsTournamentIdChangeStatusPostResponses,
-  ChangeStatusApiTournamentsTournamentIdChangeStatusPostErrors,
+  ChangeStatusTournamentsTournamentIdChangeStatusPostResponses,
+  ChangeStatusTournamentsTournamentIdChangeStatusPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    ChangeStatusApiTournamentsTournamentIdChangeStatusPostResponses,
-    ChangeStatusApiTournamentsTournamentIdChangeStatusPostErrors,
+    ChangeStatusTournamentsTournamentIdChangeStatusPostResponses,
+    ChangeStatusTournamentsTournamentIdChangeStatusPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/change-status',
+    url: '/tournaments/{tournament_id}/change-status',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Courts
+ */
+export const getCourtsTournamentsTournamentIdCourtsGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetCourtsTournamentsTournamentIdCourtsGetData, ThrowOnError>,
+): RequestResult<
+  GetCourtsTournamentsTournamentIdCourtsGetResponses,
+  GetCourtsTournamentsTournamentIdCourtsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetCourtsTournamentsTournamentIdCourtsGetResponses,
+    GetCourtsTournamentsTournamentIdCourtsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/courts',
+    ...options,
+  });
+
+/**
+ * Create Court
+ */
+export const createCourtTournamentsTournamentIdCourtsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateCourtTournamentsTournamentIdCourtsPostData, ThrowOnError>,
+): RequestResult<
+  CreateCourtTournamentsTournamentIdCourtsPostResponses,
+  CreateCourtTournamentsTournamentIdCourtsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateCourtTournamentsTournamentIdCourtsPostResponses,
+    CreateCourtTournamentsTournamentIdCourtsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/courts',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Court
+ */
+export const deleteCourtTournamentsTournamentIdCourtsCourtIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteResponses,
+  DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteResponses,
+    DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/courts/{court_id}',
+    ...options,
+  });
+
+/**
+ * Update Court By Id
+ */
+export const updateCourtByIdTournamentsTournamentIdCourtsCourtIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses,
+  UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses,
+    UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/courts/{court_id}',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1636,22 +850,22 @@ export const changeStatusApiTournamentsTournamentIdChangeStatusPost = <
 /**
  * Upload Logo
  */
-export const uploadLogoApiTournamentsTournamentIdLogoPost = <ThrowOnError extends boolean = false>(
-  options: Options<UploadLogoApiTournamentsTournamentIdLogoPostData, ThrowOnError>,
+export const uploadLogoTournamentsTournamentIdLogoPost = <ThrowOnError extends boolean = false>(
+  options: Options<UploadLogoTournamentsTournamentIdLogoPostData, ThrowOnError>,
 ): RequestResult<
-  UploadLogoApiTournamentsTournamentIdLogoPostResponses,
-  UploadLogoApiTournamentsTournamentIdLogoPostErrors,
+  UploadLogoTournamentsTournamentIdLogoPostResponses,
+  UploadLogoTournamentsTournamentIdLogoPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    UploadLogoApiTournamentsTournamentIdLogoPostResponses,
-    UploadLogoApiTournamentsTournamentIdLogoPostErrors,
+    UploadLogoTournamentsTournamentIdLogoPostResponses,
+    UploadLogoTournamentsTournamentIdLogoPostErrors,
     ThrowOnError
   >({
     ...formDataBodySerializer,
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/tournaments/{tournament_id}/logo',
+    url: '/tournaments/{tournament_id}/logo',
     ...options,
     headers: {
       'Content-Type': null,
@@ -1660,102 +874,1227 @@ export const uploadLogoApiTournamentsTournamentIdLogoPost = <ThrowOnError extend
   });
 
 /**
+ * Create Match
+ */
+export const createMatchTournamentsTournamentIdMatchesPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateMatchTournamentsTournamentIdMatchesPostData, ThrowOnError>,
+): RequestResult<
+  CreateMatchTournamentsTournamentIdMatchesPostResponses,
+  CreateMatchTournamentsTournamentIdMatchesPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateMatchTournamentsTournamentIdMatchesPostResponses,
+    CreateMatchTournamentsTournamentIdMatchesPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Match Haxball By Number
+ *
+ * Partido según su número dentro del torneo (1, 2, 3...), no su id global.
+ */
+export const getMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetResponses,
+  GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetResponses,
+    GetMatchHaxballByNumberTournamentsTournamentIdMatchesNumberNumberGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/number/{number}',
+    ...options,
+  });
+
+/**
+ * Delete Match
+ */
+export const deleteMatchTournamentsTournamentIdMatchesMatchIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteResponses,
+  DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteResponses,
+    DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}',
+    ...options,
+  });
+
+/**
+ * Get Match Haxball
+ */
+export const getMatchHaxballTournamentsTournamentIdMatchesMatchIdGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetData, ThrowOnError>,
+): RequestResult<
+  GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetResponses,
+  GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetResponses,
+    GetMatchHaxballTournamentsTournamentIdMatchesMatchIdGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}',
+    ...options,
+  });
+
+/**
+ * Update Match By Id
+ */
+export const updateMatchByIdTournamentsTournamentIdMatchesMatchIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutResponses,
+  UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutResponses,
+    UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Finish Match
+ */
+export const finishMatchTournamentsTournamentIdMatchesMatchIdFinishPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostData, ThrowOnError>,
+): RequestResult<
+  FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
+  FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
+    FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/finish',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Match Player Stats
+ *
+ * Goles, asistencias y goles en contra de cada jugador en un partido ya jugado.
+ */
+export const getMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponses,
+  GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponses,
+    GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/matches/{match_id}/player_stats',
+    ...options,
+  });
+
+/**
+ * Reschedule Match
+ */
+export const rescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
+  RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostResponses,
+    RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/reschedule',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Reset Match
+ */
+export const resetMatchTournamentsTournamentIdMatchesMatchIdResetPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostData, ThrowOnError>,
+): RequestResult<
+  ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses,
+  ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses,
+    ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/reset',
+    ...options,
+  });
+
+/**
+ * Get Next Stage Rankings
+ *
+ * Get the rankings for the stage items in this stage.
+ */
+export const getNextStageRankingsTournamentsTournamentIdNextStageRankingsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetResponses,
+  GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetResponses,
+    GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/next_stage_rankings',
+    ...options,
+  });
+
+/**
+ * Get Players
+ */
+export const getPlayersTournamentsTournamentIdPlayersGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetPlayersTournamentsTournamentIdPlayersGetData, ThrowOnError>,
+): RequestResult<
+  GetPlayersTournamentsTournamentIdPlayersGetResponses,
+  GetPlayersTournamentsTournamentIdPlayersGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetPlayersTournamentsTournamentIdPlayersGetResponses,
+    GetPlayersTournamentsTournamentIdPlayersGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players',
+    ...options,
+  });
+
+/**
+ * Create Single Player
+ */
+export const createSinglePlayerTournamentsTournamentIdPlayersPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CreateSinglePlayerTournamentsTournamentIdPlayersPostData, ThrowOnError>,
+): RequestResult<
+  CreateSinglePlayerTournamentsTournamentIdPlayersPostResponses,
+  CreateSinglePlayerTournamentsTournamentIdPlayersPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateSinglePlayerTournamentsTournamentIdPlayersPostResponses,
+    CreateSinglePlayerTournamentsTournamentIdPlayersPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Player
+ */
+export const deletePlayerTournamentsTournamentIdPlayersPlayerIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
+  DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteResponses,
+    DeletePlayerTournamentsTournamentIdPlayersPlayerIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players/{player_id}',
+    ...options,
+  });
+
+/**
+ * Update Player By Id
+ */
+export const updatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutResponses,
+  UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutResponses,
+    UpdatePlayerByIdTournamentsTournamentIdPlayersPlayerIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players/{player_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Player Profile
+ *
+ * Estadísticas de un jugador y su actuación partido por partido.
+ */
+export const getPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetResponses,
+  GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetResponses,
+    GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/players/{player_id}/profile',
+    ...options,
+  });
+
+/**
+ * Link Player To Profile
+ *
+ * Vincula (o desvincula, con `profile_id: null`) una fila del torneo con un jugador con cuenta.
+ *
+ * Funciona tambien en torneos archivados: es la forma de reclamar estadisticas viejas.
+ */
+export const linkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutData,
+    ThrowOnError
+  >,
+): RequestResult<
+  LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutResponses,
+  LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutResponses,
+    LinkPlayerToProfileTournamentsTournamentIdPlayersPlayerIdProfilePutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players/{player_id}/profile',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Increment Player Stats
+ */
+export const incrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
+  IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
+    IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players/{player_id}/stats/increment',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Create Players From Profiles
+ *
+ * Suma al torneo a jugadores con cuenta elegidos de la lista de registrados.
+ *
+ * Cada uno entra con su nombre y ya vinculado a su perfil (sus estadisticas se acumulan ahi).
+ * Los que ya estaban se saltean, y una fila cargada a mano con el mismo nombre se vincula en
+ * vez de duplicarse.
+ */
+export const createPlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostResponses,
+  CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostResponses,
+    CreatePlayersFromProfilesTournamentsTournamentIdPlayersFromProfilesPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players_from_profiles',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Create Multiple Players
+ */
+export const createMultiplePlayersTournamentsTournamentIdPlayersMultiPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostData, ThrowOnError>,
+): RequestResult<
+  CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponses,
+  CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponses,
+    CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/players_multi',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Rankings
+ */
+export const getRankingsTournamentsTournamentIdRankingsGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetRankingsTournamentsTournamentIdRankingsGetData, ThrowOnError>,
+): RequestResult<
+  GetRankingsTournamentsTournamentIdRankingsGetResponses,
+  GetRankingsTournamentsTournamentIdRankingsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetRankingsTournamentsTournamentIdRankingsGetResponses,
+    GetRankingsTournamentsTournamentIdRankingsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/rankings',
+    ...options,
+  });
+
+/**
+ * Create Ranking
+ */
+export const createRankingTournamentsTournamentIdRankingsPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CreateRankingTournamentsTournamentIdRankingsPostData, ThrowOnError>,
+): RequestResult<
+  CreateRankingTournamentsTournamentIdRankingsPostResponses,
+  CreateRankingTournamentsTournamentIdRankingsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateRankingTournamentsTournamentIdRankingsPostResponses,
+    CreateRankingTournamentsTournamentIdRankingsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rankings',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Ranking
+ */
+export const deleteRankingTournamentsTournamentIdRankingsRankingIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteResponses,
+  DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteResponses,
+    DeleteRankingTournamentsTournamentIdRankingsRankingIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rankings/{ranking_id}',
+    ...options,
+  });
+
+/**
+ * Update Ranking By Id
+ */
+export const updateRankingByIdTournamentsTournamentIdRankingsRankingIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutResponses,
+  UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutResponses,
+    UpdateRankingByIdTournamentsTournamentIdRankingsRankingIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rankings/{ranking_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Create Round
+ */
+export const createRoundTournamentsTournamentIdRoundsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateRoundTournamentsTournamentIdRoundsPostData, ThrowOnError>,
+): RequestResult<
+  CreateRoundTournamentsTournamentIdRoundsPostResponses,
+  CreateRoundTournamentsTournamentIdRoundsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateRoundTournamentsTournamentIdRoundsPostResponses,
+    CreateRoundTournamentsTournamentIdRoundsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rounds',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Round
+ */
+export const deleteRoundTournamentsTournamentIdRoundsRoundIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteResponses,
+  DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteResponses,
+    DeleteRoundTournamentsTournamentIdRoundsRoundIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rounds/{round_id}',
+    ...options,
+  });
+
+/**
+ * Update Round By Id
+ */
+export const updateRoundByIdTournamentsTournamentIdRoundsRoundIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutResponses,
+  UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutResponses,
+    UpdateRoundByIdTournamentsTournamentIdRoundsRoundIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/rounds/{round_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Schedule Matches
+ */
+export const scheduleMatchesTournamentsTournamentIdScheduleMatchesPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostData, ThrowOnError>,
+): RequestResult<
+  ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses,
+  ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses,
+    ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/schedule_matches',
+    ...options,
+  });
+
+/**
+ * Create Stage Item
+ */
+export const createStageItemTournamentsTournamentIdStageItemsPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CreateStageItemTournamentsTournamentIdStageItemsPostData, ThrowOnError>,
+): RequestResult<
+  CreateStageItemTournamentsTournamentIdStageItemsPostResponses,
+  CreateStageItemTournamentsTournamentIdStageItemsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateStageItemTournamentsTournamentIdStageItemsPostResponses,
+    CreateStageItemTournamentsTournamentIdStageItemsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stage_items',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Stage Item
+ */
+export const deleteStageItemTournamentsTournamentIdStageItemsStageItemIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteData,
+    ThrowOnError
+  >,
+): RequestResult<
+  DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
+  DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteResponses,
+    DeleteStageItemTournamentsTournamentIdStageItemsStageItemIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stage_items/{stage_item_id}',
+    ...options,
+  });
+
+/**
+ * Update Stage Item
+ */
+export const updateStageItemTournamentsTournamentIdStageItemsStageItemIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutData,
+    ThrowOnError
+  >,
+): RequestResult<
+  UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutResponses,
+  UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutResponses,
+    UpdateStageItemTournamentsTournamentIdStageItemsStageItemIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stage_items/{stage_item_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Update Stage Item Input
+ */
+export const updateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPut =
+  <ThrowOnError extends boolean = false>(
+    options: Options<
+      UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutData,
+      ThrowOnError
+    >,
+  ): RequestResult<
+    UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
+    UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
+    ThrowOnError
+  > =>
+    (options.client ?? client).put<
+      UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutResponses,
+      UpdateStageItemInputTournamentsTournamentIdStageItemsStageItemIdInputsStageItemInputIdPutErrors,
+      ThrowOnError
+    >({
+      responseType: 'json',
+      security: [{ scheme: 'bearer', type: 'http' }],
+      url: '/tournaments/{tournament_id}/stage_items/{stage_item_id}/inputs/{stage_item_input_id}',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    });
+
+/**
+ * Start Next Round
+ */
+export const startNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
+  StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
+    StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stage_items/{stage_item_id}/start_next_round',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Matches To Schedule
+ */
+export const getMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
+  GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
+    GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stage_items/{stage_item_id}/upcoming_matches',
+    ...options,
+  });
+
+/**
+ * Get Stages
+ */
+export const getStagesTournamentsTournamentIdStagesGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetStagesTournamentsTournamentIdStagesGetData, ThrowOnError>,
+): RequestResult<
+  GetStagesTournamentsTournamentIdStagesGetResponses,
+  GetStagesTournamentsTournamentIdStagesGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetStagesTournamentsTournamentIdStagesGetResponses,
+    GetStagesTournamentsTournamentIdStagesGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/stages',
+    ...options,
+  });
+
+/**
+ * Create Stage
+ */
+export const createStageTournamentsTournamentIdStagesPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateStageTournamentsTournamentIdStagesPostData, ThrowOnError>,
+): RequestResult<
+  CreateStageTournamentsTournamentIdStagesPostResponses,
+  CreateStageTournamentsTournamentIdStagesPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateStageTournamentsTournamentIdStagesPostResponses,
+    CreateStageTournamentsTournamentIdStagesPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stages',
+    ...options,
+  });
+
+/**
+ * Activate Next Stage
+ */
+export const activateNextStageTournamentsTournamentIdStagesActivatePost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ActivateNextStageTournamentsTournamentIdStagesActivatePostData, ThrowOnError>,
+): RequestResult<
+  ActivateNextStageTournamentsTournamentIdStagesActivatePostResponses,
+  ActivateNextStageTournamentsTournamentIdStagesActivatePostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ActivateNextStageTournamentsTournamentIdStagesActivatePostResponses,
+    ActivateNextStageTournamentsTournamentIdStagesActivatePostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stages/activate',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Stage
+ */
+export const deleteStageTournamentsTournamentIdStagesStageIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteStageTournamentsTournamentIdStagesStageIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteStageTournamentsTournamentIdStagesStageIdDeleteResponses,
+  DeleteStageTournamentsTournamentIdStagesStageIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteStageTournamentsTournamentIdStagesStageIdDeleteResponses,
+    DeleteStageTournamentsTournamentIdStagesStageIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stages/{stage_id}',
+    ...options,
+  });
+
+/**
+ * Update Stage
+ */
+export const updateStageTournamentsTournamentIdStagesStageIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateStageTournamentsTournamentIdStagesStageIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateStageTournamentsTournamentIdStagesStageIdPutResponses,
+  UpdateStageTournamentsTournamentIdStagesStageIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateStageTournamentsTournamentIdStagesStageIdPutResponses,
+    UpdateStageTournamentsTournamentIdStagesStageIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/stages/{stage_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Players Stats
+ *
+ * Tabla de estadísticas de todos los jugadores del torneo (vista pública).
+ */
+export const getPlayersStatsTournamentsTournamentIdStatsPlayersGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetPlayersStatsTournamentsTournamentIdStatsPlayersGetData, ThrowOnError>,
+): RequestResult<
+  GetPlayersStatsTournamentsTournamentIdStatsPlayersGetResponses,
+  GetPlayersStatsTournamentsTournamentIdStatsPlayersGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetPlayersStatsTournamentsTournamentIdStatsPlayersGetResponses,
+    GetPlayersStatsTournamentsTournamentIdStatsPlayersGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/stats/players',
+    ...options,
+  });
+
+/**
+ * Get Teams
+ */
+export const getTeamsTournamentsTournamentIdTeamsGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetTeamsTournamentsTournamentIdTeamsGetData, ThrowOnError>,
+): RequestResult<
+  GetTeamsTournamentsTournamentIdTeamsGetResponses,
+  GetTeamsTournamentsTournamentIdTeamsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetTeamsTournamentsTournamentIdTeamsGetResponses,
+    GetTeamsTournamentsTournamentIdTeamsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/teams',
+    ...options,
+  });
+
+/**
+ * Create Team
+ */
+export const createTeamTournamentsTournamentIdTeamsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateTeamTournamentsTournamentIdTeamsPostData, ThrowOnError>,
+): RequestResult<
+  CreateTeamTournamentsTournamentIdTeamsPostResponses,
+  CreateTeamTournamentsTournamentIdTeamsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateTeamTournamentsTournamentIdTeamsPostResponses,
+    CreateTeamTournamentsTournamentIdTeamsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/teams',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Team
+ */
+export const deleteTeamTournamentsTournamentIdTeamsTeamIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteResponses,
+  DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteResponses,
+    DeleteTeamTournamentsTournamentIdTeamsTeamIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/teams/{team_id}',
+    ...options,
+  });
+
+/**
+ * Update Team By Id
+ */
+export const updateTeamByIdTournamentsTournamentIdTeamsTeamIdPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutResponses,
+  UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutResponses,
+    UpdateTeamByIdTournamentsTournamentIdTeamsTeamIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/teams/{team_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Update Team Logo
+ */
+export const updateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostData, ThrowOnError>,
+): RequestResult<
+  UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
+  UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostResponses,
+    UpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPostErrors,
+    ThrowOnError
+  >({
+    ...formDataBodySerializer,
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/teams/{team_id}/logo',
+    ...options,
+    headers: {
+      'Content-Type': null,
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Team Profile
+ *
+ * Estadísticas de un equipo: plantel, goles y partidos.
+ */
+export const getTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetData, ThrowOnError>,
+): RequestResult<
+  GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetResponses,
+  GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetResponses,
+    GetTeamProfileTournamentsTournamentIdTeamsTeamIdProfileGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/teams/{team_id}/profile',
+    ...options,
+  });
+
+/**
+ * Create Multiple Teams
+ */
+export const createMultipleTeamsTournamentsTournamentIdTeamsMultiPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostData, ThrowOnError>,
+): RequestResult<
+  CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostResponses,
+  CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostResponses,
+    CreateMultipleTeamsTournamentsTournamentIdTeamsMultiPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/teams_multi',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * Get User
  */
-export const getUserApiUsersMeGet = <ThrowOnError extends boolean = false>(
-  options?: Options<GetUserApiUsersMeGetData, ThrowOnError>,
-): RequestResult<GetUserApiUsersMeGetResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).get<GetUserApiUsersMeGetResponses, unknown, ThrowOnError>({
+export const getUserUsersMeGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetUserUsersMeGetData, ThrowOnError>,
+): RequestResult<GetUserUsersMeGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetUserUsersMeGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/users/me',
+    url: '/users/me',
     ...options,
-  });
-
-/**
- * Get Me
- */
-export const getMeApiUsersUserIdGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetMeApiUsersUserIdGetData, ThrowOnError>,
-): RequestResult<GetMeApiUsersUserIdGetResponses, GetMeApiUsersUserIdGetErrors, ThrowOnError> =>
-  (options.client ?? client).get<
-    GetMeApiUsersUserIdGetResponses,
-    GetMeApiUsersUserIdGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/users/{user_id}',
-    ...options,
-  });
-
-/**
- * Update User Details
- */
-export const updateUserDetailsApiUsersUserIdPut = <ThrowOnError extends boolean = false>(
-  options: Options<UpdateUserDetailsApiUsersUserIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateUserDetailsApiUsersUserIdPutResponses,
-  UpdateUserDetailsApiUsersUserIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateUserDetailsApiUsersUserIdPutResponses,
-    UpdateUserDetailsApiUsersUserIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/users/{user_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Put User Password
- */
-export const putUserPasswordApiUsersUserIdPasswordPut = <ThrowOnError extends boolean = false>(
-  options: Options<PutUserPasswordApiUsersUserIdPasswordPutData, ThrowOnError>,
-): RequestResult<
-  PutUserPasswordApiUsersUserIdPasswordPutResponses,
-  PutUserPasswordApiUsersUserIdPasswordPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    PutUserPasswordApiUsersUserIdPasswordPutResponses,
-    PutUserPasswordApiUsersUserIdPasswordPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/users/{user_id}/password',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
   });
 
 /**
  * Register User
  */
-export const registerUserApiUsersRegisterPost = <ThrowOnError extends boolean = false>(
-  options: Options<RegisterUserApiUsersRegisterPostData, ThrowOnError>,
+export const registerUserUsersRegisterPost = <ThrowOnError extends boolean = false>(
+  options: Options<RegisterUserUsersRegisterPostData, ThrowOnError>,
 ): RequestResult<
-  RegisterUserApiUsersRegisterPostResponses,
-  RegisterUserApiUsersRegisterPostErrors,
+  RegisterUserUsersRegisterPostResponses,
+  RegisterUserUsersRegisterPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    RegisterUserApiUsersRegisterPostResponses,
-    RegisterUserApiUsersRegisterPostErrors,
+    RegisterUserUsersRegisterPostResponses,
+    RegisterUserUsersRegisterPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
-    url: '/api/users/register',
+    url: '/users/register',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1766,20 +2105,20 @@ export const registerUserApiUsersRegisterPost = <ThrowOnError extends boolean = 
 /**
  * Register Demo User
  */
-export const registerDemoUserApiUsersRegisterDemoPost = <ThrowOnError extends boolean = false>(
-  options: Options<RegisterDemoUserApiUsersRegisterDemoPostData, ThrowOnError>,
+export const registerDemoUserUsersRegisterDemoPost = <ThrowOnError extends boolean = false>(
+  options: Options<RegisterDemoUserUsersRegisterDemoPostData, ThrowOnError>,
 ): RequestResult<
-  RegisterDemoUserApiUsersRegisterDemoPostResponses,
-  RegisterDemoUserApiUsersRegisterDemoPostErrors,
+  RegisterDemoUserUsersRegisterDemoPostResponses,
+  RegisterDemoUserUsersRegisterDemoPostErrors,
   ThrowOnError
 > =>
   (options.client ?? client).post<
-    RegisterDemoUserApiUsersRegisterDemoPostResponses,
-    RegisterDemoUserApiUsersRegisterDemoPostErrors,
+    RegisterDemoUserUsersRegisterDemoPostResponses,
+    RegisterDemoUserUsersRegisterDemoPostErrors,
     ThrowOnError
   >({
     responseType: 'json',
-    url: '/api/users/register_demo',
+    url: '/users/register_demo',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1788,17 +2127,68 @@ export const registerDemoUserApiUsersRegisterDemoPost = <ThrowOnError extends bo
   });
 
 /**
- * Frontend
+ * Get Me
  */
-export const frontendFullPathGet = <ThrowOnError extends boolean = false>(
-  options: Options<FrontendFullPathGetData, ThrowOnError>,
-): RequestResult<FrontendFullPathGetResponses, FrontendFullPathGetErrors, ThrowOnError> =>
+export const getMeUsersUserIdGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetMeUsersUserIdGetData, ThrowOnError>,
+): RequestResult<GetMeUsersUserIdGetResponses, GetMeUsersUserIdGetErrors, ThrowOnError> =>
   (options.client ?? client).get<
-    FrontendFullPathGetResponses,
-    FrontendFullPathGetErrors,
+    GetMeUsersUserIdGetResponses,
+    GetMeUsersUserIdGetErrors,
     ThrowOnError
   >({
     responseType: 'json',
-    url: '/{full_path}',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/users/{user_id}',
     ...options,
+  });
+
+/**
+ * Update User Details
+ */
+export const updateUserDetailsUsersUserIdPut = <ThrowOnError extends boolean = false>(
+  options: Options<UpdateUserDetailsUsersUserIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateUserDetailsUsersUserIdPutResponses,
+  UpdateUserDetailsUsersUserIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateUserDetailsUsersUserIdPutResponses,
+    UpdateUserDetailsUsersUserIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/users/{user_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Put User Password
+ */
+export const putUserPasswordUsersUserIdPasswordPut = <ThrowOnError extends boolean = false>(
+  options: Options<PutUserPasswordUsersUserIdPasswordPutData, ThrowOnError>,
+): RequestResult<
+  PutUserPasswordUsersUserIdPasswordPutResponses,
+  PutUserPasswordUsersUserIdPasswordPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    PutUserPasswordUsersUserIdPasswordPutResponses,
+    PutUserPasswordUsersUserIdPasswordPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/users/{user_id}/password',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
   });

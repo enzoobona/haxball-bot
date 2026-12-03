@@ -252,8 +252,15 @@
       "DemoUserToRegister": {
         "properties": {
           "captcha_token": {
-            "title": "Captcha Token",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha Token"
           }
         },
         "required": [
@@ -2208,6 +2215,69 @@
         "title": "PlayerWithProfile",
         "type": "object"
       },
+      "PlayersFromProfilesBody": {
+        "description": "Jugadores con cuenta que el organizador elige para sumar al torneo.",
+        "properties": {
+          "active": {
+            "default": true,
+            "title": "Active",
+            "type": "boolean"
+          },
+          "profile_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Profile Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile_ids",
+          "active"
+        ],
+        "title": "PlayersFromProfilesBody",
+        "type": "object"
+      },
+      "PlayersFromProfilesResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlayersFromProfilesResult"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PlayersFromProfilesResponse",
+        "type": "object"
+      },
+      "PlayersFromProfilesResult": {
+        "properties": {
+          "added": {
+            "default": 0,
+            "title": "Added",
+            "type": "integer"
+          },
+          "linked": {
+            "default": 0,
+            "title": "Linked",
+            "type": "integer"
+          },
+          "skipped": {
+            "default": 0,
+            "title": "Skipped",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "added",
+          "linked",
+          "skipped"
+        ],
+        "title": "PlayersFromProfilesResult",
+        "type": "object"
+      },
       "PlayersResponse": {
         "properties": {
           "data": {
@@ -3950,7 +4020,19 @@
         "title": "Tournament",
         "type": "object"
       },
-      "TournamentBody": {
+      "TournamentChangeStatusBody": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/TournamentStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "TournamentChangeStatusBody",
+        "type": "object"
+      },
+      "TournamentCreateBody": {
         "properties": {
           "auto_assign_courts": {
             "title": "Auto Assign Courts",
@@ -3991,6 +4073,14 @@
             "title": "Players Can Be In Multiple Teams",
             "type": "boolean"
           },
+          "profile_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 200,
+            "title": "Profile Ids",
+            "type": "array"
+          },
           "start_time": {
             "format": "date-time",
             "title": "Start Time",
@@ -4006,21 +4096,10 @@
           "auto_assign_courts",
           "duration_minutes",
           "margin_minutes",
-          "club_id"
+          "club_id",
+          "profile_ids"
         ],
-        "title": "TournamentBody",
-        "type": "object"
-      },
-      "TournamentChangeStatusBody": {
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/TournamentStatus"
-          }
-        },
-        "required": [
-          "status"
-        ],
-        "title": "TournamentChangeStatusBody",
+        "title": "TournamentCreateBody",
         "type": "object"
       },
       "TournamentResponse": {
@@ -4216,8 +4295,15 @@
       "UserToRegister": {
         "properties": {
           "captcha_token": {
-            "title": "Captcha Token",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha Token"
           },
           "email": {
             "title": "Email",
@@ -4764,7 +4850,7 @@
     },
     "/haxball/profiles": {
       "get": {
-        "description": "Para vincular a mano una fila de jugador de un torneo con un perfil.",
+        "description": "Jugadores registrados: para ofrecerlos al armar un torneo o vincular una fila a mano.\n\nCon `exclude_tournament_id` salen solo los que todavia no estan en ese torneo.",
         "operationId": "search_profiles_haxball_profiles_get",
         "parameters": [
           {
@@ -4791,6 +4877,22 @@
               "default": 20,
               "title": "Limit",
               "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "exclude_tournament_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Exclude Tournament Id"
             }
           }
         ],
@@ -5007,7 +5109,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TournamentBody"
+                "$ref": "#/components/schemas/TournamentCreateBody"
               }
             }
           },
@@ -6615,6 +6717,64 @@
           }
         ],
         "summary": "Increment Player Stats",
+        "tags": [
+          "Players"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/players_from_profiles": {
+      "post": {
+        "description": "Suma al torneo a jugadores con cuenta elegidos de la lista de registrados.\n\nCada uno entra con su nombre y ya vinculado a su perfil (sus estadisticas se acumulan ahi).\nLos que ya estaban se saltean, y una fila cargada a mano con el mismo nombre se vincula en\nvez de duplicarse.",
+        "operationId": "create_players_from_profiles_tournaments__tournament_id__players_from_profiles_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayersFromProfilesBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayersFromProfilesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Players From Profiles",
         "tags": [
           "Players"
         ]

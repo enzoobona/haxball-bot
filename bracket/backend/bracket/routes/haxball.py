@@ -56,7 +56,7 @@ from bracket.sql.profiles import (
     sql_search_profiles,
 )
 from bracket.utils.errors import UniqueIndex, check_unique_constraint_violation
-from bracket.utils.id_types import UserId
+from bracket.utils.id_types import TournamentId, UserId
 
 router = APIRouter(prefix=config.api_prefix)
 
@@ -216,7 +216,13 @@ async def link_haxball_identity(
 async def search_profiles(
     search: str | None = None,
     limit: int = 20,
+    exclude_tournament_id: TournamentId | None = None,
     _: UserPublic = Depends(admin_authenticated),
 ) -> PlayerProfilesResponse:
-    """Para vincular a mano una fila de jugador de un torneo con un perfil."""
-    return PlayerProfilesResponse(data=await sql_search_profiles(search, min(max(limit, 1), 100)))
+    """Jugadores registrados: para ofrecerlos al armar un torneo o vincular una fila a mano.
+
+    Con `exclude_tournament_id` salen solo los que todavia no estan en ese torneo.
+    """
+    return PlayerProfilesResponse(
+        data=await sql_search_profiles(search, min(max(limit, 1), 100), exclude_tournament_id)
+    )

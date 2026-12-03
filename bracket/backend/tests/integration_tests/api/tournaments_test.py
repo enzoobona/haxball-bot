@@ -268,6 +268,18 @@ async def test_non_public_tournament_endpoints_blocked_for_unauthenticated_users
 async def test_public_tournaments_endpoint_requires_no_auth(
     startup_and_shutdown_uvicorn_server: None, auth_context: AuthContext
 ) -> None:
-    response = await send_request(HTTPMethod.GET, "public/tournaments", {})
+    # El torneo compartido de `auth_context` lo modifican otros tests (p.ej. lo dejan privado),
+    # asi que este crea el suyo.
+    async with inserted_tournament(
+        DUMMY_TOURNAMENT.model_copy(
+            update={
+                "club_id": auth_context.club.id,
+                "dashboard_public": True,
+                "dashboard_endpoint": "public-endpoint-test",
+            }
+        )
+    ) as public_tournament:
+        response = await send_request(HTTPMethod.GET, "public/tournaments", {})
+
     ids = [tournament["id"] for tournament in response["data"]]
-    assert auth_context.tournament.id in ids
+    assert public_tournament.id in ids

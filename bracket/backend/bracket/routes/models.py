@@ -4,7 +4,7 @@ from bracket.logic.scheduling.handle_stage_activation import StageItemInputUpdat
 from bracket.models.db.club import Club
 from bracket.models.db.court import Court
 from bracket.models.db.match import Match, MatchHaxball, MatchPlayerStatsDetail, SuggestedMatch
-from bracket.models.db.player import Player, PlayerWithProfile
+from bracket.models.db.player import Player, PlayersFromProfilesResult, PlayerWithProfile
 from bracket.models.db.profile import (
     HaxballIdentityForBot,
     HaxballLinkResult,
@@ -153,4 +153,8 @@ class HaxballLinkResponse(DataResponse[HaxballLinkResult]):
 
 
 class PlayerProfilesResponse(DataResponse[list[PlayerProfilePublic]]):
+    pass
+
+
+class PlayersFromProfilesResponse(DataResponse[PlayersFromProfilesResult]):
     pass

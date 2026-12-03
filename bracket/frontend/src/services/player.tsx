@@ -33,3 +33,14 @@ export async function updatePlayer(
     })
     .catch((response: any) => handleRequestError(response));
 }
+
+/** Suma al torneo a jugadores registrados: entran con su nombre y vinculados a su perfil. */
+export async function createPlayersFromProfiles(
+  tournament_id: number,
+  profile_ids: number[],
+  active: boolean,
+) {
+  return createAxios()
+    .post(`tournaments/${tournament_id}/players_from_profiles`, { profile_ids, active })
+    .catch((response: any) => handleRequestError(response));
+}

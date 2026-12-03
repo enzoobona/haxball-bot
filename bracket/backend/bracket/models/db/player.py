@@ -66,3 +66,23 @@ class PlayerToInsert(PlayerBody):
     draws: int = 0
     losses: int = 0
     profile_id: PlayerProfileId | None = None
+
+
+MAX_PROFILES_PER_REQUEST = 200
+
+
+class PlayersFromProfilesBody(BaseModelORM):
+    """Jugadores con cuenta que el organizador elige para sumar al torneo."""
+
+    profile_ids: list[PlayerProfileId] = Field(
+        ..., min_length=1, max_length=MAX_PROFILES_PER_REQUEST
+    )
+    active: bool = True
+
+
+class PlayersFromProfilesResult(BaseModelORM):
+    added: int = 0
+    # Filas cargadas a mano que ya tenian ese nombre: se vincularon en vez de duplicarse.
+    linked: int = 0
+    # Perfiles que ya estaban en el torneo.
+    skipped: int = 0

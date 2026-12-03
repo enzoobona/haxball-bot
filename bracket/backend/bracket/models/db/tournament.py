@@ -3,8 +3,9 @@ from enum import auto
 from heliclockter import datetime_utc
 from pydantic import Field
 
+from bracket.models.db.player import MAX_PROFILES_PER_REQUEST
 from bracket.models.db.shared import BaseModelORM
-from bracket.utils.id_types import ClubId, TournamentId
+from bracket.utils.id_types import ClubId, PlayerProfileId, TournamentId
 from bracket.utils.pydantic import EmptyStrToNone
 from bracket.utils.types import EnumAutoStr
 
@@ -50,3 +51,10 @@ class TournamentChangeStatusBody(BaseModelORM):
 
 class TournamentBody(TournamentUpdateBody):
     club_id: ClubId
+
+
+class TournamentCreateBody(TournamentBody):
+    # Jugadores con cuenta que quedan inscriptos apenas se crea el torneo.
+    profile_ids: list[PlayerProfileId] = Field(
+        default_factory=list, max_length=MAX_PROFILES_PER_REQUEST
+    )

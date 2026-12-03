@@ -1,14 +1,15 @@
 import { Button, Checkbox, Modal, Tabs, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { IconUser, IconUserPlus, IconUsers } from '@tabler/icons-react';
+import { IconId, IconUser, IconUserPlus, IconUsers } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SWRResponse } from 'swr';
 
 import SaveButton from '@components/buttons/save';
 import { MultiPlayersInput } from '@components/forms/player_create_csv_input';
+import ProfileMultiSelect from '@components/forms/profile_multi_select';
 import { PlayersResponse } from '@openapi';
-import { createMultiplePlayers, createPlayer } from '@services/player';
+import { createMultiplePlayers, createPlayer, createPlayersFromProfiles } from '@services/player';
 
 function MultiPlayerTab({
   tournament_id,
@@ -100,6 +101,57 @@ function SinglePlayerTab({
   );
 }
 
+function RegisteredPlayersTab({
+  tournament_id,
+  swrPlayersResponse,
+  setOpened,
+}: {
+  tournament_id: number;
+  swrPlayersResponse: SWRResponse<PlayersResponse>;
+  setOpened: any;
+}) {
+  const { t } = useTranslation();
+  const form = useForm({
+    initialValues: {
+      profile_ids: [] as string[],
+      active: true,
+    },
+    validate: {
+      profile_ids: (value) => (value.length > 0 ? null : t('registered_players_validation')),
+    },
+  });
+  return (
+    <form
+      onSubmit={form.onSubmit(async (values) => {
+        const response = await createPlayersFromProfiles(
+          tournament_id,
+          values.profile_ids.map((id) => parseInt(id, 10)),
+          values.active,
+        );
+        if (response != null) {
+          await swrPlayersResponse.mutate();
+          setOpened(false);
+          form.reset();
+        }
+      })}
+    >
+      <ProfileMultiSelect
+        excludeTournamentId={tournament_id}
+        {...form.getInputProps('profile_ids')}
+      />
+
+      <Checkbox
+        mt="md"
+        label={t('active_players_checkbox_label')}
+        {...form.getInputProps('active', { type: 'checkbox' })}
+      />
+      <Button fullWidth style={{ marginTop: 10 }} type="submit">
+        {t('save_players_button')}
+      </Button>
+    </form>
+  );
+}
+
 export default function PlayerCreateModal({
   tournament_id,
   swrPlayersResponse,
@@ -124,6 +176,9 @@ export default function PlayerCreateModal({
             <Tabs.Tab value="multi" leftSection={<IconUsers size="0.8rem" />}>
               {t('multiple_players_title')}
             </Tabs.Tab>
+            <Tabs.Tab value="registered" leftSection={<IconId size="0.8rem" />}>
+              {t('registered_players_title')}
+            </Tabs.Tab>
           </Tabs.List>
 
           <Tabs.Panel value="single" pt="xs">
@@ -136,6 +191,14 @@ export default function PlayerCreateModal({
 
           <Tabs.Panel value="multi" pt="xs">
             <MultiPlayerTab
+              swrPlayersResponse={swrPlayersResponse}
+              tournament_id={tournament_id}
+              setOpened={setOpened}
+            />
+          </Tabs.Panel>
+
+          <Tabs.Panel value="registered" pt="xs">
+            <RegisteredPlayersTab
               swrPlayersResponse={swrPlayersResponse}
               tournament_id={tournament_id}
               setOpened={setOpened}

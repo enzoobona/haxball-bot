@@ -14,12 +14,14 @@ from bracket.logic.uploaded_files import (
 from bracket.database import database
 from bracket.logic.planning.matches import update_start_times_of_matches
 from bracket.logic.subscriptions import check_requirement
+from bracket.logic.tournament_profiles import plan_profiles_for_tournament
 from bracket.logic.tournaments import get_tournament_logo_path
 from bracket.models.db.ranking import RankingCreateBody
 from bracket.models.db.tournament import (
     Tournament,
     TournamentBody,
     TournamentChangeStatusBody,
+    TournamentCreateBody,
     TournamentUpdateBody,
 )
 from bracket.models.db.user import UserPublic
@@ -30,8 +32,9 @@ from bracket.routes.auth import (
     user_authenticated_or_public_dashboard_by_endpoint_name,
 )
 from bracket.routes.models import SuccessResponse, TournamentResponse, TournamentsResponse
-from bracket.routes.util import disallow_archived_tournament
+from bracket.routes.util import disallow_archived_tournament, get_profiles_or_404
 from bracket.schema import tournaments
+from bracket.sql.players import sql_add_profiles_to_tournament
 from bracket.sql.rankings import (
     get_all_rankings_in_tournament,
     sql_create_ranking,
@@ -178,8 +181,13 @@ async def change_status(
 
 @router.post("/tournaments", response_model=SuccessResponse)
 async def create_tournament(
-    tournament_to_insert: TournamentBody, user: UserPublic = Depends(admin_authenticated)
+    tournament_body: TournamentCreateBody, user: UserPublic = Depends(admin_authenticated)
 ) -> SuccessResponse:
+    # Los jugadores con cuenta elegidos se inscriben junto con el torneo; `profile_ids` no es
+    # una columna de `tournaments`.
+    tournament_to_insert = TournamentBody.model_validate(
+        tournament_body.model_dump(exclude={"profile_ids"})
+    )
     existing_tournaments = await sql_get_tournaments((tournament_to_insert.club_id,))
     check_requirement(existing_tournaments, user, "max_tournaments")
 
@@ -191,12 +199,19 @@ async def create_tournament(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # Se validan antes de crear nada: si falta alguno o se pasa el limite, no queda un torneo
+    # a medias.
+    profiles = await get_profiles_or_404(tournament_body.profile_ids)
+    plan = plan_profiles_for_tournament([], profiles)
+    check_requirement([], user, "max_players", additions=len(plan.to_insert))
+
     async with database.transaction():
         with check_unique_constraint_violation({UniqueIndex.ix_tournaments_dashboard_endpoint}):
             tournament_id = await sql_create_tournament(tournament_to_insert)
 
         ranking = RankingCreateBody()
         await sql_create_ranking(tournament_id, ranking, position=0)
+        await sql_add_profiles_to_tournament(tournament_id, plan)
 
     return SuccessResponse()
 

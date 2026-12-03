@@ -20,7 +20,7 @@ const lazyLocales = import.meta.glob(
 
 const supportedLngs = [
   FALLBACK_LNG,
-  ...Object.keys(lazyLocales).map((path) => path.split('/').at(-2) as string),
+  ...Object.keys(lazyLocales).map((path) => path.split('/').slice(-2, -1)[0] as string),
 ];
 
 const bundledBackend = {

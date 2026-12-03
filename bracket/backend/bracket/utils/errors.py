@@ -11,6 +11,7 @@ from bracket.utils.types import EnumAutoStr
 
 class UniqueIndex(EnumAutoStr):
     haxball_identities_auth_key = auto()
+    haxball_link_codes_code_hash_key = auto()
     ix_players_tournament_profile = auto()
     ix_tournaments_dashboard_endpoint = auto()
     ix_users_email = auto()
@@ -34,6 +35,9 @@ class ForeignKey(EnumAutoStr):
 
 
 unique_index_violation_error_lookup = {
+    UniqueIndex.haxball_link_codes_code_hash_key: (
+        "This link code is already in use, please generate a new one"
+    ),
     UniqueIndex.haxball_identities_auth_key: (
         "This Haxball browser is already linked to a player"
     ),
