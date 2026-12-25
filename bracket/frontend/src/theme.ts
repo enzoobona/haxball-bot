@@ -28,11 +28,28 @@ const dark = [
   '#08080a',
 ] as const;
 
+// Crema del emblema. Usar como `cream.3` o var(--mantine-color-cream-3).
+const cream = [
+  '#fdf8ee',
+  '#f9efdc',
+  '#f2e0bd',
+  '#ead09e',
+  '#e3c285',
+  '#d6ad66',
+  '#bd924b',
+  '#96713a',
+  '#72562d',
+  '#4f3b1f',
+] as const;
+
 export const theme = createTheme({
+  focusRing: 'auto',
+  respectReducedMotion: true,
   primaryColor: 'brand',
   primaryShade: { light: 6, dark: 6 },
   colors: {
     brand: red,
+    cream,
     dark,
   },
   defaultRadius: 'md',
