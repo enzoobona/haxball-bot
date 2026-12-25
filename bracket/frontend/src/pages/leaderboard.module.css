@@ -1,0 +1,25 @@
+.header {
+  white-space: nowrap;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: inherit;
+  font-weight: 800;
+}
+
+/* La columna del nombre queda fija al desplazar la tabla en el celular. */
+.name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--mantine-color-body);
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

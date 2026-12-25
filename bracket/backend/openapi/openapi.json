@@ -864,6 +864,40 @@
         "title": "LeaderboardRow",
         "type": "object"
       },
+      "LeaderboardTournament": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "LeaderboardTournament",
+        "type": "object"
+      },
+      "LeaderboardTournamentsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/LeaderboardTournament"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "LeaderboardTournamentsResponse",
+        "type": "object"
+      },
       "LinkCode": {
         "properties": {
           "code": {
@@ -6062,6 +6096,28 @@
           }
         },
         "summary": "Get Leaderboard",
+        "tags": [
+          "Leaderboard"
+        ]
+      }
+    },
+    "/leaderboard/tournaments": {
+      "get": {
+        "description": "Torneos del filtro del leaderboard. P\u00fablico.",
+        "operationId": "get_leaderboard_tournaments_leaderboard_tournaments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardTournamentsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Leaderboard Tournaments",
         "tags": [
           "Leaderboard"
         ]

@@ -21,6 +21,11 @@ class LeaderboardRow(BaseModelORM):
     assists: int = 0
 
 
+class LeaderboardTournament(BaseModelORM):
+    id: int
+    name: str
+
+
 class CatalogTeamBody(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     kind: CatalogKind

@@ -423,5 +423,15 @@
     "registered_players_description": "Entran al torneo con su nombre y sus estadísticas se acumulan en su perfil.",
     "registered_players_placeholder": "Buscar por nombre",
     "registered_players_nothing_found": "No hay jugadores registrados para mostrar",
-    "registered_players_validation": "Elegí al menos un jugador"
+    "registered_players_validation": "Elegí al menos un jugador",
+    "leaderboard_title": "Tabla general",
+    "leaderboard_description": "Estadísticas de los jugadores con cuenta.",
+    "leaderboard_player": "Jugador",
+    "leaderboard_titles": "Títulos",
+    "leaderboard_wins_short": "V",
+    "leaderboard_draws_short": "E",
+    "leaderboard_losses_short": "D",
+    "leaderboard_filter_label": "Torneo",
+    "leaderboard_all_tournaments": "Histórico completo",
+    "leaderboard_empty": "Todavía no hay jugadores con cuenta para mostrar."
 }

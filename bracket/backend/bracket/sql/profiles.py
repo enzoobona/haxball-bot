@@ -10,6 +10,7 @@ from bracket.logic.haxball_identity import (
     mask_auth,
     normalize_player_name,
 )
+from bracket.models.db.features import LeaderboardRow, LeaderboardTournament
 from bracket.models.db.profile import (
     HaxballIdentityForBot,
     HaxballIdentityMasked,
@@ -360,3 +361,65 @@ async def sql_get_profile_tournament_stats(
         values={"profile_id": profile_id},
     )
     return [ProfileTournamentStats.model_validate(dict(row._mapping)) for row in result]
+
+
+# ---------------------------------------------------------------------------
+# Leaderboard general
+# ---------------------------------------------------------------------------
+
+# El leaderboard es público. Archivar un torneo le pone `dashboard_public = FALSE`, así que los
+# archivados entran igual (si no, se perdería el histórico). Quedan afuera los abiertos privados.
+LEADERBOARD_VISIBLE = "(t.dashboard_public IS TRUE OR t.status = 'ARCHIVED')"
+
+
+async def sql_get_leaderboard(tournament_id: TournamentId | None = None) -> list[LeaderboardRow]:
+    """Stats de los jugadores con cuenta, sumando sus filas de `players`."""
+    tournament_filter = "AND t.id = :tournament_id" if tournament_id is not None else ""
+    values = {"tournament_id": tournament_id} if tournament_id is not None else {}
+
+    result = await database.fetch_all(
+        query=f"""
+            SELECT
+                pp.id AS profile_id,
+                pp.name,
+                SUM(
+                    CASE WHEN EXISTS (
+                        SELECT 1
+                        FROM tournament_results AS tr
+                        JOIN players_x_teams AS pxt ON pxt.team_id = tr.champion_team_id
+                        WHERE tr.tournament_id = p.tournament_id AND pxt.player_id = p.id
+                    ) THEN 1 ELSE 0 END
+                ) AS titles,
+                SUM(p.wins + p.draws + p.losses) AS played,
+                SUM(p.wins) AS wins,
+                SUM(p.draws) AS draws,
+                SUM(p.losses) AS losses,
+                SUM(p.goals) AS goals,
+                SUM(p.assists) AS assists
+            FROM players AS p
+            JOIN player_profiles AS pp ON pp.id = p.profile_id
+            JOIN tournaments AS t ON t.id = p.tournament_id
+            WHERE {LEADERBOARD_VISIBLE} {tournament_filter}
+            GROUP BY pp.id, pp.name, pp.name_key
+            ORDER BY goals DESC, assists DESC, pp.name_key
+        """,
+        values=values,
+    )
+    return [LeaderboardRow.model_validate(dict(row._mapping)) for row in result]
+
+
+async def sql_get_leaderboard_tournaments() -> list[LeaderboardTournament]:
+    """Torneos por los que se puede filtrar: visibles y con algún jugador con cuenta."""
+    result = await database.fetch_all(
+        query=f"""
+            SELECT t.id, t.name
+            FROM tournaments AS t
+            WHERE {LEADERBOARD_VISIBLE}
+            AND EXISTS (
+                SELECT 1 FROM players AS p
+                WHERE p.tournament_id = t.id AND p.profile_id IS NOT NULL
+            )
+            ORDER BY t.start_time DESC, t.id DESC
+        """
+    )
+    return [LeaderboardTournament.model_validate(dict(row._mapping)) for row in result]

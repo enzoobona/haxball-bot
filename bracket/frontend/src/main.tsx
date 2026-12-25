@@ -14,6 +14,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import i18n from '../i18n';
 import { BracketSpotlight } from './components/modals/spotlight';
 import HomePage from './pages';
+import LeaderboardPage from './pages/leaderboard';
 import NotFoundPage from './pages/404';
 import ClubsPage from './pages/clubs';
 import CreateAccountPage from './pages/create_account';
@@ -76,6 +77,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/demo" element={<CreateDemoAccountPage />} />
               <Route path="/user" element={<UserPage />} />
               <Route path="/jugador" element={<PlayerPage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/password-reset" element={<PasswordResetPage />} />
               <Route path="/create-account" element={<CreateAccountPage />} />
 
