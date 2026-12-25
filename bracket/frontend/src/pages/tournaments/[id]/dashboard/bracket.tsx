@@ -1,59 +1,52 @@
-import { Group, Stack, Tabs, Text } from '@mantine/core';
+import { Stack, Tabs } from '@mantine/core';
 import { IconBrackets } from '@tabler/icons-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RoundComponent from '@components/brackets/round';
 import { DashboardShell, getTournamentHeadTitle } from '@components/dashboard/layout';
 import { NoContent } from '@components/no_content/empty_table_info';
+import BracketTree from '@components/public/bracket_tree';
+import MatchCard from '@components/public/match_card';
+import { Section } from '@components/shared/section';
 import { TableSkeletonTwoColumns } from '@components/utils/skeletons';
 import { responseIsValid, setTitle } from '@components/utils/util';
 import { StageItemWithRounds, StageWithStageItems } from '@openapi';
 import { getStagesLive } from '@services/adapter';
 import { getTournamentResponseByEndpointName } from '@services/dashboard';
+import { getMatchLookup, getStageItemLookup } from '@services/lookups';
 
-const displaySettings: any = {
-  matchVisibility: 'all',
-  setMatchVisibility: () => {},
-  showManualSchedulingOptions: 'false',
-  setShowManualSchedulingOptions: () => {},
-};
-
-function StageItemRounds({
+function StageItemView({
   stageItem,
-  tournamentData,
   swrStagesResponse,
 }: {
   stageItem: StageItemWithRounds;
-  tournamentData: any;
   swrStagesResponse: any;
 }) {
-  const { t } = useTranslation();
-  const rounds = [...stageItem.rounds]
-    .filter((round) => round.matches.length > 0)
-    .sort((r1, r2) => r1.name.localeCompare(r2.name, undefined, { numeric: true }));
-
-  if (rounds.length < 1) {
-    return <Text c="dimmed">{t('no_round_found_in_stage_description')}</Text>;
+  const stageItemsLookup = getStageItemLookup(swrStagesResponse);
+  if (stageItem.type === 'SINGLE_ELIMINATION') {
+    return <BracketTree stageItem={stageItem} stageItemsLookup={stageItemsLookup} />;
   }
 
+  // Grupos y suizo no tienen árbol: se listan los partidos por ronda.
+  const matchesLookup = getMatchLookup(swrStagesResponse);
   return (
-    <div style={{ overflowX: 'auto', paddingBottom: 8 }}>
-      <Group align="flex-start" wrap="nowrap" gap="md">
-        {rounds.map((round) => (
-          <div key={round.id} style={{ flex: '0 0 min(340px, 85vw)' }}>
-            <RoundComponent
-              tournamentData={tournamentData}
-              round={round}
-              swrStagesResponse={swrStagesResponse}
-              swrUpcomingMatchesResponse={null}
-              readOnly
-              displaySettings={displaySettings}
-            />
-          </div>
+    <Stack gap="lg">
+      {[...stageItem.rounds]
+        .filter((round) => round.matches.length > 0)
+        .sort((r1, r2) => r1.name.localeCompare(r2.name, undefined, { numeric: true }))
+        .map((round) => (
+          <Section key={round.id} title={round.name}>
+            {round.matches.map((match) => (
+              <MatchCard
+                key={match.id}
+                data={matchesLookup[match.id]}
+                stageItemsLookup={stageItemsLookup}
+                matchesLookup={matchesLookup}
+              />
+            ))}
+          </Section>
         ))}
-      </Group>
-    </div>
+    </Stack>
   );
 }
 
@@ -72,6 +65,11 @@ export default function DashboardBracketPage() {
     ? swrStagesResponse
         .data!.data.flatMap((stage: StageWithStageItems) => stage.stage_items)
         .filter((item: StageItemWithRounds) => item.rounds.some((r) => r.matches.length > 0))
+        .sort(
+          (a: StageItemWithRounds, b: StageItemWithRounds) =>
+            Number(b.type === 'SINGLE_ELIMINATION') - Number(a.type === 'SINGLE_ELIMINATION') ||
+            a.id - b.id,
+        )
     : [];
 
   let content: React.ReactNode;
@@ -86,13 +84,7 @@ export default function DashboardBracketPage() {
       />
     );
   } else if (stageItems.length === 1) {
-    content = (
-      <StageItemRounds
-        stageItem={stageItems[0]}
-        tournamentData={tournamentDataFull}
-        swrStagesResponse={swrStagesResponse}
-      />
-    );
+    content = <StageItemView stageItem={stageItems[0]} swrStagesResponse={swrStagesResponse} />;
   } else {
     content = (
       <Tabs defaultValue={`${stageItems[0].id}`} keepMounted={false}>
@@ -105,11 +97,7 @@ export default function DashboardBracketPage() {
         </Tabs.List>
         {stageItems.map((item) => (
           <Tabs.Panel key={item.id} value={`${item.id}`}>
-            <StageItemRounds
-              stageItem={item}
-              tournamentData={tournamentDataFull}
-              swrStagesResponse={swrStagesResponse}
-            />
+            <StageItemView stageItem={item} swrStagesResponse={swrStagesResponse} />
           </Tabs.Panel>
         ))}
       </Tabs>

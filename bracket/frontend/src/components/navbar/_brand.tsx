@@ -8,8 +8,14 @@ export function Brand({ href = '/' }: { href?: string }) {
     <Center mr="md">
       <UnstyledButton component={PreloadLink} href={href}>
         <Group gap="xs" wrap="nowrap">
-          <Image style={{ width: '36px', height: '36px' }} src="/logo.svg" alt={SITE_NAME} />
-          <Title order={3} lineClamp={1} maw={{ base: '9rem', sm: '16rem' }} fz="1.4rem">
+          <Image style={{ width: '36px', height: '36px' }} src="/logo-small.webp" alt="" />
+          <Title
+            order={3}
+            lineClamp={2}
+            maw={{ base: '9rem', sm: '16rem' }}
+            fz={{ base: '1.1rem', sm: '1.4rem' }}
+            lh={1.05}
+          >
             {SITE_NAME}
           </Title>
         </Group>
@@ -21,7 +27,7 @@ export function Brand({ href = '/' }: { href?: string }) {
 export function BrandFooter() {
   return (
     <Center>
-      <Image style={{ width: '28px', height: '28px' }} src="/logo.svg" alt={SITE_NAME} />
+      <Image style={{ width: '28px', height: '28px' }} src="/logo-small.webp" alt="" />
       <Text fw={700} ml="sm">
         {SITE_NAME}
       </Text>

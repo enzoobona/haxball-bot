@@ -1,0 +1,28 @@
+.countdown {
+  display: flex;
+  gap: var(--mantine-spacing-lg);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+}
+
+.value {
+  font-family: var(--mantine-font-family-headings);
+  font-size: rem(44px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-heading);
+}
+
+.label {
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}
+
+.started {
+  font-weight: 700;
+  color: var(--ui-heading);
+}

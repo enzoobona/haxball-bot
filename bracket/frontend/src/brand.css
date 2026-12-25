@@ -1,0 +1,47 @@
+/* Variables y reglas de marca que no se pueden expresar en `theme.ts`. */
+:root {
+  --ui-heading: var(--mantine-color-cream-9);
+  --ui-accent-text: var(--mantine-color-brand-7);
+  --ui-line: var(--mantine-color-gray-4);
+}
+
+/* El gris atenuado de Mantine no llega a 4.5:1 sobre fondo claro. */
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-dimmed: var(--mantine-color-gray-7);
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --ui-heading: var(--mantine-color-cream-3);
+  --ui-accent-text: var(--mantine-color-brand-4);
+  --ui-line: #8a7a5c;
+}
+
+/* Áreas táctiles de 44px en las pantallas públicas cuando se usa el dedo. */
+@media (pointer: coarse) {
+  .ui-public :is(.mantine-Button-root, .mantine-Input-input, .mantine-Tabs-tab) {
+    min-height: 44px;
+  }
+
+  .ui-public .mantine-ActionIcon-root {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ui-public .mantine-SegmentedControl-label {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

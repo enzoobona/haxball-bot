@@ -1,141 +1,123 @@
-import { Center, SegmentedControl, Stack, Text } from '@mantine/core';
-import { IconCalendarOff } from '@tabler/icons-react';
-import React, { useState } from 'react';
+import { Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { IconTrophy } from '@tabler/icons-react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DashboardShell, getTournamentHeadTitle } from '@components/dashboard/layout';
-import { NoContent } from '@components/no_content/empty_table_info';
-import MatchCard from '@components/public/match_card';
-import { compareDateTime, formatDayLabel } from '@components/utils/datetime';
+import { PlayerLink } from '@components/public/entity_links';
+import MatchSummaryCard from '@components/public/match_summary';
+import { EmptyState, Section } from '@components/shared/section';
+import { TeamBadge } from '@components/shared/team_badge';
+import RequestErrorAlert from '@components/utils/error_alert';
+import PreloadLink from '@components/utils/link';
 import { TableSkeletonTwoColumns } from '@components/utils/skeletons';
-import { Translator } from '@components/utils/types';
-import { responseIsValid, setTitle } from '@components/utils/util';
-import { getStagesLive } from '@services/adapter';
+import { setTitle } from '@components/utils/util';
+import { Tournament, TournamentResult } from '@openapi';
 import { getTournamentResponseByEndpointName } from '@services/dashboard';
-import { getMatchLookup, getStageItemLookup } from '@services/lookups';
+import { getOverview, teamLogoUrl } from '@services/overview';
+import classes from './overview.module.css';
 
-type Filter = 'all' | 'upcoming' | 'played';
-
-export function Schedule({
-  t,
-  stageItemsLookup,
-  matchesLookup,
-}: {
-  t: Translator;
-  stageItemsLookup: any;
-  matchesLookup: any;
-}) {
-  const [filter, setFilter] = useState<Filter>('all');
-  const all: any[] = Object.values(matchesLookup);
-
-  const scheduled = all
-    .filter((m) => m.match.start_time != null)
-    .sort(
-      (m1, m2) =>
-        compareDateTime(m1.match.start_time, m2.match.start_time) ||
-        (m1.match.court?.name ?? '').localeCompare(m2.match.court?.name ?? ''),
-    );
-  const unscheduled = all.filter((m) => m.match.start_time == null);
-
-  // "Jugado" lo define el resultado cargado (`played`), no el horario: un partido puede jugarse
-  // antes o después de su horario, o no tener horario.
-  const matchesFilter = (m: any) => {
-    if (filter === 'all') return true;
-    return filter === 'played' ? m.match.played : !m.match.played;
-  };
-
-  const visibleScheduled = scheduled.filter(matchesFilter);
-  const visibleUnscheduled = unscheduled.filter(matchesFilter);
-
-  if (all.length < 1) {
-    return (
-      <NoContent
-        title={t('public_not_started_title')}
-        description={t('public_not_started_description')}
-        icon={<IconCalendarOff size={96} stroke={1.2} />}
-      />
-    );
-  }
-
-  // Agrupa por día para que la lista sea fácil de recorrer.
-  const groups: { label: string; items: any[] }[] = [];
-  visibleScheduled.forEach((m) => {
-    const label = formatDayLabel(m.match.start_time);
-    const last = groups[groups.length - 1];
-    if (last != null && last.label === label) last.items.push(m);
-    else groups.push({ label, items: [m] });
-  });
-  if (visibleUnscheduled.length > 0) {
-    groups.push({ label: t('public_unscheduled'), items: visibleUnscheduled });
-  }
+function Champion({ result }: { result: TournamentResult }) {
+  const { t } = useTranslation();
+  const { champion, runner_up: runnerUp, top_scorer: topScorer } = result;
+  if (champion == null) return null;
 
   return (
-    <Stack gap="lg">
-      <SegmentedControl
-        fullWidth
-        value={filter}
-        onChange={(v) => setFilter(v as Filter)}
-        data={[
-          { value: 'all', label: t('public_filter_all') },
-          { value: 'upcoming', label: t('public_filter_upcoming') },
-          { value: 'played', label: t('public_filter_played') },
-        ]}
-      />
+    <Paper withBorder radius="lg" p="lg" className={classes.champion}>
+      <Group gap="md" wrap="nowrap">
+        <IconTrophy size={48} stroke={1.4} aria-hidden />
+        <div style={{ minWidth: 0 }}>
+          <Text c="dimmed">{t('ui_champion')}</Text>
+          <Title order={2} style={{ overflowWrap: 'anywhere' }}>
+            {champion.emoji ? `${champion.emoji} ` : ''}
+            {champion.name}
+          </Title>
+        </div>
+      </Group>
+      {runnerUp ? (
+        <Group gap="xs" mt="md" wrap="nowrap">
+          <Text c="dimmed">{t('ui_runner_up')}</Text>
+          <TeamBadge
+            name={runnerUp.name}
+            emoji={runnerUp.emoji}
+            imageUrl={teamLogoUrl(runnerUp.logo_path)}
+            size="sm"
+          />
+        </Group>
+      ) : null}
+      {topScorer ? (
+        <Text mt="xs">{t('ui_top_scorer', { name: topScorer.name, count: topScorer.goals })}</Text>
+      ) : null}
+    </Paper>
+  );
+}
 
-      {groups.length < 1 ? (
-        <Text ta="center" c="dimmed" py="xl">
-          {t('public_no_matches_filtered')}
-        </Text>
-      ) : (
-        groups.map((group) => (
-          <Stack gap="sm" key={group.label}>
-            <Text fw={800} tt="uppercase" size="sm" c="dimmed" style={{ letterSpacing: '0.05em' }}>
-              {group.label}
-            </Text>
-            {group.items.map((data) => (
-              <MatchCard
-                key={data.match.id}
-                data={data}
-                stageItemsLookup={stageItemsLookup}
-                matchesLookup={matchesLookup}
-              />
+function Overview({ tournament }: { tournament: Tournament }) {
+  const { t } = useTranslation();
+  const swr = getOverview(tournament.id);
+  const base = `/tournaments/${tournament.dashboard_endpoint}/dashboard`;
+  const overview = swr.data?.data;
+
+  if (overview == null) {
+    return swr.error ? <RequestErrorAlert error={swr.error} /> : <TableSkeletonTwoColumns />;
+  }
+
+  const results = overview.latest_results ?? [];
+  const scorers = overview.top_scorers ?? [];
+
+  return (
+    <Stack gap="xl">
+      {overview.result ? <Champion result={overview.result} /> : null}
+
+      {overview.next_match ? (
+        <Section title={t('ui_next_match')}>
+          <MatchSummaryCard match={overview.next_match} played={false} />
+        </Section>
+      ) : null}
+
+      <Section title={t('ui_latest_results')}>
+        {results.length < 1 ? (
+          <EmptyState message={t('ui_no_results_yet')} />
+        ) : (
+          results.map((match) => <MatchSummaryCard key={match.match_id} match={match} played />)
+        )}
+        <Button component={PreloadLink} href={`${base}/matches`} variant="default" w="fit-content">
+          {t('ui_all_matches')}
+        </Button>
+      </Section>
+
+      <Section title={t('ui_scorers')}>
+        {scorers.length < 1 ? (
+          <EmptyState message={t('ui_no_goals_yet')} />
+        ) : (
+          <ol className={classes.scorers}>
+            {scorers.map((scorer) => (
+              <li key={scorer.player_id}>
+                <span className={classes.name}>
+                  <PlayerLink playerId={scorer.player_id}>{scorer.name}</PlayerLink>
+                </span>
+                <span className={classes.goals}>
+                  {t('ui_goals_count', { count: scorer.goals })}
+                </span>
+              </li>
             ))}
-          </Stack>
-        ))
-      )}
+          </ol>
+        )}
+      </Section>
     </Stack>
   );
 }
 
-export default function DashboardSchedulePage() {
-  const { t } = useTranslation();
+export default function DashboardOverviewPage() {
   const tournamentDataFull = getTournamentResponseByEndpointName();
-  const tournamentValid = !React.isValidElement(tournamentDataFull);
+  if (React.isValidElement(tournamentDataFull)) return tournamentDataFull;
+  const tournament = tournamentDataFull as Tournament;
 
-  const swrStagesResponse = getStagesLive(tournamentValid ? tournamentDataFull.id : null);
-
-  if (!tournamentValid) {
-    return tournamentDataFull;
-  }
-
-  setTitle(getTournamentHeadTitle(tournamentDataFull));
-
-  const stageItemsLookup = responseIsValid(swrStagesResponse)
-    ? getStageItemLookup(swrStagesResponse)
-    : [];
-  const matchesLookup = responseIsValid(swrStagesResponse) ? getMatchLookup(swrStagesResponse) : [];
+  setTitle(getTournamentHeadTitle(tournament));
 
   return (
-    <DashboardShell tournamentData={tournamentDataFull}>
-      {responseIsValid(swrStagesResponse) ? (
-        <Schedule t={t} matchesLookup={matchesLookup} stageItemsLookup={stageItemsLookup} />
-      ) : swrStagesResponse.error ? (
-        <Center>
-          <Text c="dimmed">{t('public_loading_error')}</Text>
-        </Center>
-      ) : (
-        <TableSkeletonTwoColumns />
-      )}
+    <DashboardShell tournamentData={tournament}>
+      <Overview tournament={tournament} />
     </DashboardShell>
   );
 }

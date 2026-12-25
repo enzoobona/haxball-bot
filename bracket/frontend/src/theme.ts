@@ -1,5 +1,7 @@
 import { createTheme } from '@mantine/core';
 
+import './brand.css';
+
 // Paleta: tonalidades de rojo (acción / marca), negro y grises (base), blanco (texto).
 const red = [
   '#fff0f0',
@@ -14,32 +16,32 @@ const red = [
   '#780e15',
 ] as const;
 
-// Reemplaza la escala `dark` de Mantine por negros / grises neutros.
+// Reemplaza la escala `dark` de Mantine por negros cálidos, a tono con el emblema.
 const dark = [
-  '#ececee',
-  '#c8c8cd',
-  '#a1a1a8',
-  '#75757d',
-  '#3b3b41',
-  '#2a2a2f',
-  '#1e1e22',
-  '#151518',
-  '#0f0f11',
-  '#08080a',
+  '#efebe4',
+  '#cdc7bd',
+  '#aaa297',
+  '#7d766c',
+  '#413b35',
+  '#2e2925',
+  '#211d1a',
+  '#171412',
+  '#0f0d0c',
+  '#0a0908',
 ] as const;
 
-// Crema del emblema. Usar como `cream.3` o var(--mantine-color-cream-3).
+// Crema del emblema (`cream.3` es el tono exacto). Para texto usar var(--ui-heading).
 const cream = [
   '#fdf8ee',
-  '#f9efdc',
-  '#f2e0bd',
-  '#ead09e',
-  '#e3c285',
-  '#d6ad66',
-  '#bd924b',
-  '#96713a',
-  '#72562d',
-  '#4f3b1f',
+  '#f8ecd5',
+  '#efd8ae',
+  '#e4c084',
+  '#d9b06c',
+  '#c99c56',
+  '#a67d3e',
+  '#835f2c',
+  '#62461f',
+  '#432f14',
 ] as const;
 
 export const theme = createTheme({

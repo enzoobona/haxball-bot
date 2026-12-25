@@ -45,14 +45,26 @@ function StageHeader({ stageItem }: { stageItem: StageItemWithRounds }) {
   );
 }
 
+// Un puesto clasifica si una fase posterior lo toma como entrada.
+function getQualifyingPositions(stageItemsLookup: any, stageItemId: number) {
+  const inputs: any[] = Object.values(stageItemsLookup).flatMap((item: any) => item.inputs);
+  return new Set<number>(
+    inputs
+      .filter((input) => input.winner_from_stage_item_id === stageItemId)
+      .map((input) => input.winner_position),
+  );
+}
+
 export function StandingsContent({
   swrStagesResponse,
   fontSizeInPixels,
   maxTeamsToDisplay,
+  groupsOnly = false,
 }: {
   swrStagesResponse: SWRResponse<StagesWithStageItemsResponse>;
   fontSizeInPixels: number;
   maxTeamsToDisplay: number;
+  groupsOnly?: boolean;
 }) {
   const { t } = useTranslation();
 
@@ -64,6 +76,13 @@ export function StandingsContent({
 
   const rows = Object.keys(stageItemTeamLookup)
     .filter((stageItemId) => stageItemsLookup[stageItemId] != null)
+    // En la vista pública las eliminatorias se ven en «Llaves», no como tabla.
+    .filter(
+      (stageItemId, _, ids) =>
+        !groupsOnly ||
+        stageItemsLookup[stageItemId].type !== 'SINGLE_ELIMINATION' ||
+        ids.every((id) => stageItemsLookup[id]?.type === 'SINGLE_ELIMINATION'),
+    )
     .sort((si1: any, si2: any) =>
       stageItemsLookup[si1].name.localeCompare(stageItemsLookup[si2].name),
     )
@@ -80,6 +99,7 @@ export function StandingsContent({
             stageItemsLookup={stageItemsLookup}
             fontSizeInPixels={fontSizeInPixels}
             maxTeamsToDisplay={maxTeamsToDisplay}
+            qualifyingPositions={getQualifyingPositions(stageItemsLookup, stageItem.id)}
           />
         </Paper>
       );
@@ -119,6 +139,7 @@ export default function DashboardStandingsPage() {
           swrStagesResponse={swrStagesResponse}
           fontSizeInPixels={16}
           maxTeamsToDisplay={100}
+          groupsOnly
         />
       )}
     </DashboardShell>

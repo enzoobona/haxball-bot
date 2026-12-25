@@ -60,7 +60,12 @@ export default function MatchCard({
             </Badge>
           ) : null}
           {match.number != null ? (
-            <Text size="sm" fw={800} c="brand" title={t('match_number_short', { number: match.number })}>
+            <Text
+              size="sm"
+              fw={800}
+              c="var(--ui-accent-text)"
+              title={t('match_number_short', { number: match.number })}
+            >
               #{match.number}
             </Text>
           ) : null}

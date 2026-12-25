@@ -1,0 +1,31 @@
+.champion {
+  border-color: var(--mantine-color-cream-5);
+  color: var(--ui-heading);
+}
+
+.scorers {
+  margin: 0;
+  padding-left: var(--mantine-spacing-lg);
+
+  & li {
+    padding-block: rem(10px);
+    border-bottom: rem(1px) solid var(--mantine-color-default-border);
+  }
+
+  & li::marker {
+    color: var(--mantine-color-dimmed);
+  }
+}
+
+.name {
+  display: inline-block;
+  max-width: 70%;
+  vertical-align: bottom;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.goals {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}

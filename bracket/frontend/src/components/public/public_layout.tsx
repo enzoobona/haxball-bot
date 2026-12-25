@@ -81,10 +81,16 @@ export function PublicHeader() {
 }
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   return (
-    <div className={classes.page}>
+    <div className={`${classes.page} ui-public`}>
+      <a href="#contenido" className={classes.skip}>
+        {t('ui_skip_to_content')}
+      </a>
       <PublicHeader />
-      <main className={classes.main}>{children}</main>
+      <main id="contenido" tabIndex={-1} className={classes.main}>
+        {children}
+      </main>
       <DashboardFooter />
     </div>
   );

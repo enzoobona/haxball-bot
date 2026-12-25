@@ -1,0 +1,22 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  min-height: rem(40px);
+
+  & > :first-child {
+    min-width: 0;
+  }
+
+  &[data-lost] {
+    color: var(--mantine-color-dimmed);
+  }
+}
+
+.score {
+  font-family: var(--mantine-font-family-headings);
+  font-size: rem(28px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}

@@ -31,3 +31,17 @@
     background: light-dark(var(--mantine-color-brand-0), rgba(217, 32, 39, 0.16));
   }
 }
+
+.qualifies > td:first-child {
+  box-shadow: inset rem(5px) 0 0 var(--mantine-color-cream-4);
+}
+
+.legend::before {
+  content: '';
+  display: inline-block;
+  width: rem(5px);
+  height: rem(14px);
+  margin-right: rem(8px);
+  vertical-align: middle;
+  background: var(--mantine-color-cream-4);
+}

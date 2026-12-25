@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Stack component="section" gap="sm">
-      <Title order={2} size="h3" c="cream.2">
+      <Title order={2} size="h3" c="var(--ui-heading)">
         {title}
       </Title>
       {children}

@@ -39,3 +39,18 @@
     background: #4752c4;
   }
 }
+
+.skip {
+  position: absolute;
+  left: var(--mantine-spacing-md);
+  top: -100px;
+  z-index: 200;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-md);
+  color: var(--mantine-color-white);
+  background: var(--mantine-color-brand-filled);
+
+  &:focus {
+    top: var(--mantine-spacing-xs);
+  }
+}

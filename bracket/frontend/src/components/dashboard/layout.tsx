@@ -14,11 +14,12 @@ import {
   IconBrackets,
   IconCalendar,
   IconChartBar,
+  IconHome,
   IconListNumbers,
   IconUsers,
 } from '@tabler/icons-react';
 import i18n from 'i18next';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import QRCode from 'react-qr-code';
 import { useLocation } from 'react-router';
@@ -100,9 +101,22 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
   const base = `/tournaments/${endpoint}/dashboard`;
   const pathName = location.pathname.replace('[id]', endpoint).replace(/\/+$/, '');
   const finished = tournamentData.status === 'ARCHIVED';
+  const upcoming = !finished && new Date(tournamentData.start_time).getTime() > Date.now();
+  const tabsRef = useRef<HTMLElement>(null);
+
+  // En el celular no entran todas las pestañas: la activa se trae a la vista.
+  useEffect(() => {
+    const nav = tabsRef.current;
+    const active = nav?.querySelector<HTMLElement>('[data-active]');
+    if (nav && active) {
+      nav.scrollLeft =
+        active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.clientWidth) / 2;
+    }
+  }, [pathName]);
 
   const tabs = [
-    { link: base, label: t('matches_title'), icon: IconCalendar },
+    { link: base, label: t('ui_tab_overview'), icon: IconHome },
+    { link: `${base}/matches`, label: t('matches_title'), icon: IconCalendar },
     { link: `${base}/bracket`, label: t('bracket_title'), icon: IconBrackets },
     { link: `${base}/standings`, label: t('standings_title'), icon: IconListNumbers },
     { link: `${base}/stats`, label: t('stats_title'), icon: IconChartBar },
@@ -131,7 +145,11 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
             </Title>
             <Group gap="xs" mt={6}>
               <Badge color={finished ? 'gray' : 'brand'} variant={finished ? 'light' : 'filled'}>
-                {finished ? t('public_archived_badge') : t('public_open_badge')}
+                {finished
+                  ? t('public_archived_badge')
+                  : upcoming
+                    ? t('ui_upcoming_badge')
+                    : t('public_open_badge')}
               </Badge>
               {finished ? null : (
                 <Text size="xs" c="dimmed">
@@ -144,7 +162,7 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
       </Container>
 
       <Container size="lg">
-        <nav className={classes.tabs} aria-label={tournamentData.name}>
+        <nav ref={tabsRef} className={classes.tabs} aria-label={tournamentData.name}>
           {tabs.map((tab) => (
             <PreloadLink
               href={tab.link}

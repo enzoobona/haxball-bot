@@ -1,4 +1,4 @@
-import { Avatar, Center, Group, Paper, Table, Text, Tooltip } from '@mantine/core';
+import { Avatar, Center, Group, Paper, Table, Text, Tooltip, VisuallyHidden } from '@mantine/core';
 
 import { useTranslation } from 'react-i18next';
 
@@ -19,12 +19,14 @@ export function StandingsTableForStageItem({
   stageItem,
   stageItemsLookup,
   maxTeamsToDisplay,
+  qualifyingPositions,
 }: {
   teams_with_inputs: StageItemInputFinal[];
   stageItem: StageItemWithRounds;
   fontSizeInPixels?: number;
   stageItemsLookup: any;
   maxTeamsToDisplay: number;
+  qualifyingPositions?: Set<number>;
 }) {
   const { t } = useTranslation();
 
@@ -59,25 +61,31 @@ export function StandingsTableForStageItem({
     const teamName = formatStageItemInput(team_with_input, stageItemsLookup);
 
     const team = team_with_input.team;
+    const qualifies = qualifyingPositions?.has(index + 1) ?? false;
 
     return (
-      <Table.Tr key={team_with_input.id}>
-        <Table.Td style={{ width: '4rem' }}>
+      <Table.Tr key={team_with_input.id} className={qualifies ? classes.qualifies : undefined}>
+        <Table.Td w={{ base: '2.75rem', xs: '4rem' }} px={{ base: 4, xs: 'sm' }}>
           <Center>
-            <div className={classes.position} data-position={index + 1 <= 3 ? index + 1 : undefined}>
+            <div
+              className={classes.position}
+              data-position={index + 1 <= 3 ? index + 1 : undefined}
+            >
               {index + 1}
             </div>
+            {qualifies ? <VisuallyHidden>{t('ui_qualifies')}</VisuallyHidden> : null}
           </Center>
         </Table.Td>
 
         {/* width 100% + maxWidth 0: la columna del nombre se achica (con "…") y deja ver los puntos. */}
         <Table.Td style={{ width: '100%', maxWidth: 0 }}>
-          <Group gap="sm" wrap="nowrap">
+          <Group gap={8} wrap="nowrap">
             <Avatar
               src={team.logo_path ? `${getBaseApiUrl()}/static/team-logos/${team.logo_path}` : null}
               alt={team.name}
               radius="xl"
               size="2.25rem"
+              visibleFrom="xs"
             >
               {team.name.slice(0, 2).toUpperCase()}
             </Avatar>
@@ -106,7 +114,7 @@ export function StandingsTableForStageItem({
           <Text fw={500}>{team_with_input.losses ?? 0}</Text>
         </Table.Td>
 
-        <Table.Td style={{ width: '6rem', textAlign: 'center' }}>
+        <Table.Td w={{ base: '3.5rem', xs: '6rem' }} ta="center">
           <Text fw={800} size="lg">
             {team_with_input.points ?? 0}
           </Text>
@@ -158,6 +166,11 @@ export function StandingsTableForStageItem({
 
         <Table.Tbody>{rows}</Table.Tbody>
       </TableLayoutLarge>
+      {qualifyingPositions?.size ? (
+        <Text size="sm" c="dimmed" p="sm" className={classes.legend}>
+          {t('ui_qualifying_legend')}
+        </Text>
+      ) : null}
     </Paper>
   );
 }

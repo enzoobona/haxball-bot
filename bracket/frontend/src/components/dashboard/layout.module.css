@@ -23,9 +23,9 @@
 }
 
 .title {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  line-height: 1.1;
-  text-transform: uppercase;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1.05;
+  color: var(--ui-heading);
   overflow-wrap: anywhere;
 }
 
@@ -50,14 +50,27 @@
   padding: rem(10px) var(--mantine-spacing-md);
   font-size: var(--mantine-font-size-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  min-height: rem(44px);
   text-decoration: none;
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    padding-inline: var(--mantine-spacing-sm);
+
+    & svg {
+      display: none;
+    }
+  }
+
   color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
   border-bottom: rem(3px) solid transparent;
   transition:
     color 120ms ease,
     border-color 120ms ease;
+
+  &:focus-visible {
+    outline: rem(2px) solid var(--mantine-color-brand-filled);
+    outline-offset: rem(-2px);
+  }
 
   @mixin hover {
     color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
