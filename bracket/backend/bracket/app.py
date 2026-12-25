@@ -18,14 +18,19 @@ from bracket.logic.uploaded_files import StaticFilesWithDatabaseFallback, init_u
 from bracket.models.metrics import RequestDefinition, get_request_metrics
 from bracket.routes import (
     auth,
+    catalog,
     clubs,
     courts,
+    groups_cup,
     haxball,
     internals,
+    leaderboard,
     matches,
+    overview,
     players,
     rankings,
     rounds,
+    signups,
     stage_item_inputs,
     stage_items,
     stages,
@@ -83,6 +88,11 @@ routers = {
     "Teams": teams.router,
     "Tournaments": tournaments.router,
     "Users": users.router,
+    "Overview": overview.router,
+    "Groups Cup": groups_cup.router,
+    "Signups": signups.router,
+    "Catalog": catalog.router,
+    "Leaderboard": leaderboard.router,
 }
 
 table_of_contents = "\n\n".join(
@@ -158,7 +168,11 @@ async def generic_exception_handler(request: Request, exc: Exception) -> JSONRes
     return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
 
-app.mount(f"{config.api_prefix}/static", StaticFilesWithDatabaseFallback(directory="static"), name="static")
+app.mount(
+    f"{config.api_prefix}/static",
+    StaticFilesWithDatabaseFallback(directory="static"),
+    name="static",
+)
 
 for tag, router in routers.items():
     assert router.prefix == config.api_prefix, f"Prefix not set on router with tag `{tag}`"

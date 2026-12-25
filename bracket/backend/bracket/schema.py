@@ -1,3 +1,5 @@
+from typing import Any
+
 from sqlalchemy import (
     Column,
     ForeignKey,
@@ -51,6 +53,11 @@ tournaments = Table(
         server_default="OPEN",
         index=True,
     ),
+    # Estreno e inscripción individual. signup_capacity NULL = sin cupo.
+    Column("signup_enabled", Boolean, nullable=False, server_default="f"),
+    Column("signup_capacity", Integer, nullable=True),
+    Column("signup_closes_at", DateTimeTZ, nullable=True),
+    Column("announcement", Text, nullable=True),
 )
 
 stages = Table(
@@ -173,12 +180,18 @@ teams = Table(
     Column("shirt_text_color", String, nullable=True),
     Column("shirt_angle", Integer, nullable=False, server_default="180"),
     Column("emoji", String, nullable=True),
+    Column(
+        "catalog_team_id",
+        BigInteger,
+        ForeignKey("catalog_teams.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+    ),
 )
 
 players = Table(
     "players",
     metadata,
-
     Column("id", BigInteger, primary_key=True, index=True),
     Column("name", String, nullable=False, index=True),
     Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
@@ -189,19 +202,14 @@ players = Table(
         index=True,
         nullable=False,
     ),
-
     Column("elo_score", Float, nullable=False),
     Column("swiss_score", Float, nullable=False),
-
     Column("wins", Integer, nullable=False, server_default="0"),
     Column("draws", Integer, nullable=False, server_default="0"),
     Column("losses", Integer, nullable=False, server_default="0"),
-
     Column("goals", Integer, nullable=False, server_default="0"),
     Column("assists", Integer, nullable=False, server_default="0"),
-
     Column("active", Boolean, nullable=False, index=True, server_default="t"),
-
     # Jugador con cuenta (perfil) al que pertenece esta fila del torneo. NULL = jugador sin cuenta.
     Column(
         "profile_id",
@@ -349,7 +357,6 @@ rankings = Table(
 match_player_stats = Table(
     "match_player_stats",
     metadata,
-
     Column(
         "id",
         BigInteger,
@@ -357,7 +364,6 @@ match_player_stats = Table(
         index=True,
         autoincrement=True,
     ),
-
     Column(
         "match_id",
         BigInteger,
@@ -365,7 +371,6 @@ match_player_stats = Table(
         nullable=False,
         index=True,
     ),
-
     Column(
         "player_id",
         BigInteger,
@@ -373,7 +378,6 @@ match_player_stats = Table(
         nullable=False,
         index=True,
     ),
-
     Column(
         "team_id",
         BigInteger,
@@ -381,21 +385,18 @@ match_player_stats = Table(
         nullable=False,
         index=True,
     ),
-
     Column(
         "goals",
         Integer,
         nullable=False,
         server_default="0",
     ),
-
     Column(
         "assists",
         Integer,
         nullable=False,
         server_default="0",
     ),
-
     UniqueConstraint("match_id", "player_id"),
 )
 
@@ -408,4 +409,63 @@ uploaded_files = Table(
     Column("path", String, primary_key=True),
     Column("data", LargeBinary, nullable=False),
     Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
+)
+
+
+def _fk(name: str, target: str, ondelete: str = "CASCADE", **kwargs: Any) -> "Column[Any]":
+    return Column(name, BigInteger, ForeignKey(target, ondelete=ondelete), **kwargs)
+
+
+# Catálogo de clubes y selecciones. `club_id` es la organización que lo administra.
+catalog_teams = Table(
+    "catalog_teams",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    _fk("club_id", "clubs.id", nullable=False, index=True),
+    Column("name", String, nullable=False),
+    Column("kind", Enum("CLUB", "NATIONAL", name="catalog_team_kind"), nullable=False),
+    Column("emoji", String, nullable=True),
+    Column("image_path", String, nullable=True),
+    Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
+    UniqueConstraint("club_id", "name"),
+)
+
+# Inscripciones individuales. El orden de la lista de espera sale de `created`.
+tournament_signups = Table(
+    "tournament_signups",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    _fk("tournament_id", "tournaments.id", nullable=False, index=True),
+    _fk("profile_id", "player_profiles.id", nullable=False, index=True),
+    Column(
+        "status",
+        Enum("PENDING", "CONFIRMED", "WAITLIST", "REJECTED", name="signup_status"),
+        nullable=False,
+        server_default="PENDING",
+    ),
+    Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
+    UniqueConstraint("tournament_id", "profile_id"),
+)
+
+# Configuración del asistente de grupos + copa.
+group_cup_settings = Table(
+    "group_cup_settings",
+    metadata,
+    _fk("tournament_id", "tournaments.id", primary_key=True, autoincrement=False),
+    _fk("group_stage_id", "stages.id", nullable=False),
+    _fk("cup_stage_id", "stages.id", nullable=False),
+    Column("qualifiers_per_group", Integer, nullable=False),
+    Column("best_thirds", Integer, nullable=False, server_default="0"),
+    Column("advanced_at", DateTimeTZ, nullable=True),
+)
+
+# Podio. El goleador se calcula. `third_place_team_id` queda reservado para más adelante.
+tournament_results = Table(
+    "tournament_results",
+    metadata,
+    _fk("tournament_id", "tournaments.id", primary_key=True, autoincrement=False),
+    _fk("champion_team_id", "teams.id", "SET NULL", nullable=True),
+    _fk("runner_up_team_id", "teams.id", "SET NULL", nullable=True),
+    _fk("third_place_team_id", "teams.id", "SET NULL", nullable=True),
+    Column("decided_at", DateTimeTZ, nullable=False, server_default=func.now()),
 )
