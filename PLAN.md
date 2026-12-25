@@ -83,3 +83,13 @@ Sale de la tabla `players` agrupada por `profile_id`. Los títulos dependen de l
 **D:** Leé PLAN.md y hacé la tarea D en la rama `ui`, partiendo de `base`. Usá las skills de diseño que tengas. Respetá las reglas de conflictos.
 
 **Cierre:** Leé PLAN.md, uní las ramas, hacé la Fase 2 y revisá todo con los tests.
+
+## Fase 0: hecha (rama `base`)
+- Migración `a1b2c3d4e5f6`: tablas `catalog_teams`, `tournament_signups`, `group_cup_settings`, `tournament_results`; columnas de inscripción en `tournaments` y `teams.catalog_team_id`.
+- Rutas en `routes/{leaderboard,catalog,signups,groups_cup,overview}.py`. Las lecturas devuelven vacío y las escrituras responden 501.
+- Modelos en `models/db/features.py`. Al cambiarlos: `uv run ./cli.py generate-openapi` y `pnpm run openapi-ts`.
+- `openapi-ts` formatea todo el frontend: descartar los cambios fuera de `src/openapi` que no sean de la tarea.
+- `components/shared`: `TeamBadge`, `Section`, `EmptyState`. Color `cream` en `theme.ts`.
+- Pendiente de A: puntos 3/1/0 al crear el ranking.
+- Pendiente de B y D: filtrar por `dashboard_public` en `/premieres` y `/home`. De C: decidir si `/leaderboard` incluye torneos privados.
+- `mypy` ya traía 2 errores en `routes/matches.py`.
