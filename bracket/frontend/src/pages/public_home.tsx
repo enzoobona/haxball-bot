@@ -28,6 +28,7 @@ import { Tournament } from '@openapi';
 import { getBaseApiUrl, getPublicTournaments } from '@services/adapter';
 import { DISCORD_URL, SITE_NAME, SITE_TAGLINE, STREAM_URL } from '../config';
 import classes from './public_home.module.css';
+import LeaderboardPage from './leaderboard';
 
 function TournamentCard({ tournament }: { tournament: Tournament }) {
   const { t } = useTranslation();
@@ -181,6 +182,7 @@ export default function PublicHomePage() {
           {t('tournaments_public_title')}
         </Title>
         <TournamentList />
+        <LeaderboardPage />
       </Container>
     </PublicLayout>
   );
