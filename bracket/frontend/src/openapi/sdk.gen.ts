@@ -133,6 +133,8 @@ import type {
   GetLeaderboardLeaderboardGetData,
   GetLeaderboardLeaderboardGetErrors,
   GetLeaderboardLeaderboardGetResponses,
+  GetLeaderboardTournamentsLeaderboardTournamentsGetData,
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
@@ -738,6 +740,30 @@ export const getLeaderboardLeaderboardGet = <ThrowOnError extends boolean = fals
   >({
     responseType: 'json',
     url: '/leaderboard',
+    ...options,
+  });
+
+/**
+ * Get Leaderboard Tournaments
+ *
+ * Torneos del filtro del leaderboard. Público.
+ */
+export const getLeaderboardTournamentsLeaderboardTournamentsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<GetLeaderboardTournamentsLeaderboardTournamentsGetData, ThrowOnError>,
+): RequestResult<
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
+  unknown,
+  ThrowOnError
+> =>
+  (options?.client ?? client).get<
+    GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
+    unknown,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/leaderboard/tournaments',
     ...options,
   });
 

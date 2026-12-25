@@ -503,6 +503,30 @@ export type LeaderboardRow = {
 };
 
 /**
+ * LeaderboardTournament
+ */
+export type LeaderboardTournament = {
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Name
+   */
+  name: string;
+};
+
+/**
+ * LeaderboardTournamentsResponse
+ */
+export type LeaderboardTournamentsResponse = {
+  /**
+   * Data
+   */
+  data: Array<LeaderboardTournament>;
+};
+
+/**
  * LinkCode
  */
 export type LinkCode = {
@@ -3452,6 +3476,23 @@ export type GetLeaderboardLeaderboardGetResponses = {
 
 export type GetLeaderboardLeaderboardGetResponse =
   GetLeaderboardLeaderboardGetResponses[keyof GetLeaderboardLeaderboardGetResponses];
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/leaderboard/tournaments';
+};
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: LeaderboardTournamentsResponse;
+};
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponse =
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses[keyof GetLeaderboardTournamentsLeaderboardTournamentsGetResponses];
 
 export type GetMetricsMetricsGetData = {
   body?: never;
