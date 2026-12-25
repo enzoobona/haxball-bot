@@ -143,7 +143,6 @@ export default function LeaderboardPage() {
   }));
 
   return (
-    <PublicLayout>
       <Container size="lg" py="xl">
         <Stack gap="md">
           <Title order={1}>{t('leaderboard_title')}</Title>
@@ -171,6 +170,5 @@ export default function LeaderboardPage() {
           )}
         </Stack>
       </Container>
-    </PublicLayout>
   );
 }
