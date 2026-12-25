@@ -85,6 +85,20 @@
         "title": "Body_update_team_logo_tournaments__tournament_id__teams__team_id__logo_post",
         "type": "object"
       },
+      "Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post",
+        "type": "object"
+      },
       "Body_upload_logo_tournaments__tournament_id__logo_post": {
         "properties": {
           "file": {
@@ -104,6 +118,130 @@
           "file"
         ],
         "title": "Body_upload_logo_tournaments__tournament_id__logo_post",
+        "type": "object"
+      },
+      "CatalogTeam": {
+        "properties": {
+          "club_id": {
+            "title": "Club Id",
+            "type": "integer"
+          },
+          "emoji": {
+            "anyOf": [
+              {
+                "maxLength": 8,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emoji"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Path"
+          },
+          "kind": {
+            "enum": [
+              "CLUB",
+              "NATIONAL"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "emoji",
+          "id",
+          "club_id",
+          "image_path"
+        ],
+        "title": "CatalogTeam",
+        "type": "object"
+      },
+      "CatalogTeamBody": {
+        "properties": {
+          "emoji": {
+            "anyOf": [
+              {
+                "maxLength": 8,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emoji"
+          },
+          "kind": {
+            "enum": [
+              "CLUB",
+              "NATIONAL"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "emoji"
+        ],
+        "title": "CatalogTeamBody",
+        "type": "object"
+      },
+      "CatalogTeamResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CatalogTeam"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "CatalogTeamResponse",
+        "type": "object"
+      },
+      "CatalogTeamsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogTeam"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "CatalogTeamsResponse",
         "type": "object"
       },
       "Club": {
@@ -428,6 +566,43 @@
         "title": "FullTeamWithPlayers",
         "type": "object"
       },
+      "GroupsCupBody": {
+        "properties": {
+          "best_thirds": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Best Thirds",
+            "type": "integer"
+          },
+          "group_count": {
+            "maximum": 16.0,
+            "minimum": 2.0,
+            "title": "Group Count",
+            "type": "integer"
+          },
+          "qualifiers_per_group": {
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Qualifiers Per Group",
+            "type": "integer"
+          },
+          "team_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "group_count",
+          "qualifiers_per_group",
+          "best_thirds",
+          "team_ids"
+        ],
+        "title": "GroupsCupBody",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -560,6 +735,133 @@
           "already_linked"
         ],
         "title": "HaxballLinkResult",
+        "type": "object"
+      },
+      "Home": {
+        "properties": {
+          "current_tournament": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Premiere"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "leaderboard": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/LeaderboardRow"
+            },
+            "title": "Leaderboard",
+            "type": "array"
+          },
+          "next_premiere": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Premiere"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "current_tournament",
+          "next_premiere",
+          "leaderboard"
+        ],
+        "title": "Home",
+        "type": "object"
+      },
+      "HomeResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Home"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "HomeResponse",
+        "type": "object"
+      },
+      "LeaderboardResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/LeaderboardRow"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "LeaderboardResponse",
+        "type": "object"
+      },
+      "LeaderboardRow": {
+        "properties": {
+          "assists": {
+            "default": 0,
+            "title": "Assists",
+            "type": "integer"
+          },
+          "draws": {
+            "default": 0,
+            "title": "Draws",
+            "type": "integer"
+          },
+          "goals": {
+            "default": 0,
+            "title": "Goals",
+            "type": "integer"
+          },
+          "losses": {
+            "default": 0,
+            "title": "Losses",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "played": {
+            "default": 0,
+            "title": "Played",
+            "type": "integer"
+          },
+          "profile_id": {
+            "title": "Profile Id",
+            "type": "integer"
+          },
+          "titles": {
+            "default": 0,
+            "title": "Titles",
+            "type": "integer"
+          },
+          "wins": {
+            "default": 0,
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "profile_id",
+          "name",
+          "titles",
+          "played",
+          "wins",
+          "draws",
+          "losses",
+          "goals",
+          "assists"
+        ],
+        "title": "LeaderboardRow",
         "type": "object"
       },
       "LinkCode": {
@@ -1134,6 +1436,66 @@
           "new_position"
         ],
         "title": "MatchRescheduleBody",
+        "type": "object"
+      },
+      "MatchSummary": {
+        "properties": {
+          "match_id": {
+            "title": "Match Id",
+            "type": "integer"
+          },
+          "score1": {
+            "default": 0,
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "default": 0,
+            "title": "Score2",
+            "type": "integer"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "team1": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "team2": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "match_id",
+          "start_time",
+          "team1",
+          "team2",
+          "score1",
+          "score2"
+        ],
+        "title": "MatchSummary",
         "type": "object"
       },
       "MatchWithDetails": {
@@ -2306,6 +2668,106 @@
         "title": "PlayersStatsResponse",
         "type": "object"
       },
+      "Premiere": {
+        "properties": {
+          "announcement": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Announcement"
+          },
+          "confirmed_count": {
+            "default": 0,
+            "title": "Confirmed Count",
+            "type": "integer"
+          },
+          "dashboard_endpoint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dashboard Endpoint"
+          },
+          "logo_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Path"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "signup_capacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Capacity"
+          },
+          "signup_open": {
+            "default": false,
+            "title": "Signup Open",
+            "type": "boolean"
+          },
+          "start_time": {
+            "format": "date-time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "tournament_id": {
+            "title": "Tournament Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tournament_id",
+          "name",
+          "start_time",
+          "dashboard_endpoint",
+          "logo_path",
+          "announcement",
+          "signup_open",
+          "signup_capacity",
+          "confirmed_count"
+        ],
+        "title": "Premiere",
+        "type": "object"
+      },
+      "PremieresResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Premiere"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "PremieresResponse",
+        "type": "object"
+      },
       "ProfileStats": {
         "properties": {
           "assists": {
@@ -2675,6 +3137,145 @@
           "matches"
         ],
         "title": "RoundWithMatches",
+        "type": "object"
+      },
+      "Signup": {
+        "properties": {
+          "created": {
+            "format": "date-time",
+            "title": "Created",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "profile_id": {
+            "title": "Profile Id",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "CONFIRMED",
+              "WAITLIST",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "profile_id",
+          "name",
+          "status",
+          "created"
+        ],
+        "title": "Signup",
+        "type": "object"
+      },
+      "SignupResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Signup"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "SignupResponse",
+        "type": "object"
+      },
+      "SignupSettingsBody": {
+        "properties": {
+          "announcement": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Announcement"
+          },
+          "signup_capacity": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Capacity"
+          },
+          "signup_closes_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signup Closes At"
+          },
+          "signup_enabled": {
+            "title": "Signup Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "signup_enabled",
+          "signup_capacity",
+          "signup_closes_at",
+          "announcement"
+        ],
+        "title": "SignupSettingsBody",
+        "type": "object"
+      },
+      "SignupStatusBody": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PENDING",
+              "CONFIRMED",
+              "WAITLIST",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "SignupStatusBody",
+        "type": "object"
+      },
+      "SignupsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Signup"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "SignupsResponse",
         "type": "object"
       },
       "SingleCourtResponse": {
@@ -3877,6 +4478,48 @@
         "title": "TeamProfileResponse",
         "type": "object"
       },
+      "TeamSummary": {
+        "properties": {
+          "emoji": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emoji"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "logo_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Path"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "emoji",
+          "logo_path"
+        ],
+        "title": "TeamSummary",
+        "type": "object"
+      },
       "TeamsWithPlayersResponse": {
         "properties": {
           "data": {
@@ -3927,6 +4570,29 @@
           "data"
         ],
         "title": "TokenResponse",
+        "type": "object"
+      },
+      "TopScorer": {
+        "properties": {
+          "goals": {
+            "title": "Goals",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player_id",
+          "name",
+          "goals"
+        ],
+        "title": "TopScorer",
         "type": "object"
       },
       "Tournament": {
@@ -4102,6 +4768,60 @@
         "title": "TournamentCreateBody",
         "type": "object"
       },
+      "TournamentOverview": {
+        "properties": {
+          "latest_results": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/MatchSummary"
+            },
+            "title": "Latest Results",
+            "type": "array"
+          },
+          "next_match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "$ref": "#/components/schemas/TournamentResult",
+            "default": {}
+          },
+          "top_scorers": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TopScorer"
+            },
+            "title": "Top Scorers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "next_match",
+          "latest_results",
+          "top_scorers",
+          "result"
+        ],
+        "title": "TournamentOverview",
+        "type": "object"
+      },
+      "TournamentOverviewResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TournamentOverview"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "TournamentOverviewResponse",
+        "type": "object"
+      },
       "TournamentResponse": {
         "properties": {
           "data": {
@@ -4112,6 +4832,59 @@
           "data"
         ],
         "title": "TournamentResponse",
+        "type": "object"
+      },
+      "TournamentResult": {
+        "properties": {
+          "champion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runner_up": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TeamSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "top_scorer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TopScorer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "champion",
+          "runner_up",
+          "top_scorer"
+        ],
+        "title": "TournamentResult",
+        "type": "object"
+      },
+      "TournamentResultResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TournamentResult"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "TournamentResultResponse",
         "type": "object"
       },
       "TournamentStatus": {
@@ -4399,7 +5172,7 @@
     }
   },
   "info": {
-    "description": "\n### Description\nThis API allows you to do everything the frontend of [Bracket](https://github.com/evroon/bracket)\nallows you to do (the frontend uses this API as well).\n\nFore more information, see the [documentation](https://docs.bracketapp.nl).\n\n### Table of Contents\n*(links only work for [ReDoc](https://api.bracketapp.nl/redoc), not for Swagger UI)*\n\n- [Auth](#tag/Auth)\n\n- [Clubs](#tag/Clubs)\n\n- [Courts](#tag/Courts)\n\n- [Haxball](#tag/Haxball)\n\n- [Internals](#tag/Internals)\n\n- [Matches](#tag/Matches)\n\n- [Players](#tag/Players)\n\n- [Rankings](#tag/Rankings)\n\n- [Rounds](#tag/Rounds)\n\n- [Stage Items](#tag/Stage-Items)\n\n- [Stage Item Inputs](#tag/Stage-Item-Inputs)\n\n- [Stages](#tag/Stages)\n\n- [Stats](#tag/Stats)\n\n- [Teams](#tag/Teams)\n\n- [Tournaments](#tag/Tournaments)\n\n- [Users](#tag/Users)\n\n### Links\nGitHub: <https://github.com/evroon/bracket>\n\nDocs: <https://docs.bracketapp.nl>\n\nDemo: <https://www.bracketapp.nl/demo>\n\nAPI docs (Redoc): <https://api.bracketapp.nl/redoc>\n\nAPI docs (Swagger UI): <https://api.bracketapp.nl/docs>\n",
+    "description": "\n### Description\nThis API allows you to do everything the frontend of [Bracket](https://github.com/evroon/bracket)\nallows you to do (the frontend uses this API as well).\n\nFore more information, see the [documentation](https://docs.bracketapp.nl).\n\n### Table of Contents\n*(links only work for [ReDoc](https://api.bracketapp.nl/redoc), not for Swagger UI)*\n\n- [Auth](#tag/Auth)\n\n- [Clubs](#tag/Clubs)\n\n- [Courts](#tag/Courts)\n\n- [Haxball](#tag/Haxball)\n\n- [Internals](#tag/Internals)\n\n- [Matches](#tag/Matches)\n\n- [Players](#tag/Players)\n\n- [Rankings](#tag/Rankings)\n\n- [Rounds](#tag/Rounds)\n\n- [Stage Items](#tag/Stage-Items)\n\n- [Stage Item Inputs](#tag/Stage-Item-Inputs)\n\n- [Stages](#tag/Stages)\n\n- [Stats](#tag/Stats)\n\n- [Teams](#tag/Teams)\n\n- [Tournaments](#tag/Tournaments)\n\n- [Users](#tag/Users)\n\n- [Overview](#tag/Overview)\n\n- [Groups Cup](#tag/Groups-Cup)\n\n- [Signups](#tag/Signups)\n\n- [Catalog](#tag/Catalog)\n\n- [Leaderboard](#tag/Leaderboard)\n\n### Links\nGitHub: <https://github.com/evroon/bracket>\n\nDocs: <https://docs.bracketapp.nl>\n\nDemo: <https://www.bracketapp.nl/demo>\n\nAPI docs (Redoc): <https://api.bracketapp.nl/redoc>\n\nAPI docs (Swagger UI): <https://api.bracketapp.nl/docs>\n",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://www.gnu.org/licenses/agpl-3.0.en.html"
@@ -4579,6 +5352,299 @@
         "summary": "Update Club",
         "tags": [
           "Clubs"
+        ]
+      }
+    },
+    "/clubs/{club_id}/catalog_teams": {
+      "get": {
+        "description": "Cat\u00e1logo de la organizaci\u00f3n.",
+        "operationId": "get_catalog_teams_clubs__club_id__catalog_teams_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "club_id",
+            "required": true,
+            "schema": {
+              "title": "Club Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Catalog Teams",
+        "tags": [
+          "Catalog"
+        ]
+      },
+      "post": {
+        "description": "Alta.",
+        "operationId": "create_catalog_team_clubs__club_id__catalog_teams_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "club_id",
+            "required": true,
+            "schema": {
+              "title": "Club Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogTeamBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/clubs/{club_id}/catalog_teams/{catalog_team_id}": {
+      "delete": {
+        "description": "Baja.",
+        "operationId": "delete_catalog_team_clubs__club_id__catalog_teams__catalog_team_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "club_id",
+            "required": true,
+            "schema": {
+              "title": "Club Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      },
+      "put": {
+        "description": "Edici\u00f3n.",
+        "operationId": "update_catalog_team_clubs__club_id__catalog_teams__catalog_team_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "club_id",
+            "required": true,
+            "schema": {
+              "title": "Club Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogTeamBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/clubs/{club_id}/catalog_teams/{catalog_team_id}/image": {
+      "post": {
+        "description": "Imagen para la web.",
+        "operationId": "upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "club_id",
+            "required": true,
+            "schema": {
+              "title": "Club Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Upload Catalog Team Image",
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -4929,6 +5995,78 @@
         ]
       }
     },
+    "/home": {
+      "get": {
+        "description": "Portada. P\u00fablico: solo torneos con dashboard_public.",
+        "operationId": "get_home_home_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Home",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/leaderboard": {
+      "get": {
+        "description": "Ranking de jugadores con cuenta. P\u00fablico.",
+        "operationId": "get_leaderboard_leaderboard_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tournament_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tournament Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Leaderboard",
+        "tags": [
+          "Leaderboard"
+        ]
+      }
+    },
     "/metrics": {
       "get": {
         "operationId": "get_metrics_metrics_get",
@@ -4969,6 +6107,28 @@
         "summary": "Healthcheck ping",
         "tags": [
           "Internals"
+        ]
+      }
+    },
+    "/premieres": {
+      "get": {
+        "description": "Pr\u00f3ximos estrenos. P\u00fablico: solo torneos con dashboard_public.",
+        "operationId": "get_premieres_premieres_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PremieresResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Premieres",
+        "tags": [
+          "Signups"
         ]
       }
     },
@@ -5612,6 +6772,112 @@
         ]
       }
     },
+    "/tournaments/{tournament_id}/groups_cup": {
+      "post": {
+        "description": "Asistente: arma grupos y copa.",
+        "operationId": "create_groups_cup_tournaments__tournament_id__groups_cup_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupsCupBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Groups Cup",
+        "tags": [
+          "Groups Cup"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/groups_cup/advance": {
+      "post": {
+        "description": "Pasa los clasificados a la copa.",
+        "operationId": "advance_groups_cup_tournaments__tournament_id__groups_cup_advance_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Advance Groups Cup",
+        "tags": [
+          "Groups Cup"
+        ]
+      }
+    },
     "/tournaments/{tournament_id}/logo": {
       "post": {
         "operationId": "upload_logo_tournaments__tournament_id__logo_post",
@@ -6241,6 +7507,49 @@
         "summary": "Get Next Stage Rankings",
         "tags": [
           "Stages"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/overview": {
+      "get": {
+        "description": "Portada del torneo.",
+        "operationId": "get_overview_tournaments__tournament_id__overview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentOverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": [
+          "Overview"
         ]
       }
     },
@@ -7054,6 +8363,49 @@
         ]
       }
     },
+    "/tournaments/{tournament_id}/result": {
+      "get": {
+        "description": "Campe\u00f3n, subcampe\u00f3n y goleador (web, stream y bot).",
+        "operationId": "get_result_tournaments__tournament_id__result_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentResultResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Result",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
     "/tournaments/{tournament_id}/rounds": {
       "post": {
         "operationId": "create_round_tournaments__tournament_id__rounds_post",
@@ -7275,6 +8627,273 @@
         "summary": "Schedule Matches",
         "tags": [
           "Matches"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/signup_settings": {
+      "put": {
+        "description": "Cupo, cierre y anuncio.",
+        "operationId": "update_signup_settings_tournaments__tournament_id__signup_settings_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupSettingsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update Signup Settings",
+        "tags": [
+          "Signups"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/signups": {
+      "get": {
+        "description": "Lista completa para el admin.",
+        "operationId": "get_signups_tournaments__tournament_id__signups_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Signups",
+        "tags": [
+          "Signups"
+        ]
+      },
+      "post": {
+        "description": "Anotarse con la cuenta propia.",
+        "operationId": "create_signup_tournaments__tournament_id__signups_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Signup",
+        "tags": [
+          "Signups"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/signups/me": {
+      "delete": {
+        "description": "Darse de baja.",
+        "operationId": "delete_own_signup_tournaments__tournament_id__signups_me_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Own Signup",
+        "tags": [
+          "Signups"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/signups/{signup_id}": {
+      "put": {
+        "description": "El admin confirma o rechaza.",
+        "operationId": "update_signup_tournaments__tournament_id__signups__signup_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "signup_id",
+            "required": true,
+            "schema": {
+              "title": "Signup Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupStatusBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update Signup",
+        "tags": [
+          "Signups"
         ]
       }
     },

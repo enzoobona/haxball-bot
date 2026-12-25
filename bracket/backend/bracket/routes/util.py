@@ -140,3 +140,7 @@ async def get_profiles_or_404(profile_ids: list[PlayerProfileId]) -> list[Player
         )
 
     return profiles
+
+
+def not_implemented() -> HTTPException:
+    return HTTPException(status_code=501, detail="Not implemented yet")

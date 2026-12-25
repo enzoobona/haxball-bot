@@ -3,6 +3,15 @@ from pydantic import BaseModel
 from bracket.logic.scheduling.handle_stage_activation import StageItemInputUpdate
 from bracket.models.db.club import Club
 from bracket.models.db.court import Court
+from bracket.models.db.features import (
+    CatalogTeam,
+    Home,
+    LeaderboardRow,
+    Premiere,
+    Signup,
+    TournamentOverview,
+    TournamentResult,
+)
 from bracket.models.db.match import Match, MatchHaxball, MatchPlayerStatsDetail, SuggestedMatch
 from bracket.models.db.player import Player, PlayersFromProfilesResult, PlayerWithProfile
 from bracket.models.db.profile import (
@@ -13,11 +22,11 @@ from bracket.models.db.profile import (
     PlayerProfilePublic,
 )
 from bracket.models.db.ranking import Ranking
-from bracket.models.db.stats import PlayerProfile, PlayerStatsRow, TeamProfile
 from bracket.models.db.stage_item_inputs import (
     StageItemInputOptionFinal,
     StageItemInputOptionTentative,
 )
+from bracket.models.db.stats import PlayerProfile, PlayerStatsRow, TeamProfile
 from bracket.models.db.team import FullTeamWithPlayers, Team
 from bracket.models.db.tournament import Tournament
 from bracket.models.db.user import UserPublic
@@ -70,12 +79,14 @@ class StagesWithStageItemsResponse(DataResponse[list[StageWithStageItems]]):
 class UpcomingMatchesResponse(DataResponse[list[SuggestedMatch]]):
     pass
 
+
 class MatchHaxballResponse(DataResponse[MatchHaxball]):
     pass
 
 
 class MatchPlayerStatsResponse(DataResponse[list[MatchPlayerStatsDetail]]):
     pass
+
 
 class SingleMatchResponse(DataResponse[Match]):
     pass
@@ -157,4 +168,40 @@ class PlayerProfilesResponse(DataResponse[list[PlayerProfilePublic]]):
 
 
 class PlayersFromProfilesResponse(DataResponse[PlayersFromProfilesResult]):
+    pass
+
+
+class LeaderboardResponse(DataResponse[list[LeaderboardRow]]):
+    pass
+
+
+class CatalogTeamsResponse(DataResponse[list[CatalogTeam]]):
+    pass
+
+
+class CatalogTeamResponse(DataResponse[CatalogTeam]):
+    pass
+
+
+class PremieresResponse(DataResponse[list[Premiere]]):
+    pass
+
+
+class SignupsResponse(DataResponse[list[Signup]]):
+    pass
+
+
+class SignupResponse(DataResponse[Signup]):
+    pass
+
+
+class HomeResponse(DataResponse[Home]):
+    pass
+
+
+class TournamentOverviewResponse(DataResponse[TournamentOverview]):
+    pass
+
+
+class TournamentResultResponse(DataResponse[TournamentResult]):
     pass
