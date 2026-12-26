@@ -2,7 +2,7 @@ import useSWR, { SWRResponse } from 'swr';
 
 import { HomeResponse, TournamentOverviewResponse } from '@openapi';
 
-import { createAxios, getBaseApiUrl } from './adapter';
+import { createAxios } from './adapter';
 
 const fetcher = (url: string) =>
   createAxios()
@@ -15,8 +15,4 @@ export function getHome(): SWRResponse<HomeResponse> {
 
 export function getOverview(tournamentId: number): SWRResponse<TournamentOverviewResponse> {
   return useSWR(`tournaments/${tournamentId}/overview`, fetcher, { refreshInterval: 15_000 });
-}
-
-export function teamLogoUrl(logoPath?: string | null) {
-  return logoPath ? `${getBaseApiUrl()}/static/team-logos/${logoPath}` : null;
 }

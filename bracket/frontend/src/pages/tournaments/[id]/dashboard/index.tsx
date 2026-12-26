@@ -14,7 +14,8 @@ import { TableSkeletonTwoColumns } from '@components/utils/skeletons';
 import { setTitle } from '@components/utils/util';
 import { Tournament, TournamentResult } from '@openapi';
 import { getTournamentResponseByEndpointName } from '@services/dashboard';
-import { getOverview, teamLogoUrl } from '@services/overview';
+import { getOverview } from '@services/overview';
+import { TeamCrest } from '@components/shared/team_crest';
 import classes from './overview.module.css';
 
 function Champion({ result }: { result: TournamentResult }) {
@@ -25,11 +26,16 @@ function Champion({ result }: { result: TournamentResult }) {
   return (
     <Paper withBorder radius="lg" p="lg" className={classes.champion}>
       <Group gap="md" wrap="nowrap">
-        <IconTrophy size={48} stroke={1.4} aria-hidden />
+        <IconTrophy size={40} stroke={1.6} aria-hidden />
+        <TeamCrest
+          name={champion.name}
+          emoji={champion.emoji}
+          logoPath={champion.logo_path}
+          size={64}
+        />
         <div style={{ minWidth: 0 }}>
           <Text c="dimmed">{t('ui_champion')}</Text>
           <Title order={2} style={{ overflowWrap: 'anywhere' }}>
-            {champion.emoji ? `${champion.emoji} ` : ''}
             {champion.name}
           </Title>
         </div>
@@ -40,7 +46,7 @@ function Champion({ result }: { result: TournamentResult }) {
           <TeamBadge
             name={runnerUp.name}
             emoji={runnerUp.emoji}
-            imageUrl={teamLogoUrl(runnerUp.logo_path)}
+            logoPath={runnerUp.logo_path}
             size="sm"
           />
         </Group>

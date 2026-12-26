@@ -14,6 +14,12 @@ importers:
       '@emotion/server':
         specifier: 11.11.0
         version: 11.11.0
+      '@fontsource/anton':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/saira':
+        specifier: 5.3.1
+        version: 5.3.1
       '@hcaptcha/react-hcaptcha':
         specifier: 2.0.2
         version: 2.0.2
@@ -255,6 +261,12 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource/anton@5.3.1':
+    resolution: {integrity: sha512-pwBxmiujC534yqy9tn2AXtBTavn9tXFADurVOSJmcu6W3QFTNr4A9r+u/BP50dJBDljkByH+neXr7ISteKt0Fg==}
+
+  '@fontsource/saira@5.3.1':
+    resolution: {integrity: sha512-hT5eP/0kSQH+U/XYuUjPgPGTy8fYb3T0wKRFQUdkrPOXxwm73QPaBTt/DYVay/OehS6oUv7vKg3jmfcLzeXxZg==}
 
   '@hcaptcha/react-hcaptcha@2.0.2':
     resolution: {integrity: sha512-VbuH6VJ6m3BHmVBHs0fL9t+suZd7PQEqCzqL2BiUbBvbHI3XfvSgdiug2QiEPN8zskbPTIV/FfGPF53JCckrow==}
@@ -1792,6 +1804,10 @@ snapshots:
       tabbable: 6.5.0
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource/anton@5.3.1': {}
+
+  '@fontsource/saira@5.3.1': {}
 
   '@hcaptcha/react-hcaptcha@2.0.2': {}
 

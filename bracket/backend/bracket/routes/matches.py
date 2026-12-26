@@ -273,6 +273,15 @@ async def finish_match(
                 detail="Match has already been played",
             )
 
+        if (
+            locked_match.stage_item_input1_id is None
+            or locked_match.stage_item_input2_id is None
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Match does not have two assigned teams",
+            )
+
         stage_item_input1 = await get_stage_item_input_by_id(
             tournament_id,
             locked_match.stage_item_input1_id,

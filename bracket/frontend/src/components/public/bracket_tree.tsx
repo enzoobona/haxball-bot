@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Time } from '@components/utils/datetime';
 import { formatStageItemInput } from '@components/utils/stage_item_input';
 import { MatchWithDetails, StageItemWithRounds } from '@openapi';
+import { TeamCrest } from '@components/shared/team_crest';
 
 import { layoutBracket } from './bracket_layout';
 import classes from './bracket_tree.module.css';
@@ -52,6 +53,14 @@ function Card({
 
     return (
       <div className={classes.side} data-won={won || undefined} data-empty={!name || undefined}>
+        {input != null && 'team' in input && input.team != null ? (
+          <TeamCrest
+            name={input.team.name}
+            logoPath={input.team.logo_path}
+            emoji={input.team.emoji}
+            size={24}
+          />
+        ) : null}
         <span className={classes.team} title={label}>
           <TeamLink teamId={input?.team_id}>{label}</TeamLink>
         </span>

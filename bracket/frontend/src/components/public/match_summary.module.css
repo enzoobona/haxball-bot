@@ -17,6 +17,6 @@
 .score {
   font-family: var(--mantine-font-family-headings);
   font-size: rem(28px);
-  font-weight: 800;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }

@@ -1,4 +1,4 @@
-import { Avatar, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { IconArrowLeft, IconUsersGroup } from '@tabler/icons-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,9 +9,9 @@ import { NoContent } from '@components/no_content/empty_table_info';
 import { MatchLogItem, PlayersTable, StatCard } from '@components/public/stats_widgets';
 import { TableSkeletonTwoColumns } from '@components/utils/skeletons';
 import { responseIsValid, setTitle } from '@components/utils/util';
-import { getBaseApiUrl } from '@services/adapter';
 import { getTournamentResponseByEndpointName } from '@services/dashboard';
 import { getTeamProfileLive } from '@services/stats';
+import { TeamCrest } from '@components/shared/team_crest';
 
 export default function DashboardTeamPage() {
   const { t } = useTranslation();
@@ -28,7 +28,9 @@ export default function DashboardTeamPage() {
   }
 
   const profile = responseIsValid(swrProfile) ? swrProfile.data!.data : null;
-  setTitle(`${profile?.team.name ?? t('team_title')} | ${getTournamentHeadTitle(tournamentDataFull)}`);
+  setTitle(
+    `${profile?.team.name ?? t('team_title')} | ${getTournamentHeadTitle(tournamentDataFull)}`,
+  );
 
   let content: React.ReactNode;
   if (swrProfile.error != null) {
@@ -57,15 +59,7 @@ export default function DashboardTeamPage() {
         </Link>
 
         <Group wrap="nowrap" gap="md">
-          <Avatar
-            size={64}
-            radius="xl"
-            color="brand"
-            src={team.logo_path ? `${getBaseApiUrl()}/static/team-logos/${team.logo_path}` : null}
-            alt={team.name}
-          >
-            {team.emoji || team.name.slice(0, 2).toUpperCase()}
-          </Avatar>
+          <TeamCrest name={team.name} logoPath={team.logo_path} emoji={team.emoji} size={80} />
           <Title order={2} style={{ minWidth: 0 }}>
             {team.name}
           </Title>

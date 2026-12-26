@@ -3,7 +3,6 @@ import { Paper, Text } from '@mantine/core';
 import { TeamBadge } from '@components/shared/team_badge';
 import { DateTime } from '@components/utils/datetime';
 import { MatchSummary, TeamSummary } from '@openapi';
-import { teamLogoUrl } from '@services/overview';
 import { useTranslation } from 'react-i18next';
 
 import { TeamLink } from './entity_links';
@@ -15,7 +14,7 @@ function Row({ team, score, lost }: { team?: TeamSummary | null; score?: number;
     <div className={classes.row} data-lost={lost || undefined}>
       {team ? (
         <TeamLink teamId={team.id}>
-          <TeamBadge name={team.name} emoji={team.emoji} imageUrl={teamLogoUrl(team.logo_path)} />
+          <TeamBadge name={team.name} emoji={team.emoji} logoPath={team.logo_path} />
         </TeamLink>
       ) : (
         <Text c="dimmed">{t('ui_team_to_be_defined')}</Text>

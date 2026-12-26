@@ -16,7 +16,7 @@ export function PublicHeader() {
   const role = getSessionRole();
 
   return (
-    <header className={classes.header}>
+    <header className={`${classes.header} ui-pitch`}>
       <Container size="lg" className={classes.inner}>
         <Brand />
         <Group gap="xs" wrap="nowrap">

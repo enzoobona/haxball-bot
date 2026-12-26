@@ -1,33 +1,38 @@
 import { createTheme } from '@mantine/core';
 
+import '@fontsource/anton/400.css';
+import '@fontsource/saira/400.css';
+import '@fontsource/saira/500.css';
+import '@fontsource/saira/600.css';
+import '@fontsource/saira/700.css';
 import './brand.css';
 
-// Paleta: tonalidades de rojo (acción / marca), negro y grises (base), blanco (texto).
+// Paleta: el rojo manda (marca y acción); los fondos son negros teñidos de rojo.
 const red = [
-  '#fff0f0',
-  '#ffdcdc',
-  '#ffb8b8',
-  '#ff8e8e',
-  '#fb6262',
-  '#ef4044',
-  '#d92027',
-  '#b8161e',
-  '#98121a',
-  '#780e15',
+  '#fff0f1',
+  '#ffdde0',
+  '#ffb9bf',
+  '#ff8b95',
+  '#fb5765',
+  '#ee2b3d',
+  '#db1227',
+  '#b90d1f',
+  '#8f0a18',
+  '#640610',
 ] as const;
 
-// Reemplaza la escala `dark` de Mantine por negros cálidos, a tono con el emblema.
+// Reemplaza la escala `dark` de Mantine.
 const dark = [
-  '#efebe4',
-  '#cdc7bd',
-  '#aaa297',
-  '#7d766c',
-  '#413b35',
-  '#2e2925',
-  '#211d1a',
-  '#171412',
-  '#0f0d0c',
-  '#0a0908',
+  '#f8ecec',
+  '#e0c6c8',
+  '#c09da0',
+  '#916b6f',
+  '#56272d',
+  '#431a20',
+  '#2b0f13',
+  '#1c090c',
+  '#140608',
+  '#0d0304',
 ] as const;
 
 // Crema del emblema (`cream.3` es el tono exacto). Para texto usar var(--ui-heading).
@@ -55,10 +60,10 @@ export const theme = createTheme({
     dark,
   },
   defaultRadius: 'md',
-  fontFamily: "Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif",
+  fontFamily: "Saira, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif",
   headings: {
-    fontFamily: "'Barlow Condensed', Inter, 'Segoe UI', system-ui, Arial, sans-serif",
-    fontWeight: '800',
+    fontFamily: "Anton, Impact, 'Arial Narrow', sans-serif",
+    fontWeight: '400',
   },
   components: {
     Button: { defaultProps: { fw: 600 } },

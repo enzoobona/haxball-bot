@@ -11,7 +11,7 @@
 .value {
   font-family: var(--mantine-font-family-headings);
   font-size: rem(44px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--ui-heading);

@@ -1,8 +1,10 @@
-import { Badge, Group, Paper, Table, Text } from '@mantine/core';
+import { Badge, Box, Group, Paper, Table, Text, VisuallyHidden } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 
 import { Time } from '@components/utils/datetime';
 import { MatchResult, PlayerStatsRow, getMatchResult } from '@services/stats';
+import { TeamCrest } from '@components/shared/team_crest';
+import { useTeamLookup } from '@services/team_lookup';
 import { PlayerLink, TeamLink } from './entity_links';
 import classes from './stats_widgets.module.css';
 
@@ -45,17 +47,18 @@ export function PlayersTable({
   onSort?: (key: keyof PlayerStatsRow) => void;
 }) {
   const { t } = useTranslation();
+  const teams = useTeamLookup();
   const columns: [keyof PlayerStatsRow, string][] = [
-    ['matches_played', t('stats_played_short')],
     ['goals', t('stats_goals_short')],
     ['assists', t('stats_assists_short')],
+    ['matches_played', t('stats_played_short')],
     ['wins', t('stats_wins_short')],
     ['draws', t('stats_draws_short')],
     ['losses', t('stats_losses_short')],
   ];
 
   return (
-    <Table.ScrollContainer minWidth={showTeam ? 560 : 420}>
+    <Table.ScrollContainer minWidth={showTeam ? 340 : 300}>
       <Table striped highlightOnHover verticalSpacing="xs" horizontalSpacing="sm">
         <Table.Thead>
           <Table.Tr>
@@ -86,7 +89,19 @@ export function PlayersTable({
               {showTeam ? (
                 <Table.Td>
                   {row.team_name ? (
-                    <TeamLink teamId={row.team_id}>{row.team_name}</TeamLink>
+                    <Group gap="xs" wrap="nowrap">
+                      <TeamCrest
+                        name={row.team_name}
+                        logoPath={teams.get(row.team_id ?? -1)?.logo_path}
+                        emoji={teams.get(row.team_id ?? -1)?.emoji}
+                        size={24}
+                      />
+                      {/* En el celular queda el escudo y el nombre solo para lectores de pantalla. */}
+                      <Box component="span" visibleFrom="xs">
+                        <TeamLink teamId={row.team_id}>{row.team_name}</TeamLink>
+                      </Box>
+                      <VisuallyHidden hiddenFrom="xs">{row.team_name}</VisuallyHidden>
+                    </Group>
                   ) : (
                     '-'
                   )}
@@ -126,11 +141,20 @@ export function MatchLogItem({
   detail?: string | null;
 }) {
   const { t } = useTranslation();
+  const opponent = useTeamLookup().get(opponentId ?? -1);
   return (
     <Paper withBorder radius="lg" className={classes.matchItem}>
       <Group wrap="nowrap" gap="sm" justify="space-between">
         <Group wrap="nowrap" gap="sm" style={{ minWidth: 0 }}>
           {played ? <ResultBadge result={getMatchResult(goalsFor, goalsAgainst)} /> : null}
+          {opponentName ? (
+            <TeamCrest
+              name={opponentName}
+              logoPath={opponent?.logo_path}
+              emoji={opponent?.emoji}
+              size={32}
+            />
+          ) : null}
           <div style={{ minWidth: 0 }}>
             <Text fw={700} lineClamp={1}>
               <TeamLink teamId={opponentId}>{opponentName ?? '-'}</TeamLink>

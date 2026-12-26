@@ -1,4 +1,4 @@
-import { Avatar, Badge, Card, Group, SimpleGrid, Text } from '@mantine/core';
+import { Badge, Card, Group, SimpleGrid, Text } from '@mantine/core';
 import { IconUsers } from '@tabler/icons-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,8 +9,9 @@ import { NoContent } from '@components/no_content/empty_table_info';
 import { TableSkeletonTwoColumns } from '@components/utils/skeletons';
 import { responseIsValid, setTitle } from '@components/utils/util';
 import { FullTeamWithPlayers } from '@openapi';
-import { getBaseApiUrl, getTeamsLive } from '@services/adapter';
+import { getTeamsLive } from '@services/adapter';
 import { getTournamentResponseByEndpointName } from '@services/dashboard';
+import { TeamCrest } from '@components/shared/team_crest';
 
 function ShirtDots({ team }: { team: FullTeamWithPlayers }) {
   const colors = [team.shirt_color_1, team.shirt_color_2, team.shirt_color_3].filter(
@@ -43,21 +44,10 @@ function TeamCard({ team }: { team: FullTeamWithPlayers }) {
   return (
     <Card withBorder radius="lg" padding="md">
       <Group wrap="nowrap" gap="sm" align="center">
-        <Avatar
-          size={48}
-          radius="xl"
-          color="brand"
-          src={team.logo_path ? `${getBaseApiUrl()}/static/team-logos/${team.logo_path}` : null}
-          alt={team.name}
-        >
-          {team.emoji || team.name.slice(0, 2).toUpperCase()}
-        </Avatar>
+        <TeamCrest name={team.name} logoPath={team.logo_path} emoji={team.emoji} size={56} />
         <div style={{ minWidth: 0, flex: 1 }}>
           <Text fw={800} size="lg" lineClamp={1} title={team.name}>
-            <TeamLink teamId={team.id}>
-              {team.emoji ? `${team.emoji} ` : ''}
-              {team.name}
-            </TeamLink>
+            <TeamLink teamId={team.id}>{team.name}</TeamLink>
           </Text>
           <Group gap="xs" mt={2}>
             <ShirtDots team={team} />

@@ -1,10 +1,11 @@
 .hero {
-  border-bottom: rem(3px) solid var(--mantine-color-brand-filled);
+  border-bottom: rem(4px) solid var(--mantine-color-cream-3);
 }
 
 .heroTitle {
   font-size: clamp(2.6rem, 9vw, 5rem);
-  line-height: 0.95;
+  line-height: 1.05;
+  text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: anywhere;
   color: var(--ui-heading);
@@ -34,5 +35,5 @@
   align-items: center;
   justify-content: center;
   color: var(--mantine-color-cream-3);
-  background: var(--mantine-color-dark-8);
+  background: var(--mantine-color-brand-9);
 }

@@ -12,8 +12,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-8));
-  border-bottom: rem(2px) solid var(--mantine-color-brand-filled);
+  border-bottom: rem(1px) solid rgba(255, 255, 255, 0.18);
 }
 
 .inner {

@@ -28,7 +28,8 @@ import PublicLayout from '@components/public/public_layout';
 import PreloadLink from '@components/utils/link';
 import { getBaseURL } from '@components/utils/util';
 import { Tournament } from '@openapi';
-import { getBaseApiUrl } from '@services/adapter';
+import { getBaseApiUrl, getStagesLive } from '@services/adapter';
+import { TournamentPhase, getPhase } from './phase';
 import { SITE_NAME } from '../../config';
 import classes from './layout.module.css';
 
@@ -89,6 +90,17 @@ export function TournamentTitle({ tournamentDataFull }: { tournamentDataFull: To
   );
 }
 
+// Primero lo que un viewer viene a buscar en cada momento del torneo.
+function getTabOrder(phase: TournamentPhase) {
+  const order = {
+    upcoming: ['overview', 'teams', 'matches', 'bracket', 'standings', 'stats'],
+    groups: ['overview', 'matches', 'standings', 'stats', 'bracket', 'teams'],
+    cup: ['overview', 'bracket', 'matches', 'stats', 'standings', 'teams'],
+    finished: ['overview', 'bracket', 'standings', 'stats', 'teams', 'matches'],
+  } as const;
+  return order[phase];
+}
+
 // Las páginas de jugador/equipo (`.../stats/players/1`, `.../teams/3`) mantienen activa su pestaña.
 function isTabActive(link: string, pathName: string, base: string) {
   return link === pathName || (link !== base && pathName.startsWith(`${link}/`));
@@ -103,6 +115,7 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
   const finished = tournamentData.status === 'ARCHIVED';
   const upcoming = !finished && new Date(tournamentData.start_time).getTime() > Date.now();
   const tabsRef = useRef<HTMLElement>(null);
+  const stages = getStagesLive(tournamentData.id).data?.data;
 
   // En el celular no entran todas las pestañas: la activa se trae a la vista.
   useEffect(() => {
@@ -112,19 +125,27 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
       nav.scrollLeft =
         active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.clientWidth) / 2;
     }
-  }, [pathName]);
+  }, [pathName, stages != null]);
 
-  const tabs = [
-    { link: base, label: t('ui_tab_overview'), icon: IconHome },
-    { link: `${base}/matches`, label: t('matches_title'), icon: IconCalendar },
-    { link: `${base}/bracket`, label: t('bracket_title'), icon: IconBrackets },
-    { link: `${base}/standings`, label: t('standings_title'), icon: IconListNumbers },
-    { link: `${base}/stats`, label: t('stats_title'), icon: IconChartBar },
-    { link: `${base}/teams`, label: t('public_teams_title'), icon: IconUsers },
-  ];
+  const allTabs = {
+    overview: { link: base, label: t('ui_tab_overview'), icon: IconHome },
+    matches: { link: `${base}/matches`, label: t('matches_title'), icon: IconCalendar },
+    bracket: { link: `${base}/bracket`, label: t('bracket_title'), icon: IconBrackets },
+    standings: { link: `${base}/standings`, label: t('standings_title'), icon: IconListNumbers },
+    stats: { link: `${base}/stats`, label: t('stats_title'), icon: IconChartBar },
+    teams: { link: `${base}/teams`, label: t('public_teams_title'), icon: IconUsers },
+  };
+  // Sin grupos ni suizo no hay tabla que mostrar.
+  const onlyElimination =
+    stages != null &&
+    stages.some((stage) => stage.stage_items.length > 0) &&
+    stages.every((stage) => stage.stage_items.every((i) => i.type === 'SINGLE_ELIMINATION'));
+  const tabs = getTabOrder(getPhase(tournamentData, stages))
+    .filter((key) => key !== 'standings' || !onlyElimination)
+    .map((key) => allTabs[key]);
 
   return (
-    <header className={classes.header}>
+    <header className={`${classes.header} ui-pitch`}>
       <Container size="lg" pt="md">
         <Anchor component={PreloadLink} href="/" size="sm" c="dimmed" className={classes.back}>
           <IconArrowLeft size={14} />
@@ -133,10 +154,12 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
 
         <Group wrap="nowrap" gap="md" mt="sm" align="center">
           {tournamentData.logo_path ? (
-            <Image
+            <img
               className={classes.logo}
               src={`${getBaseApiUrl()}/static/tournament-logos/${tournamentData.logo_path}`}
-              alt={i18n.t('logo_alt_tournament')}
+              alt=""
+              width={72}
+              height={72}
             />
           ) : null}
           <div style={{ minWidth: 0 }}>
@@ -144,7 +167,7 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
               {tournamentData.name}
             </Title>
             <Group gap="xs" mt={6}>
-              <Badge color={finished ? 'gray' : 'brand'} variant={finished ? 'light' : 'filled'}>
+              <Badge color={finished ? 'dark' : 'cream.3'} c={finished ? 'white' : 'dark.8'}>
                 {finished
                   ? t('public_archived_badge')
                   : upcoming

@@ -18,6 +18,8 @@
   "dependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/server": "11.11.0",
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/saira": "5.3.1",
     "@hcaptcha/react-hcaptcha": "2.0.2",
     "@hello-pangea/dnd": "18.0.1",
     "@mantine/core": "8.3.7",

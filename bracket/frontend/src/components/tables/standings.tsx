@@ -1,11 +1,11 @@
-import { Avatar, Center, Group, Paper, Table, Text, Tooltip } from '@mantine/core';
+import { Center, Group, Paper, Table, Text, Tooltip, VisuallyHidden } from '@mantine/core';
 
 import { useTranslation } from 'react-i18next';
 
 import { TeamLink } from '@components/public/entity_links';
 import { EmptyTableInfo } from '@components/no_content/empty_table_info';
 import { formatStageItemInput } from '@components/utils/stage_item_input';
-import { getBaseApiUrl } from '@services/adapter';
+import { TeamCrest } from '@components/shared/team_crest';
 
 import { StageItemInputFinal, StageItemWithRounds } from '@openapi';
 
@@ -19,12 +19,14 @@ export function StandingsTableForStageItem({
   stageItem,
   stageItemsLookup,
   maxTeamsToDisplay,
+  qualifyingPositions,
 }: {
   teams_with_inputs: StageItemInputFinal[];
   stageItem: StageItemWithRounds;
   fontSizeInPixels?: number;
   stageItemsLookup: any;
   maxTeamsToDisplay: number;
+  qualifyingPositions?: Set<number>;
 }) {
   const { t } = useTranslation();
 
@@ -43,10 +45,11 @@ export function StandingsTableForStageItem({
     const team = team_with_input.team;
     const goals = standings.get(team_with_input.id);
     const difference = goals?.goal_difference ?? 0;
+    const qualifies = qualifyingPositions?.has(index + 1) ?? false;
 
     return (
-      <Table.Tr key={team_with_input.id}>
-        <Table.Td style={{ width: '4rem' }}>
+      <Table.Tr key={team_with_input.id} className={qualifies ? classes.qualifies : undefined}>
+        <Table.Td w={{ base: '2.75rem', xs: '4rem' }} px={{ base: 4, xs: 'sm' }}>
           <Center>
             <div
               className={classes.position}
@@ -54,20 +57,14 @@ export function StandingsTableForStageItem({
             >
               {index + 1}
             </div>
+            {qualifies ? <VisuallyHidden>{t('ui_qualifies')}</VisuallyHidden> : null}
           </Center>
         </Table.Td>
 
         {/* width 100% + maxWidth 0: la columna del nombre se achica (con "…") y deja ver los puntos. */}
         <Table.Td style={{ width: '100%', maxWidth: 0 }}>
-          <Group gap="sm" wrap="nowrap">
-            <Avatar
-              src={team.logo_path ? `${getBaseApiUrl()}/static/team-logos/${team.logo_path}` : null}
-              alt={team.name}
-              radius="xl"
-              size="2.25rem"
-            >
-              {team.name.slice(0, 2).toUpperCase()}
-            </Avatar>
+          <Group gap={8} wrap="nowrap">
+            <TeamCrest name={team.name} logoPath={team.logo_path} emoji={team.emoji} size={32} />
 
             <Tooltip label={teamName ?? team.name}>
               <Text fw={600} truncate="end" style={{ minWidth: 0 }}>
@@ -101,11 +98,11 @@ export function StandingsTableForStageItem({
           <Text fw={500}>{goals?.goals_against ?? 0}</Text>
         </Table.Td>
 
-        <Table.Td style={{ width: '4rem', textAlign: 'center' }}>
+        <Table.Td w={{ base: '3rem', xs: '4rem' }} ta="center" px={{ base: 4, xs: 'sm' }}>
           <Text fw={500}>{difference > 0 ? `+${difference}` : difference}</Text>
         </Table.Td>
 
-        <Table.Td style={{ width: '6rem', textAlign: 'center' }}>
+        <Table.Td w={{ base: '3.5rem', xs: '6rem' }} ta="center">
           <Text fw={800} size="lg">
             {team_with_input.points ?? 0}
           </Text>
@@ -168,6 +165,11 @@ export function StandingsTableForStageItem({
 
         <Table.Tbody>{rows}</Table.Tbody>
       </TableLayoutLarge>
+      {qualifyingPositions?.size ? (
+        <Text size="sm" c="dimmed" p="sm" className={classes.legend}>
+          {t('ui_qualifying_legend')}
+        </Text>
+      ) : null}
     </Paper>
   );
 }

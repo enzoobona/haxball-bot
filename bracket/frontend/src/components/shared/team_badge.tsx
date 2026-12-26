@@ -1,18 +1,20 @@
-import { Avatar, Group, Text } from '@mantine/core';
+import { Group, Text } from '@mantine/core';
+
+import { TeamCrest } from './team_crest';
 
 interface TeamBadgeProps {
   name: string;
   emoji?: string | null;
-  imageUrl?: string | null;
+  logoPath?: string | null;
   size?: 'sm' | 'md' | 'lg';
 }
 
-export function TeamBadge({ name, emoji, imageUrl, size = 'md' }: TeamBadgeProps) {
+const CREST_SIZE = { sm: 24, md: 32, lg: 48 };
+
+export function TeamBadge({ name, emoji, logoPath, size = 'md' }: TeamBadgeProps) {
   return (
     <Group gap="xs" wrap="nowrap" miw={0}>
-      <Avatar src={imageUrl} alt="" size={size} radius="sm" color="cream">
-        {emoji || name.slice(0, 2)}
-      </Avatar>
+      <TeamCrest name={name} emoji={emoji} logoPath={logoPath} size={CREST_SIZE[size]} />
       <Text size={size} fw={600} truncate>
         {name}
       </Text>

@@ -173,7 +173,7 @@ function ExternalLinks() {
 function Hero({ current }: { current?: Premiere | null }) {
   const { t } = useTranslation();
   return (
-    <section className={classes.hero}>
+    <section className={`${classes.hero} ui-pitch`}>
       <Container size="lg" py={{ base: 'xl', sm: 56 }}>
         <Flex
           direction={{ base: 'column-reverse', sm: 'row' }}
@@ -188,7 +188,13 @@ function Hero({ current }: { current?: Premiere | null }) {
             </Text>
             <Group mt="lg" gap="sm">
               {current ? (
-                <Button component={PreloadLink} href={dashboardHref(current)} size="md">
+                <Button
+                  component={PreloadLink}
+                  href={dashboardHref(current)}
+                  size="md"
+                  variant="white"
+                  color="brand.8"
+                >
                   {t('public_hero_cta_watch')}
                 </Button>
               ) : null}

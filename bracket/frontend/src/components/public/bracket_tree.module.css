@@ -20,7 +20,7 @@
   margin: 0;
   font-family: var(--mantine-font-family-headings);
   font-size: rem(20px);
-  font-weight: 800;
+  font-weight: 400;
   color: var(--ui-heading);
   scroll-snap-align: start;
 }
@@ -99,6 +99,7 @@
 }
 
 .team {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;

@@ -6,6 +6,7 @@ import { Time } from '@components/utils/datetime';
 import { formatMatchInput1, formatMatchInput2, isMatchHappening } from '@components/utils/match';
 import { MatchWithDetails } from '@openapi';
 import { stringToColour } from '@services/lookups';
+import { TeamCrest } from '@components/shared/team_crest';
 import classes from './match_card.module.css';
 
 function TeamLine({
@@ -13,7 +14,11 @@ function TeamLine({
   teamId,
   score,
   state,
+  logoPath,
+  emoji,
 }: {
+  logoPath?: string | null;
+  emoji?: string | null;
   name: string;
   teamId?: number | null;
   score: string | number;
@@ -21,9 +26,12 @@ function TeamLine({
 }) {
   return (
     <div className={classes.team}>
-      <Text className={classes.teamName} data-state={state} lineClamp={1} title={name}>
-        <TeamLink teamId={teamId}>{name}</TeamLink>
-      </Text>
+      <div className={classes.identity}>
+        <TeamCrest name={name} logoPath={logoPath} emoji={emoji} size={30} />
+        <Text className={classes.teamName} data-state={state} lineClamp={1} title={name}>
+          <TeamLink teamId={teamId}>{name}</TeamLink>
+        </Text>
+      </div>
       <div className={classes.score} data-state={state}>
         {score}
       </div>
@@ -46,6 +54,15 @@ export default function MatchCard({
   const s2 = match.stage_item_input2_score;
   const pending = !match.played;
   const live = pending && match.start_time != null && isMatchHappening(match);
+
+  const team1 =
+    match.stage_item_input1 && 'team' in match.stage_item_input1
+      ? match.stage_item_input1.team
+      : null;
+  const team2 =
+    match.stage_item_input2 && 'team' in match.stage_item_input2
+      ? match.stage_item_input2.team
+      : null;
 
   const state1 = pending ? 'pending' : s1 > s2 ? 'win' : s1 < s2 ? 'lose' : 'draw';
   const state2 = pending ? 'pending' : s2 > s1 ? 'win' : s2 < s1 ? 'lose' : 'draw';
@@ -87,12 +104,16 @@ export default function MatchCard({
         <TeamLine
           name={formatMatchInput1(t, stageItemsLookup, matchesLookup, match)}
           teamId={match.stage_item_input1?.team_id}
+          logoPath={team1?.logo_path}
+          emoji={team1?.emoji}
           score={pending ? '–' : s1}
           state={state1}
         />
         <TeamLine
           name={formatMatchInput2(t, stageItemsLookup, matchesLookup, match)}
           teamId={match.stage_item_input2?.team_id}
+          logoPath={team2?.logo_path}
+          emoji={team2?.emoji}
           score={pending ? '–' : s2}
           state={state2}
         />

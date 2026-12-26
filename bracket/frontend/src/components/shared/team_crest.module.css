@@ -1,0 +1,16 @@
+.image {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.fallback {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  line-height: 1;
+  font-family: var(--mantine-font-family-headings);
+  color: var(--mantine-color-white);
+  background: var(--mantine-color-brand-9);
+}
