@@ -337,6 +337,43 @@ export type GroupsCupBody = {
 };
 
 /**
+ * GroupsCupStatus
+ */
+export type GroupsCupStatus = {
+  /**
+   * Advanced
+   */
+  advanced: boolean;
+  /**
+   * Best Thirds
+   */
+  best_thirds: number;
+  /**
+   * Cup Stage Id
+   */
+  cup_stage_id: number;
+  /**
+   * Group Stage Id
+   */
+  group_stage_id: number;
+  /**
+   * Pending Matches
+   */
+  pending_matches: number;
+  /**
+   * Qualifiers Per Group
+   */
+  qualifiers_per_group: number;
+};
+
+/**
+ * GroupsCupStatusResponse
+ */
+export type GroupsCupStatusResponse = {
+  data: GroupsCupStatus | null;
+};
+
+/**
  * HTTPValidationError
  */
 export type HttpValidationError = {
@@ -503,30 +540,6 @@ export type LeaderboardRow = {
 };
 
 /**
- * LeaderboardTournament
- */
-export type LeaderboardTournament = {
-  /**
-   * Id
-   */
-  id: number;
-  /**
-   * Name
-   */
-  name: string;
-};
-
-/**
- * LeaderboardTournamentsResponse
- */
-export type LeaderboardTournamentsResponse = {
-  /**
-   * Data
-   */
-  data: Array<LeaderboardTournament>;
-};
-
-/**
  * LinkCode
  */
 export type LinkCode = {
@@ -653,6 +666,10 @@ export type MatchBody = {
    * Custom Margin Minutes
    */
   custom_margin_minutes: number | null;
+  /**
+   * Played
+   */
+  played: boolean | null;
   /**
    * Round Id
    */
@@ -2215,6 +2232,10 @@ export type StageItemWithRounds = {
    */
   stage_id: number;
   /**
+   * Standings
+   */
+  readonly standings: Array<StandingRow>;
+  /**
    * Team Count
    */
   team_count: number;
@@ -2290,6 +2311,42 @@ export type StagesWithStageItemsResponse = {
    * Data
    */
   data: Array<StageWithStageItems>;
+};
+
+/**
+ * StandingRow
+ *
+ * Una fila de la tabla, ya ordenada según el criterio de desempate.
+ */
+export type StandingRow = {
+  /**
+   * Goal Difference
+   */
+  goal_difference: number;
+  /**
+   * Goals Against
+   */
+  goals_against: number;
+  /**
+   * Goals For
+   */
+  goals_for: number;
+  /**
+   * Played
+   */
+  played: number;
+  /**
+   * Points
+   */
+  points: string;
+  /**
+   * Position
+   */
+  position: number;
+  /**
+   * Stage Item Input Id
+   */
+  stage_item_input_id: number;
 };
 
 /**
@@ -2946,6 +3003,89 @@ export type ValidationError = {
   type: string;
 };
 
+/**
+ * StageItemWithRounds
+ */
+export type StageItemWithRoundsWritable = {
+  /**
+   * Created
+   */
+  created: string;
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Inputs
+   */
+  inputs: Array<StageItemInputTentative | StageItemInputFinal | StageItemInputEmpty>;
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Ranking Id
+   */
+  ranking_id: number | null;
+  /**
+   * Rounds
+   */
+  rounds: Array<RoundWithMatches>;
+  /**
+   * Stage Id
+   */
+  stage_id: number;
+  /**
+   * Team Count
+   */
+  team_count: number;
+  type: StageType;
+  /**
+   * Type Name
+   */
+  type_name: string;
+};
+
+/**
+ * StageWithStageItems
+ */
+export type StageWithStageItemsWritable = {
+  /**
+   * Created
+   */
+  created: string;
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Is Active
+   */
+  is_active: boolean;
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Stage Items
+   */
+  stage_items: Array<StageItemWithRoundsWritable>;
+  /**
+   * Tournament Id
+   */
+  tournament_id: number;
+};
+
+/**
+ * StagesWithStageItemsResponse
+ */
+export type StagesWithStageItemsResponseWritable = {
+  /**
+   * Data
+   */
+  data: Array<StageWithStageItemsWritable>;
+};
+
 export type GetClubsClubsGetData = {
   body?: never;
   path?: never;
@@ -3477,23 +3617,6 @@ export type GetLeaderboardLeaderboardGetResponses = {
 export type GetLeaderboardLeaderboardGetResponse =
   GetLeaderboardLeaderboardGetResponses[keyof GetLeaderboardLeaderboardGetResponses];
 
-export type GetLeaderboardTournamentsLeaderboardTournamentsGetData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: '/leaderboard/tournaments';
-};
-
-export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponses = {
-  /**
-   * Successful Response
-   */
-  200: LeaderboardTournamentsResponse;
-};
-
-export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponse =
-  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses[keyof GetLeaderboardTournamentsLeaderboardTournamentsGetResponses];
-
 export type GetMetricsMetricsGetData = {
   body?: never;
   path?: never;
@@ -3948,6 +4071,38 @@ export type UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses = {
 
 export type UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponse =
   UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses[keyof UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses];
+
+export type GetGroupsCupTournamentsTournamentIdGroupsCupGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/groups_cup';
+};
+
+export type GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetGroupsCupTournamentsTournamentIdGroupsCupGetError =
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors[keyof GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors];
+
+export type GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: GroupsCupStatusResponse;
+};
+
+export type GetGroupsCupTournamentsTournamentIdGroupsCupGetResponse =
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses[keyof GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses];
 
 export type CreateGroupsCupTournamentsTournamentIdGroupsCupPostData = {
   body: GroupsCupBody;

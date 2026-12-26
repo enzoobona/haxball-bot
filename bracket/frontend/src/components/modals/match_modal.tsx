@@ -65,6 +65,7 @@ function MatchModalForm({
       stage_item_input2_score: match.stage_item_input2_score,
       custom_duration_minutes: match.custom_duration_minutes,
       custom_margin_minutes: match.custom_margin_minutes,
+      played: match.played,
     },
 
     validate: {
@@ -105,6 +106,8 @@ function MatchModalForm({
             court_id: match.court_id || null,
             custom_duration_minutes: customDurationEnabled ? values.custom_duration_minutes : null,
             custom_margin_minutes: customMarginEnabled ? values.custom_margin_minutes : null,
+            // null: el backend lo marca como jugado solo si cambió el resultado.
+            played: values.played ? true : null,
           };
           await updateMatch(tournamentData.id, match.id, updatedMatch);
           await swrStagesResponse.mutate();
@@ -125,6 +128,13 @@ function MatchModalForm({
           placeholder={`${t('score_of_label')} ${team2Name}`}
           {...form.getInputProps('stage_item_input2_score')}
         />
+        {!match.played && (
+          <Checkbox
+            mt="lg"
+            label={t('groups_match_played_label')}
+            {...form.getInputProps('played', { type: 'checkbox' })}
+          />
+        )}
         <Divider mt="lg" />
 
         <Text size="sm" mt="lg">

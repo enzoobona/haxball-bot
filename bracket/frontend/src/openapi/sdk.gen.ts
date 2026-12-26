@@ -126,6 +126,9 @@ import type {
   GetCourtsTournamentsTournamentIdCourtsGetData,
   GetCourtsTournamentsTournamentIdCourtsGetErrors,
   GetCourtsTournamentsTournamentIdCourtsGetResponses,
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetData,
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors,
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses,
   GetHomeHomeGetData,
   GetHomeHomeGetResponses,
   GetIdentitiesHaxballIdentitiesGetData,
@@ -133,8 +136,6 @@ import type {
   GetLeaderboardLeaderboardGetData,
   GetLeaderboardLeaderboardGetErrors,
   GetLeaderboardLeaderboardGetResponses,
-  GetLeaderboardTournamentsLeaderboardTournamentsGetData,
-  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
@@ -744,30 +745,6 @@ export const getLeaderboardLeaderboardGet = <ThrowOnError extends boolean = fals
   });
 
 /**
- * Get Leaderboard Tournaments
- *
- * Torneos del filtro del leaderboard. Público.
- */
-export const getLeaderboardTournamentsLeaderboardTournamentsGet = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<GetLeaderboardTournamentsLeaderboardTournamentsGetData, ThrowOnError>,
-): RequestResult<
-  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
-  unknown,
-  ThrowOnError
-> =>
-  (options?.client ?? client).get<
-    GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
-    unknown,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    url: '/leaderboard/tournaments',
-    ...options,
-  });
-
-/**
  * Get Metrics
  */
 export const getMetricsMetricsGet = <ThrowOnError extends boolean = false>(
@@ -1107,6 +1084,30 @@ export const updateCourtByIdTournamentsTournamentIdCourtsCourtIdPut = <
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * Get Groups Cup
+ *
+ * Estado del asistente. `data` es null si el torneo no es de grupos + copa.
+ */
+export const getGroupsCupTournamentsTournamentIdGroupsCupGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetGroupsCupTournamentsTournamentIdGroupsCupGetData, ThrowOnError>,
+): RequestResult<
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses,
+  GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetGroupsCupTournamentsTournamentIdGroupsCupGetResponses,
+    GetGroupsCupTournamentsTournamentIdGroupsCupGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/groups_cup',
+    ...options,
   });
 
 /**

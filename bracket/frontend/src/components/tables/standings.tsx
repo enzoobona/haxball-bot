@@ -1,4 +1,4 @@
-import { Avatar, Center, Group, Paper, Table, Text, Tooltip, VisuallyHidden } from '@mantine/core';
+import { Avatar, Center, Group, Paper, Table, Text, Tooltip } from '@mantine/core';
 
 import { useTranslation } from 'react-i18next';
 
@@ -9,7 +9,7 @@ import { getBaseApiUrl } from '@services/adapter';
 
 import { StageItemInputFinal, StageItemWithRounds } from '@openapi';
 
-import { ThNotSortable, ThSortable, getTableState, sortTableEntries } from './table';
+import { ThNotSortable } from './table';
 
 import TableLayoutLarge from './table_large';
 import classes from './standings.module.css';
@@ -19,40 +19,20 @@ export function StandingsTableForStageItem({
   stageItem,
   stageItemsLookup,
   maxTeamsToDisplay,
-  qualifyingPositions,
 }: {
   teams_with_inputs: StageItemInputFinal[];
   stageItem: StageItemWithRounds;
   fontSizeInPixels?: number;
   stageItemsLookup: any;
   maxTeamsToDisplay: number;
-  qualifyingPositions?: Set<number>;
 }) {
   const { t } = useTranslation();
 
-  const tableState = getTableState('points', false);
-
-  const sortedTeams = [...teams_with_inputs].sort((p1, p2) => {
-    const pointsComparison = Number(p2.points ?? 0) - Number(p1.points ?? 0);
-
-    if (pointsComparison !== 0) {
-      return pointsComparison;
-    }
-
-    const winsComparison = (p2.wins ?? 0) - (p1.wins ?? 0);
-
-    if (winsComparison !== 0) {
-      return winsComparison;
-    }
-
-    const drawsComparison = (p2.draws ?? 0) - (p1.draws ?? 0);
-
-    if (drawsComparison !== 0) {
-      return drawsComparison;
-    }
-
-    return sortTableEntries(p1, p2, tableState);
-  });
+  // El orden (puntos, DG, goles a favor, partido entre sí) lo calcula el backend.
+  const standings = new Map(stageItem.standings.map((row) => [row.stage_item_input_id, row]));
+  const sortedTeams = [...teams_with_inputs].sort(
+    (a, b) => (standings.get(a.id)?.position ?? 0) - (standings.get(b.id)?.position ?? 0),
+  );
 
   const rows = sortedTeams.slice(0, maxTeamsToDisplay).map((team_with_input, index) => {
     const played =
@@ -61,11 +41,12 @@ export function StandingsTableForStageItem({
     const teamName = formatStageItemInput(team_with_input, stageItemsLookup);
 
     const team = team_with_input.team;
-    const qualifies = qualifyingPositions?.has(index + 1) ?? false;
+    const goals = standings.get(team_with_input.id);
+    const difference = goals?.goal_difference ?? 0;
 
     return (
-      <Table.Tr key={team_with_input.id} className={qualifies ? classes.qualifies : undefined}>
-        <Table.Td w={{ base: '2.75rem', xs: '4rem' }} px={{ base: 4, xs: 'sm' }}>
+      <Table.Tr key={team_with_input.id}>
+        <Table.Td style={{ width: '4rem' }}>
           <Center>
             <div
               className={classes.position}
@@ -73,19 +54,17 @@ export function StandingsTableForStageItem({
             >
               {index + 1}
             </div>
-            {qualifies ? <VisuallyHidden>{t('ui_qualifies')}</VisuallyHidden> : null}
           </Center>
         </Table.Td>
 
         {/* width 100% + maxWidth 0: la columna del nombre se achica (con "…") y deja ver los puntos. */}
         <Table.Td style={{ width: '100%', maxWidth: 0 }}>
-          <Group gap={8} wrap="nowrap">
+          <Group gap="sm" wrap="nowrap">
             <Avatar
               src={team.logo_path ? `${getBaseApiUrl()}/static/team-logos/${team.logo_path}` : null}
               alt={team.name}
               radius="xl"
               size="2.25rem"
-              visibleFrom="xs"
             >
               {team.name.slice(0, 2).toUpperCase()}
             </Avatar>
@@ -114,7 +93,19 @@ export function StandingsTableForStageItem({
           <Text fw={500}>{team_with_input.losses ?? 0}</Text>
         </Table.Td>
 
-        <Table.Td w={{ base: '3.5rem', xs: '6rem' }} ta="center">
+        <Table.Td visibleFrom="md" style={{ width: '5rem', textAlign: 'center' }}>
+          <Text fw={500}>{goals?.goals_for ?? 0}</Text>
+        </Table.Td>
+
+        <Table.Td visibleFrom="md" style={{ width: '5rem', textAlign: 'center' }}>
+          <Text fw={500}>{goals?.goals_against ?? 0}</Text>
+        </Table.Td>
+
+        <Table.Td style={{ width: '4rem', textAlign: 'center' }}>
+          <Text fw={500}>{difference > 0 ? `+${difference}` : difference}</Text>
+        </Table.Td>
+
+        <Table.Td style={{ width: '6rem', textAlign: 'center' }}>
           <Text fw={800} size="lg">
             {team_with_input.points ?? 0}
           </Text>
@@ -135,9 +126,7 @@ export function StandingsTableForStageItem({
           <Table.Tr>
             {' '}
             <ThNotSortable>#</ThNotSortable>
-            <ThSortable state={tableState} field="name">
-              {t('name_table_header')}
-            </ThSortable>
+            <ThNotSortable>{t('name_table_header')}</ThNotSortable>
             <ThNotSortable visibleFrom="xs">
               <abbr title={t('table_played')} style={{ textDecoration: 'none' }}>
                 PJ
@@ -158,19 +147,27 @@ export function StandingsTableForStageItem({
                 D
               </abbr>
             </ThNotSortable>
-            <ThSortable state={tableState} field="points">
-              {t('points_table_header')}
-            </ThSortable>
+            <ThNotSortable visibleFrom="md">
+              <abbr title={t('groups_goals_for')} style={{ textDecoration: 'none' }}>
+                GF
+              </abbr>
+            </ThNotSortable>
+            <ThNotSortable visibleFrom="md">
+              <abbr title={t('groups_goals_against')} style={{ textDecoration: 'none' }}>
+                GC
+              </abbr>
+            </ThNotSortable>
+            <ThNotSortable>
+              <abbr title={t('groups_goal_difference')} style={{ textDecoration: 'none' }}>
+                DG
+              </abbr>
+            </ThNotSortable>
+            <ThNotSortable>{t('points_table_header')}</ThNotSortable>
           </Table.Tr>
         </Table.Thead>
 
         <Table.Tbody>{rows}</Table.Tbody>
       </TableLayoutLarge>
-      {qualifyingPositions?.size ? (
-        <Text size="sm" c="dimmed" p="sm" className={classes.legend}>
-          {t('ui_qualifying_legend')}
-        </Text>
-      ) : null}
     </Paper>
   );
 }
