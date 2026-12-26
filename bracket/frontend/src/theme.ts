@@ -25,7 +25,7 @@ const red = [
 const dark = [
   '#f8ecec',
   '#e0c6c8',
-  '#c09da0',
+  '#d6c0c2',
   '#916b6f',
   '#56272d',
   '#431a20',
@@ -60,6 +60,14 @@ export const theme = createTheme({
     dark,
   },
   defaultRadius: 'md',
+  // Un escalón más que Mantine; junto con la base de 18px de brand.css.
+  fontSizes: {
+    xs: '0.8125rem',
+    sm: '0.9375rem',
+    md: '1rem',
+    lg: '1.125rem',
+    xl: '1.25rem',
+  },
   fontFamily: "Saira, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif",
   headings: {
     fontFamily: "Anton, Impact, 'Arial Narrow', sans-serif",
@@ -67,6 +75,7 @@ export const theme = createTheme({
   },
   components: {
     Button: { defaultProps: { fw: 600 } },
-    Badge: { defaultProps: { fw: 700 } },
+    Badge: { defaultProps: { fw: 700, size: 'lg' } },
+    Container: { defaultProps: { px: { base: 'md', sm: 'xl' } } },
   },
 });

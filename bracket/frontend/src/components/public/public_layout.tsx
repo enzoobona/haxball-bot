@@ -26,7 +26,7 @@ export function PublicHeader() {
               href={STREAM_URL}
               target="_blank"
               rel="noreferrer"
-              size={36}
+              size="lg"
               color="green"
               variant="filled"
               aria-label={t('public_watch_stream')}
@@ -41,7 +41,7 @@ export function PublicHeader() {
               href={DISCORD_URL}
               target="_blank"
               rel="noreferrer"
-              size={36}
+              size="lg"
               variant="filled"
               className={classes.discord}
               aria-label={t('public_join_discord')}
@@ -67,7 +67,7 @@ export function PublicHeader() {
             <Button
               component={PreloadLink}
               href={role === 'USER' ? '/jugador' : '/login'}
-              size="xs"
+              size="sm"
               variant={role === 'USER' ? 'filled' : 'default'}
               leftSection={<IconUser size={14} />}
             >

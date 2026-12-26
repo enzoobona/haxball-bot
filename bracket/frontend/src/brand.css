@@ -12,18 +12,24 @@ h4 {
   --mantine-color-body: #fff8f7;
 }
 
-/* Franja roja con rayas de césped cortado: cabecera del sitio, portada y torneo.
-   Dentro, los componentes "default" pasan a blanco sobre rojo. */
+/* Base de 18px: agranda juntos textos, botones y espaciados (Mantine mide en rem). */
+html {
+  font-size: 112.5%;
+}
+
+/* Cabecera del sitio, portada y torneo: un solo fondo casi negro, sin líneas entre ellos, para
+   que el emblema y los escudos contrasten. El rojo queda para las acciones.
+   Dentro, los componentes "default" pasan a blanco sobre oscuro. */
 .ui-pitch {
   --ui-heading: #fff;
   --mantine-color-text: #fff;
-  --mantine-color-dimmed: rgba(255, 255, 255, 0.85);
-  --mantine-color-default: rgba(0, 0, 0, 0.28);
+  --mantine-color-dimmed: rgba(255, 255, 255, 0.82);
+  --mantine-color-default: rgba(255, 255, 255, 0.08);
   --mantine-color-default-color: #fff;
-  --mantine-color-default-border: rgba(255, 255, 255, 0.4);
-  --mantine-color-default-hover: rgba(0, 0, 0, 0.45);
+  --mantine-color-default-border: rgba(255, 255, 255, 0.35);
+  --mantine-color-default-hover: rgba(255, 255, 255, 0.18);
   color: #fff;
-  background: repeating-linear-gradient(90deg, #8f0a18 0 72px, #9d0c1c 72px 144px);
+  background: #0f0a0b;
 }
 
 .ui-pitch :focus-visible {

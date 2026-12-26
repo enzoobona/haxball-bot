@@ -49,7 +49,7 @@ export function StandingsTableForStageItem({
 
     return (
       <Table.Tr key={team_with_input.id} className={qualifies ? classes.qualifies : undefined}>
-        <Table.Td w={{ base: '2.75rem', xs: '4rem' }} px={{ base: 4, xs: 'sm' }}>
+        <Table.Td w={{ base: '2.25rem', xs: '4rem' }} px={{ base: 2, xs: 'sm' }}>
           <Center>
             <div
               className={classes.position}
@@ -62,12 +62,17 @@ export function StandingsTableForStageItem({
         </Table.Td>
 
         {/* width 100% + maxWidth 0: la columna del nombre se achica (con "…") y deja ver los puntos. */}
-        <Table.Td style={{ width: '100%', maxWidth: 0 }}>
-          <Group gap={8} wrap="nowrap">
-            <TeamCrest name={team.name} logoPath={team.logo_path} emoji={team.emoji} size={32} />
+        <Table.Td style={{ width: '100%', maxWidth: 0 }} px={{ base: 6, xs: 'sm' }}>
+          <Group gap={6} wrap="nowrap">
+            <TeamCrest name={team.name} logoPath={team.logo_path} emoji={team.emoji} size={24} />
 
             <Tooltip label={teamName ?? team.name}>
-              <Text fw={600} truncate="end" style={{ minWidth: 0 }}>
+              <Text
+                fw={600}
+                lineClamp={2}
+                lh={1.25}
+                style={{ minWidth: 0, overflowWrap: 'anywhere' }}
+              >
                 <TeamLink teamId={team.id}>{teamName ?? team.name}</TeamLink>
               </Text>
             </Tooltip>
@@ -98,11 +103,11 @@ export function StandingsTableForStageItem({
           <Text fw={500}>{goals?.goals_against ?? 0}</Text>
         </Table.Td>
 
-        <Table.Td w={{ base: '3rem', xs: '4rem' }} ta="center" px={{ base: 4, xs: 'sm' }}>
+        <Table.Td w={{ base: '2.25rem', xs: '4rem' }} ta="center" px={{ base: 2, xs: 'sm' }}>
           <Text fw={500}>{difference > 0 ? `+${difference}` : difference}</Text>
         </Table.Td>
 
-        <Table.Td w={{ base: '3.5rem', xs: '6rem' }} ta="center">
+        <Table.Td w={{ base: '2.5rem', xs: '6rem' }} ta="center" px={{ base: 2, xs: 'sm' }}>
           <Text fw={800} size="lg">
             {team_with_input.points ?? 0}
           </Text>
@@ -159,7 +164,20 @@ export function StandingsTableForStageItem({
                 DG
               </abbr>
             </ThNotSortable>
-            <ThNotSortable>{t('points_table_header')}</ThNotSortable>
+            <ThNotSortable>
+              <Text component="span" inherit visibleFrom="xs">
+                {t('points_table_header')}
+              </Text>
+              <Text
+                component="abbr"
+                inherit
+                hiddenFrom="xs"
+                td="none"
+                title={t('points_table_header')}
+              >
+                Pts
+              </Text>
+            </ThNotSortable>
           </Table.Tr>
         </Table.Thead>
 

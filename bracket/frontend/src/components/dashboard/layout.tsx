@@ -145,7 +145,7 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
     .map((key) => allTabs[key]);
 
   return (
-    <header className={`${classes.header} ui-pitch`}>
+    <header className={'ui-pitch'}>
       <Container size="lg" pt="md">
         <Anchor component={PreloadLink} href="/" size="sm" c="dimmed" className={classes.back}>
           <IconArrowLeft size={14} />

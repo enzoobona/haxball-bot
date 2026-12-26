@@ -90,7 +90,7 @@ export function StandingsContent({
       const stageItem = stageItemsLookup[stageItemId];
 
       return (
-        <Paper key={stageItemId} withBorder radius="lg" p={{ base: 'xs', sm: 'md' }} mb="lg">
+        <Paper key={stageItemId} withBorder radius="lg" p={{ base: 6, sm: 'md' }} mb="lg">
           <StageHeader stageItem={stageItem} />
 
           <StandingsTableForStageItem

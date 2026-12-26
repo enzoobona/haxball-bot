@@ -173,28 +173,22 @@ function ExternalLinks() {
 function Hero({ current }: { current?: Premiere | null }) {
   const { t } = useTranslation();
   return (
-    <section className={`${classes.hero} ui-pitch`}>
+    <section className={'ui-pitch'}>
       <Container size="lg" py={{ base: 'xl', sm: 56 }}>
         <Flex
           direction={{ base: 'column-reverse', sm: 'row' }}
-          align={{ base: 'flex-start', sm: 'center' }}
+          align="center"
           justify="space-between"
           gap="lg"
         >
-          <Box style={{ flex: 1, minWidth: 0 }}>
+          <Box style={{ flex: 1, minWidth: 0 }} w="100%">
             <Title className={classes.heroTitle}>{current ? current.name : SITE_NAME}</Title>
             <Text className={classes.heroText} mt="sm" maw={560}>
               {current ? t('ui_current_tournament_text') : SITE_TAGLINE}
             </Text>
             <Group mt="lg" gap="sm">
               {current ? (
-                <Button
-                  component={PreloadLink}
-                  href={dashboardHref(current)}
-                  size="md"
-                  variant="white"
-                  color="brand.8"
-                >
+                <Button component={PreloadLink} href={dashboardHref(current)} size="lg">
                   {t('public_hero_cta_watch')}
                 </Button>
               ) : null}
@@ -204,8 +198,8 @@ function Hero({ current }: { current?: Premiere | null }) {
           <Image
             src="/logo.webp"
             alt=""
-            w={{ base: 112, sm: 240 }}
-            h={{ base: 112, sm: 240 }}
+            w={{ base: 176, sm: 280 }}
+            h={{ base: 176, sm: 280 }}
             fit="contain"
           />
         </Flex>

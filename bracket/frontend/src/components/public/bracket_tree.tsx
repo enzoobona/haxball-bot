@@ -12,7 +12,7 @@ import { layoutBracket } from './bracket_layout';
 import classes from './bracket_tree.module.css';
 import { TeamLink } from './entity_links';
 
-const CARD_HEIGHT = 104;
+const CARD_HEIGHT = 120;
 const ROW_HEIGHT = CARD_HEIGHT + 16;
 
 function roundLabel(t: (key: string) => string, fromEnd: number, fallback: string) {
@@ -92,8 +92,8 @@ export default function BracketTree({
   const { t } = useTranslation();
   const scroller = useRef<HTMLDivElement>(null);
   const compact = useMediaQuery('(max-width: 36em)');
-  // En un celular entran dos rondas a la vez.
-  const width = compact ? 156 : 224;
+  // En un celular se ve una ronda entera y el comienzo de la siguiente.
+  const width = compact ? 232 : 272;
   const gap = compact ? 24 : 48;
 
   const rounds = [...stageItem.rounds]
@@ -122,7 +122,7 @@ export default function BracketTree({
             <Button
               key={rounds[column].id}
               variant="default"
-              size="xs"
+              size="sm"
               onClick={() => goTo(column)}
             >
               {label}

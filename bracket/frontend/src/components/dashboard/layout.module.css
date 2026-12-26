@@ -1,7 +1,3 @@
-.header {
-  border-bottom: rem(4px) solid var(--mantine-color-cream-3);
-}
-
 .back {
   display: inline-flex;
   align-items: center;
@@ -77,6 +73,6 @@
 
   &[data-active] {
     color: #fff;
-    border-bottom-color: #fff;
+    border-bottom-color: var(--mantine-color-brand-5);
   }
 }

@@ -28,7 +28,7 @@ function TeamLine({
     <div className={classes.team}>
       <div className={classes.identity}>
         <TeamCrest name={name} logoPath={logoPath} emoji={emoji} size={30} />
-        <Text className={classes.teamName} data-state={state} lineClamp={1} title={name}>
+        <Text className={classes.teamName} data-state={state} lineClamp={2} title={name}>
           <TeamLink teamId={teamId}>{name}</TeamLink>
         </Text>
       </div>

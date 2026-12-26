@@ -231,13 +231,13 @@ function GeneralTournamentForm({
       <Fieldset legend={t('dashboard_settings_title')} mt="lg" radius="md">
         <Text fz="sm">{t('dashboard_link_label')}</Text>
         <Grid>
-          <Grid.Col span={{ sm: 9 }}>
+          <Grid.Col span={{ sm: 8 }}>
             <TextInput
               placeholder={t('dashboard_link_placeholder')}
               {...form.getInputProps('dashboard_endpoint')}
             />
           </Grid.Col>
-          <Grid.Col span={{ sm: 3 }}>
+          <Grid.Col span={{ sm: 4 }}>
             <CopyButton
               value={`${getBaseURL()}/tournaments/${tournament.dashboard_endpoint}/dashboard`}
             >
