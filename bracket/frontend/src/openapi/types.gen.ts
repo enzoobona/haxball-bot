@@ -540,6 +540,30 @@ export type LeaderboardRow = {
 };
 
 /**
+ * LeaderboardTournament
+ */
+export type LeaderboardTournament = {
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Name
+   */
+  name: string;
+};
+
+/**
+ * LeaderboardTournamentsResponse
+ */
+export type LeaderboardTournamentsResponse = {
+  /**
+   * Data
+   */
+  data: Array<LeaderboardTournament>;
+};
+
+/**
  * LinkCode
  */
 export type LinkCode = {
@@ -1737,6 +1761,44 @@ export type RankingsResponse = {
 };
 
 /**
+ * ReusableTeam
+ *
+ * Equipo de otro torneo que se puede copiar (sin sus jugadores).
+ */
+export type ReusableTeam = {
+  /**
+   * Emoji
+   */
+  emoji: string | null;
+  /**
+   * Id
+   */
+  id: number;
+  /**
+   * Logo Path
+   */
+  logo_path: string | null;
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Tournament Name
+   */
+  tournament_name: string;
+};
+
+/**
+ * ReusableTeamsResponse
+ */
+export type ReusableTeamsResponse = {
+  /**
+   * Data
+   */
+  data: Array<ReusableTeam>;
+};
+
+/**
  * RoundCreateBody
  */
 export type RoundCreateBody = {
@@ -2507,6 +2569,16 @@ export type TeamBody = {
    * Shirt Text Color
    */
   shirt_text_color: string | null;
+};
+
+/**
+ * TeamImportBody
+ */
+export type TeamImportBody = {
+  /**
+   * Team Ids
+   */
+  team_ids: Array<number>;
 };
 
 /**
@@ -3616,6 +3688,23 @@ export type GetLeaderboardLeaderboardGetResponses = {
 
 export type GetLeaderboardLeaderboardGetResponse =
   GetLeaderboardLeaderboardGetResponses[keyof GetLeaderboardLeaderboardGetResponses];
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/leaderboard/tournaments';
+};
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: LeaderboardTournamentsResponse;
+};
+
+export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponse =
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses[keyof GetLeaderboardTournamentsLeaderboardTournamentsGetResponses];
 
 export type GetMetricsMetricsGetData = {
   body?: never;
@@ -5095,6 +5184,70 @@ export type GetResultTournamentsTournamentIdResultGetResponses = {
 
 export type GetResultTournamentsTournamentIdResultGetResponse =
   GetResultTournamentsTournamentIdResultGetResponses[keyof GetResultTournamentsTournamentIdResultGetResponses];
+
+export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/reusable_teams';
+};
+
+export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetError =
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors[keyof GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors];
+
+export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: ReusableTeamsResponse;
+};
+
+export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponse =
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses[keyof GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses];
+
+export type ImportTeamsTournamentsTournamentIdReusableTeamsPostData = {
+  body: TeamImportBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/reusable_teams';
+};
+
+export type ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ImportTeamsTournamentsTournamentIdReusableTeamsPostError =
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors[keyof ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors];
+
+export type ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type ImportTeamsTournamentsTournamentIdReusableTeamsPostResponse =
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses[keyof ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses];
 
 export type CreateRoundTournamentsTournamentIdRoundsPostData = {
   body: RoundCreateBody;

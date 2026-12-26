@@ -44,6 +44,7 @@ import {
   unarchiveTournament,
   updateTournament,
 } from '@services/tournament';
+import { showNotification } from '@mantine/notifications';
 import dayjs from 'dayjs';
 
 export function TournamentLogo({ tournament }: { tournament: Tournament | null }) {
@@ -145,7 +146,7 @@ function GeneralTournamentForm({
       duration_minutes: (value) =>
         value != null && value > 0 ? null : t('duration_minutes_choose_title'),
       margin_minutes: (value) =>
-        value != null && value > 0 ? null : t('margin_minutes_choose_title'),
+        value != null && value >= 0 ? null : t('margin_minutes_choose_title'),
     },
   });
 
@@ -154,19 +155,23 @@ function GeneralTournamentForm({
       onSubmit={form.onSubmit(async (values) => {
         assert_not_none(values.club_id);
 
-        await updateTournament(
+        const response = await updateTournament(
           tournament.id,
           values.name,
           values.dashboard_public,
           values.dashboard_endpoint,
           values.players_can_be_in_multiple_teams,
           values.auto_assign_courts,
-          values.start_time.toISOString(),
+          // El selector de fecha devuelve un texto apenas se elige un día.
+          dayjs(values.start_time).toISOString(),
           values.duration_minutes,
           values.margin_minutes,
         );
 
-        await swrTournamentResponse.mutate();
+        if (response != null) {
+          showNotification({ color: 'green', message: t('settings_saved') });
+          await swrTournamentResponse.mutate();
+        }
       })}
     >
       <TextInput
@@ -181,9 +186,9 @@ function GeneralTournamentForm({
         data={clubs.map((p) => ({ value: `${p.id}`, label: p.name }))}
         label={capitalize(t('clubs_title'))}
         placeholder={t('club_select_placeholder')}
-        searchable
-        limit={20}
         mt="lg"
+        disabled
+        description={t('settings_club_locked')}
         {...form.getInputProps('club_id')}
       />
 

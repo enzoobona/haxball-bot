@@ -152,7 +152,8 @@ def get_scheduled_matches(stages: list[StageWithStageItems]) -> list[MatchPositi
         for stage_item in stage.stage_items
         for round_ in stage_item.rounds
         for match in round_.matches
-        if match.start_time is not None
+        # Un partido con hora pero sin posición no está en el calendario: no se puede reordenar.
+        if match.start_time is not None and match.position_in_schedule is not None
     ]
 
 

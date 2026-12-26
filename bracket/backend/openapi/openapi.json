@@ -3150,6 +3150,70 @@
         "title": "RankingsResponse",
         "type": "object"
       },
+      "ReusableTeam": {
+        "description": "Equipo de otro torneo que se puede copiar (sin sus jugadores).",
+        "properties": {
+          "emoji": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emoji"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "logo_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Path"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tournament_name": {
+            "title": "Tournament Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "logo_path",
+          "emoji",
+          "tournament_name"
+        ],
+        "title": "ReusableTeam",
+        "type": "object"
+      },
+      "ReusableTeamsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ReusableTeam"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "ReusableTeamsResponse",
+        "type": "object"
+      },
       "RoundCreateBody": {
         "properties": {
           "name": {
@@ -4482,6 +4546,24 @@
           "player_ids"
         ],
         "title": "TeamBody",
+        "type": "object"
+      },
+      "TeamImportBody": {
+        "properties": {
+          "team_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "team_ids"
+        ],
+        "title": "TeamImportBody",
         "type": "object"
       },
       "TeamMatchEntry": {
@@ -8623,6 +8705,108 @@
         "summary": "Get Result",
         "tags": [
           "Overview"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/reusable_teams": {
+      "get": {
+        "operationId": "get_reusable_teams_tournaments__tournament_id__reusable_teams_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReusableTeamsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Reusable Teams",
+        "tags": [
+          "Teams"
+        ]
+      },
+      "post": {
+        "operationId": "import_teams_tournaments__tournament_id__reusable_teams_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamImportBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Import Teams",
+        "tags": [
+          "Teams"
         ]
       }
     },

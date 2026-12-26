@@ -66,7 +66,7 @@ function GeneralTournamentForm({
       duration_minutes: (value) =>
         value != null && value > 0 ? null : t('duration_minutes_choose_title'),
       margin_minutes: (value) =>
-        value != null && value > 0 ? null : t('margin_minutes_choose_title'),
+        value != null && value >= 0 ? null : t('margin_minutes_choose_title'),
     },
   });
 
@@ -80,7 +80,7 @@ function GeneralTournamentForm({
           values.dashboard_endpoint,
           values.players_can_be_in_multiple_teams,
           values.auto_assign_courts,
-          values.start_time,
+          dayjs(values.start_time),
           values.duration_minutes,
           values.margin_minutes,
           values.profile_ids.map((id) => parseInt(id, 10)),

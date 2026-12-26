@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import TeamCreateModal from '@components/modals/team_create_modal';
+import TeamImportModal from '@components/modals/team_import_modal';
 import { getTableState, tableStateToPagination } from '@components/tables/table';
 import TeamsTable from '@components/tables/teams';
 import { capitalize, getTournamentIdFromRouter, responseIsValid } from '@components/utils/util';
@@ -75,7 +76,13 @@ export default function TeamsPage() {
                 setFilteredStageItemId={setFilteredStageItemId}
               />
             </Grid.Col>
-            <Grid.Col span="auto">
+            <Grid.Col span="content">
+              <TeamImportModal
+                swrTeamsResponse={swrTeamsResponse}
+                tournament_id={tournamentData.id}
+              />
+            </Grid.Col>
+            <Grid.Col span="content">
               <TeamCreateModal
                 swrTeamsResponse={swrTeamsResponse}
                 tournament_id={tournamentData.id}

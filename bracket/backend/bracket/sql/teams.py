@@ -2,8 +2,8 @@ from typing import cast
 
 from bracket.database import database
 from bracket.logic.ranking.statistics import TeamStatistics
-from bracket.models.db.team import FullTeamWithPlayers, Team
-from bracket.utils.id_types import StageItemInputId, TeamId, TournamentId
+from bracket.models.db.team import FullTeamWithPlayers, ReusableTeam, Team
+from bracket.utils.id_types import StageItemInputId, TeamId, TournamentId, UserId
 from bracket.utils.pagination import PaginationTeams
 from bracket.utils.types import dict_without_none
 
@@ -128,3 +128,42 @@ async def sql_delete_team(tournament_id: TournamentId, team_id: TeamId) -> None:
 async def sql_delete_teams_of_tournament(tournament_id: TournamentId) -> None:
     query = "DELETE FROM teams WHERE tournament_id = :tournament_id"
     await database.fetch_one(query=query, values={"tournament_id": tournament_id})
+
+
+async def sql_get_reusable_teams(
+    tournament_id: TournamentId, user_id: UserId
+) -> list[ReusableTeam]:
+    """Equipos de los otros torneos de los clubes del usuario, uno por nombre (el más nuevo),
+    sin los que ya existen en el torneo de destino."""
+    query = """
+        SELECT DISTINCT ON (lower(t.name))
+            t.id, t.name, t.logo_path, t.emoji, tn.name AS tournament_name
+        FROM teams t
+        JOIN tournaments tn ON tn.id = t.tournament_id
+        JOIN users_x_clubs uc ON uc.club_id = tn.club_id AND uc.user_id = :user_id
+        WHERE t.tournament_id != :tournament_id
+        AND lower(t.name) NOT IN (
+            SELECT lower(name) FROM teams WHERE tournament_id = :tournament_id
+        )
+        ORDER BY lower(t.name), t.created DESC, t.id DESC
+        """
+    result = await database.fetch_all(
+        query=query, values={"tournament_id": tournament_id, "user_id": user_id}
+    )
+    return [ReusableTeam.model_validate(row) for row in result]
+
+
+async def sql_get_teams_for_user(team_ids: list[TeamId], user_id: UserId) -> list[Team]:
+    """Solo devuelve equipos de torneos a los que el usuario tiene acceso."""
+    query = """
+        SELECT t.*
+        FROM teams t
+        JOIN tournaments tn ON tn.id = t.tournament_id
+        JOIN users_x_clubs uc ON uc.club_id = tn.club_id AND uc.user_id = :user_id
+        WHERE t.id = any(:team_ids)
+        ORDER BY t.name
+        """
+    result = await database.fetch_all(
+        query=query, values={"team_ids": team_ids, "user_id": user_id}
+    )
+    return [Team.model_validate(row) for row in result]

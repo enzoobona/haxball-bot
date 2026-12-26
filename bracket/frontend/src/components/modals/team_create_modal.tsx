@@ -1,6 +1,6 @@
-import { Button, Checkbox, Modal, MultiSelect, Tabs, TextInput } from '@mantine/core';
+import { Button, Checkbox, FileInput, Modal, MultiSelect, Tabs, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { IconUser, IconUsers, IconUsersPlus } from '@tabler/icons-react';
+import { IconPhoto, IconUser, IconUsers, IconUsersPlus } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SWRResponse } from 'swr';
@@ -14,7 +14,7 @@ import {
 } from '@components/forms/team_style';
 import { Player, TeamsWithPlayersResponse } from '@openapi';
 import { getPlayers } from '@services/adapter';
-import { createTeam, createTeams } from '@services/team';
+import { createTeam, createTeams, uploadTeamLogo } from '@services/team';
 
 function MultiTeamTab({
   tournament_id,
@@ -70,6 +70,7 @@ function SingleTeamTab({
   const { t } = useTranslation();
   const { data } = getPlayers(tournament_id, false);
   const players: Player[] = data != null ? data.data.players : [];
+  const [logo, setLogo] = useState<File | null>(null);
   const form = useForm({
     initialValues: {
       name: '',
@@ -84,13 +85,15 @@ function SingleTeamTab({
   return (
     <form
       onSubmit={form.onSubmit(async (values) => {
-        await createTeam(
+        const response = await createTeam(
           tournament_id,
           values.name,
           values.active,
           values.player_ids,
           teamStylePayload(values),
         );
+        if (response == null) return;
+        if (logo != null) await uploadTeamLogo(tournament_id, response.data.data.id, logo);
         await swrTeamsResponse.mutate();
         setOpened(false);
       })}
@@ -106,6 +109,17 @@ function SingleTeamTab({
         mt="md"
         label={t('active_teams_checkbox_label')}
         {...form.getInputProps('active', { type: 'checkbox' })}
+      />
+
+      <FileInput
+        label={t('team_logo_input_label')}
+        placeholder={t('team_logo_input_placeholder')}
+        accept="image/png,image/jpeg,image/webp"
+        leftSection={<IconPhoto size={18} />}
+        clearable
+        mt={12}
+        value={logo}
+        onChange={setLogo}
       />
 
       <MultiSelect

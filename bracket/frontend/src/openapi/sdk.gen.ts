@@ -136,6 +136,8 @@ import type {
   GetLeaderboardLeaderboardGetData,
   GetLeaderboardLeaderboardGetErrors,
   GetLeaderboardLeaderboardGetResponses,
+  GetLeaderboardTournamentsLeaderboardTournamentsGetData,
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
@@ -180,6 +182,9 @@ import type {
   GetResultTournamentsTournamentIdResultGetData,
   GetResultTournamentsTournamentIdResultGetErrors,
   GetResultTournamentsTournamentIdResultGetResponses,
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData,
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
   GetSignupsTournamentsTournamentIdSignupsGetData,
   GetSignupsTournamentsTournamentIdSignupsGetErrors,
   GetSignupsTournamentsTournamentIdSignupsGetResponses,
@@ -200,6 +205,9 @@ import type {
   GetTournamentTournamentsTournamentIdGetResponses,
   GetUserUsersMeGetData,
   GetUserUsersMeGetResponses,
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostData,
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
@@ -741,6 +749,30 @@ export const getLeaderboardLeaderboardGet = <ThrowOnError extends boolean = fals
   >({
     responseType: 'json',
     url: '/leaderboard',
+    ...options,
+  });
+
+/**
+ * Get Leaderboard Tournaments
+ *
+ * Torneos del filtro del leaderboard. Público.
+ */
+export const getLeaderboardTournamentsLeaderboardTournamentsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<GetLeaderboardTournamentsLeaderboardTournamentsGetData, ThrowOnError>,
+): RequestResult<
+  GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
+  unknown,
+  ThrowOnError
+> =>
+  (options?.client ?? client).get<
+    GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
+    unknown,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/leaderboard/tournaments',
     ...options,
   });
 
@@ -1842,6 +1874,56 @@ export const getResultTournamentsTournamentIdResultGet = <ThrowOnError extends b
     responseType: 'json',
     url: '/tournaments/{tournament_id}/result',
     ...options,
+  });
+
+/**
+ * Get Reusable Teams
+ */
+export const getReusableTeamsTournamentsTournamentIdReusableTeamsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData, ThrowOnError>,
+): RequestResult<
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
+  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
+    GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/reusable_teams',
+    ...options,
+  });
+
+/**
+ * Import Teams
+ */
+export const importTeamsTournamentsTournamentIdReusableTeamsPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ImportTeamsTournamentsTournamentIdReusableTeamsPostData, ThrowOnError>,
+): RequestResult<
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
+  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
+    ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/reusable_teams',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
   });
 
 /**
