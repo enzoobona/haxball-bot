@@ -8,6 +8,7 @@ from bracket.models.db.features import (
     CatalogTeam,
     Home,
     LeaderboardRow,
+    LeaderboardTournament,
     Premiere,
     Signup,
     TournamentOverview,
@@ -175,6 +176,8 @@ class PlayersFromProfilesResponse(DataResponse[PlayersFromProfilesResult]):
 class LeaderboardResponse(DataResponse[list[LeaderboardRow]]):
     pass
 
+class LeaderboardTournamentsResponse(DataResponse[list[LeaderboardTournament]]):
+    pass
 
 class CatalogTeamsResponse(DataResponse[list[CatalogTeam]]):
     pass
