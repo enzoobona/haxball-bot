@@ -413,6 +413,17 @@ async def update_match_by_id(
     await check_foreign_keys_belong_to_tournament(match_body, tournament_id)
     tournament = await sql_get_tournament(tournament_id)
 
+    scores_changed = (
+        match_body.stage_item_input1_score != match.stage_item_input1_score
+        or match_body.stage_item_input2_score != match.stage_item_input2_score
+    )
+    mark_played = match_body.played if match_body.played is not None else scores_changed
+    # Sin los dos equipos definidos no hay partido que se haya jugado.
+    has_teams = match.stage_item_input1_id is not None and match.stage_item_input2_id is not None
+    match_body = match_body.model_copy(
+        update={"played": match.played or (mark_played and has_teams)}
+    )
+
     await sql_update_match(match_id, match_body, tournament)
 
     round_ = await get_round_by_id(tournament_id, match.round_id)

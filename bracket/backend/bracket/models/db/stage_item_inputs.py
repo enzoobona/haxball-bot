@@ -16,6 +16,18 @@ class StageItemInputBase(BaseModelORM):
     stage_item_id: StageItemId | None = None
 
 
+class StandingRow(BaseModel):
+    """Una fila de la tabla, ya ordenada según el criterio de desempate."""
+
+    stage_item_input_id: StageItemInputId
+    position: int
+    played: int
+    points: Decimal
+    goals_for: int
+    goals_against: int
+    goal_difference: int
+
+
 class StageItemInputGeneric(BaseModel):
     points: Decimal = Decimal("0.0")
     wins: int = 0

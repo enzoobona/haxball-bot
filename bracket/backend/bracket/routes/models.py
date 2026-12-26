@@ -4,10 +4,10 @@ from bracket.logic.scheduling.handle_stage_activation import StageItemInputUpdat
 from bracket.models.db.club import Club
 from bracket.models.db.court import Court
 from bracket.models.db.features import (
+    GroupsCupStatus,
     CatalogTeam,
     Home,
     LeaderboardRow,
-    LeaderboardTournament,
     Premiere,
     Signup,
     TournamentOverview,
@@ -176,10 +176,6 @@ class LeaderboardResponse(DataResponse[list[LeaderboardRow]]):
     pass
 
 
-class LeaderboardTournamentsResponse(DataResponse[list[LeaderboardTournament]]):
-    pass
-
-
 class CatalogTeamsResponse(DataResponse[list[CatalogTeam]]):
     pass
 
@@ -209,4 +205,8 @@ class TournamentOverviewResponse(DataResponse[TournamentOverview]):
 
 
 class TournamentResultResponse(DataResponse[TournamentResult]):
+    pass
+
+
+class GroupsCupStatusResponse(DataResponse[GroupsCupStatus | None]):
     pass

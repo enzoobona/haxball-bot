@@ -3,13 +3,14 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from pydantic import field_validator, model_validator
+from pydantic import computed_field, field_validator, model_validator
 
+from bracket.logic.ranking.standings import compute_standings
 from bracket.models.db.match import Match, MatchWithDetails, MatchWithDetailsDefinitive
 from bracket.models.db.round import Round
 from bracket.models.db.stage import Stage
 from bracket.models.db.stage_item import StageItem, StageType
-from bracket.models.db.stage_item_inputs import StageItemInput
+from bracket.models.db.stage_item_inputs import StageItemInput, StandingRow
 
 
 class RoundWithMatches(Round):
@@ -45,6 +46,26 @@ class StageItemWithRounds(StageItem):
         if values is None:
             return []
         return [value for value in values if value is not None]
+
+    @field_validator("inputs", mode="after")
+    @staticmethod
+    def sort_inputs_by_slot(values: list[StageItemInput]) -> list[StageItemInput]:
+        # Los cruces de eliminación salen de este orden.
+        return sorted(values, key=lambda input_: input_.slot)
+
+    def played_matches(self) -> list[MatchWithDetailsDefinitive]:
+        return [
+            match
+            for round_ in self.rounds
+            if not round_.is_draft
+            for match in round_.matches
+            if isinstance(match, MatchWithDetailsDefinitive) and match.played
+        ]
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def standings(self) -> list[StandingRow]:
+        return compute_standings(self.inputs, self.played_matches())
 
 
 class StageWithStageItems(Stage):

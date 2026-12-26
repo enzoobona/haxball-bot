@@ -6,21 +6,33 @@ from starlette import status
 
 from bracket.logic.ranking.calculation import (
     determine_team_ranking_for_stage_item,
+    recalculate_ranking_for_stage_item,
 )
 from bracket.logic.ranking.statistics import TeamStatistics
+from bracket.logic.scheduling.groups_cup import best_third_groups, cup_slots_with_thirds
 from bracket.models.db.stage_item_inputs import (
     StageItemInputEmpty,
     StageItemInputFinal,
     StageItemInputTentative,
 )
 from bracket.models.db.team import Team
-from bracket.models.db.util import StageWithStageItems
-from bracket.sql.matches import clear_scores_for_matches_in_stage_item
+from bracket.models.db.util import StageItemWithRounds, StageWithStageItems
+from bracket.sql.groups_cup import (
+    GroupCupSettings,
+    sql_get_group_cup_settings,
+    sql_set_cup_input,
+)
+from bracket.sql.matches import (
+    clear_scores_for_matches_in_stage_item,
+    sql_reset_match,
+    sql_set_input_ids_for_match,
+)
 from bracket.sql.rankings import get_ranking_for_stage_item
 from bracket.sql.stage_item_inputs import (
     get_stage_item_input_by_id,
     sql_set_team_id_for_stage_item_input,
 )
+from bracket.sql.stage_items import get_stage_item
 from bracket.sql.stages import get_full_tournament_details
 from bracket.utils.id_types import (
     StageId,
@@ -113,6 +125,10 @@ async def get_updates_to_inputs_in_activated_stage(
     activated_stage = next((stage for stage in stages if stage.id == stage_id), None)
     assert activated_stage
 
+    settings = await sql_get_group_cup_settings(tournament_id)
+    if settings is not None and settings.cup_stage_id == stage_id:
+        return get_cup_updates(stages, settings, team_rankings_per_stage_item)
+
     result = defaultdict(list)
 
     for stage_item in activated_stage.stage_items:
@@ -127,15 +143,99 @@ async def get_updates_to_inputs_in_activated_stage(
     return dict(result)
 
 
+def get_group_and_cup_items(
+    stages: list[StageWithStageItems], settings: GroupCupSettings
+) -> tuple[list[StageItemWithRounds], StageItemWithRounds]:
+    by_id = {stage.id: stage for stage in stages}
+    groups = sorted(by_id[settings.group_stage_id].stage_items, key=lambda item: item.id)
+    cups = by_id[settings.cup_stage_id].stage_items
+    expected = len(groups) * settings.qualifiers_per_group + settings.best_thirds
+    if len(cups) != 1 or cups[0].team_count != expected:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Los grupos o la copa se modificaron a mano; no se puede armar la copa",
+        )
+    return groups, cups[0]
+
+
+def count_pending_matches(groups: list[StageItemWithRounds]) -> int:
+    return sum(
+        not match.played for group in groups for round_ in group.rounds for match in round_.matches
+    )
+
+
+def get_cup_updates(
+    stages: list[StageWithStageItems],
+    settings: GroupCupSettings,
+    rankings: StageItemXTeamRanking,
+) -> dict[StageItemId, list[StageItemInputUpdate]]:
+    groups, cup = get_group_and_cup_items(stages, settings)
+    if (pending := count_pending_matches(groups)) > 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Faltan cargar {pending} partidos de grupos",
+        )
+
+    teams = {
+        input_.id: input_.team
+        for group in groups
+        for input_ in group.inputs
+        if isinstance(input_, StageItemInputFinal)
+    }
+    if any(len(teams.keys() & {i.id for i in g.inputs}) != len(g.inputs) for g in groups):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Hay lugares de grupo sin equipo",
+        )
+
+    position = settings.qualifiers_per_group + 1
+    thirds: list[int] = []
+    if settings.best_thirds > 0:
+        rows = [group.standings for group in groups]
+        thirds = best_third_groups([r[position - 1] for r in rows], settings.best_thirds)
+
+    slots = cup_slots_with_thirds(len(groups), settings.qualifiers_per_group, thirds)
+    updates = []
+    for input_, slot in zip(cup.inputs, slots, strict=True):
+        group = groups[assert_some(slot.group)]
+        updates.append(
+            StageItemInputUpdate(
+                stage_item_input=StageItemInputTentative(
+                    id=input_.id,
+                    slot=input_.slot,
+                    tournament_id=input_.tournament_id,
+                    stage_item_id=cup.id,
+                    winner_from_stage_item_id=group.id,
+                    winner_position=slot.position,
+                ),
+                team=teams[determine_team_id(group.id, slot.position, rankings)],
+            )
+        )
+    return {cup.id: updates}
+
+
 async def update_matches_in_activated_stage(tournament_id: TournamentId, stage_id: StageId) -> None:
     """
     Sets the team_id for stage item inputs of the newly activated stage.
     """
     updates_per_stage_item = await get_updates_to_inputs_in_activated_stage(tournament_id, stage_id)
+    settings = await sql_get_group_cup_settings(tournament_id)
+    is_cup = settings is not None and settings.cup_stage_id == stage_id
+
     for stage_item_updates in updates_per_stage_item.values():
+        if is_cup:
+            # Los mejores terceros pueden cambiar de lugar: se vacía antes para no chocar
+            # con las restricciones de unicidad.
+            for update in stage_item_updates:
+                await sql_set_cup_input(update.stage_item_input.id, None, None, None)
+
         for update in stage_item_updates:
-            await sql_set_team_id_for_stage_item_input(
-                tournament_id, update.stage_item_input.id, update.team.id
+            input_ = update.stage_item_input
+            await sql_set_cup_input(
+                input_.id,
+                input_.winner_from_stage_item_id,
+                input_.winner_position,
+                update.team.id,
             )
 
 
@@ -145,9 +245,41 @@ async def update_matches_in_deactivated_stage(
     """
     Unsets the team_id for stage item inputs of the newly deactivated stage.
     """
+    settings = await sql_get_group_cup_settings(tournament_id)
+
     for stage_item in deactivated_stage.stage_items:
+        # Deshacer cada resultado, incluidas las estadísticas de jugadores.
+        for round_ in stage_item.rounds:
+            for match in round_.matches:
+                if match.played:
+                    await sql_reset_match(match.id)
         await clear_scores_for_matches_in_stage_item(tournament_id, stage_item.id)
 
         for stage_item_input in stage_item.inputs:
             if stage_item_input.winner_from_stage_item_id is not None:
                 await sql_set_team_id_for_stage_item_input(tournament_id, stage_item_input.id, None)
+
+            # Los lugares de mejores terceros vuelven a quedar sin definir.
+            if (
+                settings is not None
+                and settings.cup_stage_id == deactivated_stage.id
+                and (stage_item_input.winner_position or 0) > settings.qualifiers_per_group
+            ):
+                await sql_set_cup_input(stage_item_input.id, None, None, None)
+
+        refreshed = await get_stage_item(tournament_id, stage_item.id)
+        await recalculate_ranking_for_stage_item(tournament_id, refreshed)
+        # Las rondas siguientes se quedan sin los ganadores que se acaban de anular.
+        for round_ in refreshed.rounds:
+            for match in round_.matches:
+                sources = (
+                    match.stage_item_input1_winner_from_match_id,
+                    match.stage_item_input2_winner_from_match_id,
+                )
+                if sources != (None, None):
+                    current = (match.stage_item_input1_id, match.stage_item_input2_id)
+                    await sql_set_input_ids_for_match(
+                        match.round_id,
+                        match.id,
+                        [None if s is not None else i for s, i in zip(sources, current)],
+                    )

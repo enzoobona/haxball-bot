@@ -81,6 +81,7 @@ async def test_stages_endpoint(
                             ],
                             "inputs": [],
                             "type_name": "Round robin",
+                            "standings": [],
                         }
                     ],
                 }

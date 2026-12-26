@@ -21,11 +21,6 @@ class LeaderboardRow(BaseModelORM):
     assists: int = 0
 
 
-class LeaderboardTournament(BaseModelORM):
-    id: int
-    name: str
-
-
 class CatalogTeamBody(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     kind: CatalogKind
@@ -74,6 +69,15 @@ class GroupsCupBody(BaseModel):
     qualifiers_per_group: int = Field(ge=1, le=8)
     best_thirds: int = Field(0, ge=0)
     team_ids: list[int]
+
+
+class GroupsCupStatus(BaseModel):
+    group_stage_id: int
+    cup_stage_id: int
+    qualifiers_per_group: int
+    best_thirds: int
+    advanced: bool
+    pending_matches: int
 
 
 class TeamSummary(BaseModelORM):

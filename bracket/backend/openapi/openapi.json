@@ -603,6 +603,63 @@
         "title": "GroupsCupBody",
         "type": "object"
       },
+      "GroupsCupStatus": {
+        "properties": {
+          "advanced": {
+            "title": "Advanced",
+            "type": "boolean"
+          },
+          "best_thirds": {
+            "title": "Best Thirds",
+            "type": "integer"
+          },
+          "cup_stage_id": {
+            "title": "Cup Stage Id",
+            "type": "integer"
+          },
+          "group_stage_id": {
+            "title": "Group Stage Id",
+            "type": "integer"
+          },
+          "pending_matches": {
+            "title": "Pending Matches",
+            "type": "integer"
+          },
+          "qualifiers_per_group": {
+            "title": "Qualifiers Per Group",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_stage_id",
+          "cup_stage_id",
+          "qualifiers_per_group",
+          "best_thirds",
+          "advanced",
+          "pending_matches"
+        ],
+        "title": "GroupsCupStatus",
+        "type": "object"
+      },
+      "GroupsCupStatusResponse": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupsCupStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "GroupsCupStatusResponse",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -862,40 +919,6 @@
           "assists"
         ],
         "title": "LeaderboardRow",
-        "type": "object"
-      },
-      "LeaderboardTournament": {
-        "properties": {
-          "id": {
-            "title": "Id",
-            "type": "integer"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
-        ],
-        "title": "LeaderboardTournament",
-        "type": "object"
-      },
-      "LeaderboardTournamentsResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/LeaderboardTournament"
-            },
-            "title": "Data",
-            "type": "array"
-          }
-        },
-        "required": [
-          "data"
-        ],
-        "title": "LeaderboardTournamentsResponse",
         "type": "object"
       },
       "LinkCode": {
@@ -1168,6 +1191,17 @@
             ],
             "title": "Custom Margin Minutes"
           },
+          "played": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Played"
+          },
           "round_id": {
             "title": "Round Id",
             "type": "integer"
@@ -1185,6 +1219,7 @@
         },
         "required": [
           "round_id",
+          "played",
           "stage_item_input1_score",
           "stage_item_input2_score",
           "court_id",
@@ -3026,7 +3061,7 @@
                 "type": "string"
               }
             ],
-            "default": "0.5",
+            "default": "1.0",
             "title": "Draw Points"
           },
           "loss_points": {
@@ -3052,7 +3087,7 @@
                 "type": "string"
               }
             ],
-            "default": "1.0",
+            "default": "3.0",
             "title": "Win Points"
           }
         },
@@ -3901,6 +3936,14 @@
             "title": "Stage Id",
             "type": "integer"
           },
+          "standings": {
+            "items": {
+              "$ref": "#/components/schemas/StandingRow"
+            },
+            "readOnly": true,
+            "title": "Standings",
+            "type": "array"
+          },
           "team_count": {
             "maximum": 64.0,
             "minimum": 2.0,
@@ -3925,7 +3968,8 @@
           "id",
           "rounds",
           "inputs",
-          "type_name"
+          "type_name",
+          "standings"
         ],
         "title": "StageItemWithRounds",
         "type": "object"
@@ -4027,6 +4071,51 @@
           "data"
         ],
         "title": "StagesWithStageItemsResponse",
+        "type": "object"
+      },
+      "StandingRow": {
+        "description": "Una fila de la tabla, ya ordenada seg\u00fan el criterio de desempate.",
+        "properties": {
+          "goal_difference": {
+            "title": "Goal Difference",
+            "type": "integer"
+          },
+          "goals_against": {
+            "title": "Goals Against",
+            "type": "integer"
+          },
+          "goals_for": {
+            "title": "Goals For",
+            "type": "integer"
+          },
+          "played": {
+            "title": "Played",
+            "type": "integer"
+          },
+          "points": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Points",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "stage_item_input_id": {
+            "title": "Stage Item Input Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stage_item_input_id",
+          "position",
+          "played",
+          "points",
+          "goals_for",
+          "goals_against",
+          "goal_difference"
+        ],
+        "title": "StandingRow",
         "type": "object"
       },
       "SuccessResponse": {
@@ -6101,28 +6190,6 @@
         ]
       }
     },
-    "/leaderboard/tournaments": {
-      "get": {
-        "description": "Torneos del filtro del leaderboard. P\u00fablico.",
-        "operationId": "get_leaderboard_tournaments_leaderboard_tournaments_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeaderboardTournamentsResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "summary": "Get Leaderboard Tournaments",
-        "tags": [
-          "Leaderboard"
-        ]
-      }
-    },
     "/metrics": {
       "get": {
         "operationId": "get_metrics_metrics_get",
@@ -6829,6 +6896,47 @@
       }
     },
     "/tournaments/{tournament_id}/groups_cup": {
+      "get": {
+        "description": "Estado del asistente. `data` es null si el torneo no es de grupos + copa.",
+        "operationId": "get_groups_cup_tournaments__tournament_id__groups_cup_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupsCupStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Groups Cup",
+        "tags": [
+          "Groups Cup"
+        ]
+      },
       "post": {
         "description": "Asistente: arma grupos y copa.",
         "operationId": "create_groups_cup_tournaments__tournament_id__groups_cup_post",

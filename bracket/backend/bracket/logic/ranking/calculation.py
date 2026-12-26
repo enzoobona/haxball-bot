@@ -2,6 +2,7 @@ import math
 from collections import defaultdict
 from decimal import Decimal
 
+from bracket.logic.ranking.standings import compute_standings
 from bracket.logic.ranking.statistics import START_ELO, TeamStatistics
 from bracket.models.db.match import MatchWithDetailsDefinitive
 from bracket.models.db.ranking import Ranking
@@ -73,16 +74,7 @@ def determine_ranking_for_stage_item(
         for input_ in stage_item.inputs:
             input_x_stats[input_.id].points = START_ELO
 
-    matches = [
-        match
-        for round_ in stage_item.rounds
-        if not round_.is_draft
-        for match in round_.matches
-        if isinstance(match, MatchWithDetailsDefinitive)
-        and match.played
-    ]
-
-    for match in matches:
+    for match in stage_item.played_matches():
         for team_index, stage_item_input in enumerate(
             match.stage_item_inputs
         ):
@@ -103,7 +95,14 @@ def determine_team_ranking_for_stage_item(
     ranking: Ranking,
 ) -> list[tuple[StageItemInputId, TeamStatistics]]:
     team_ranking = determine_ranking_for_stage_item(stage_item, ranking)
-    return sorted(team_ranking.items(), key=lambda x: x[1].points, reverse=True)
+    standings = compute_standings(
+        stage_item.inputs,
+        stage_item.played_matches(),
+        {input_id: stats.points for input_id, stats in team_ranking.items()},
+    )
+    return [
+        (row.stage_item_input_id, team_ranking[row.stage_item_input_id]) for row in standings
+    ]
 
 
 async def recalculate_ranking_for_stage_item(

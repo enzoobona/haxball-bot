@@ -106,6 +106,8 @@ class MatchWithDetailsDefinitive(Match):
 
 class MatchBody(BaseModelORM):
     round_id: RoundId
+    # None: se marca como jugado si cambió el resultado. Para anular está `/reset`.
+    played: bool | None = None
     stage_item_input1_score: int = 0
     stage_item_input2_score: int = 0
     court_id: CourtId | None = None

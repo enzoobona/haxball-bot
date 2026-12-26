@@ -114,6 +114,7 @@ async def sql_update_match(match_id: MatchId, match: MatchBody, tournament: Tour
     query = """
         UPDATE matches
         SET round_id = :round_id,
+            played = :played,
             stage_item_input1_score = :stage_item_input1_score,
             stage_item_input2_score = :stage_item_input2_score,
             court_id = :court_id,
