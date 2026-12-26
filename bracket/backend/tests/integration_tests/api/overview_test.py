@@ -124,6 +124,8 @@ async def test_overview_and_result(
             ]
             assert overview["result"]["champion"] is None
 
+            # Otras pruebas pueden haber dejado un podio para este mismo torneo.
+            await database.execute(tournament_results.delete())
             await database.execute(
                 query=tournament_results.insert().values(
                     tournament_id=tournament_id,

@@ -1,6 +1,8 @@
 import { Grid } from '@mantine/core';
 import React from 'react';
 
+import ChampionCelebration from '@components/public/champion_celebration';
+
 import {
   TournamentLogo,
   TournamentQRCode,
@@ -36,6 +38,11 @@ export default function StandingsPresentPage() {
   const fontSizeInPixels = 28;
   return (
     <>
+      <ChampionCelebration
+        stream
+        tournamentId={tournamentDataFull.id}
+        tournamentName={tournamentDataFull.name}
+      />
       <Grid style={{ margin: '1rem' }} gutter="2rem">
         <Grid.Col span={{ base: 12, lg: 2 }}>
           <TournamentTitle tournamentDataFull={tournamentDataFull} />

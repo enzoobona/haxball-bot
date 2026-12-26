@@ -4,6 +4,7 @@ from starlette import status
 
 from bracket.config import config
 from bracket.database import database
+from bracket.logic.champion import sync_tournament_result
 from bracket.logic.planning.conflicts import handle_conflicts
 from bracket.logic.planning.matches import update_start_times_of_matches
 from bracket.logic.planning.rounds import (
@@ -78,6 +79,7 @@ async def delete_stage_item(
     ):
         await sql_delete_stage_item_with_foreign_keys(stage_item_id)
     await update_start_times_of_matches(tournament_id)
+    await sync_tournament_result(tournament_id)
     return SuccessResponse()
 
 

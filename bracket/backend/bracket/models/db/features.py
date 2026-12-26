@@ -34,6 +34,7 @@ class CatalogTeam(CatalogTeamBody, BaseModelORM):
     id: int
     club_id: int
     image_path: str | None = None
+    tournament_count: int = 0
 
 
 class SignupSettingsBody(BaseModel):
@@ -122,3 +123,7 @@ class Home(BaseModelORM):
     current_tournament: Premiere | None = None
     next_premiere: Premiere | None = None
     leaderboard: list[LeaderboardRow] = []
+
+
+class CatalogSelectionBody(BaseModel):
+    catalog_team_ids: list[int] = Field(min_length=1, max_length=100)

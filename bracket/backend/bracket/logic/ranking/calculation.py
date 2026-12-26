@@ -2,6 +2,7 @@ import math
 from collections import defaultdict
 from decimal import Decimal
 
+from bracket.logic.champion import sync_tournament_result
 from bracket.logic.ranking.standings import compute_standings
 from bracket.logic.ranking.statistics import START_ELO, TeamStatistics
 from bracket.models.db.match import MatchWithDetailsDefinitive
@@ -125,3 +126,5 @@ async def recalculate_ranking_for_stage_item(
         await update_team_stats(
             tournament_id, stage_item_input_id, elo_per_input[stage_item_input_id]
         )
+
+    await sync_tournament_result(tournament_id)

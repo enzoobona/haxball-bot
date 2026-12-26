@@ -1,13 +1,13 @@
 import csv
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, UploadFile
 from heliclockter import datetime_utc
 
 from bracket.config import config
 from bracket.database import database
 from bracket.logic.subscriptions import check_requirement
-from bracket.logic.teams import copy_team_logo, get_team_logo_path
+from bracket.logic.teams import get_team_logo_path
 from bracket.logic.uploaded_files import (
     get_logo_extension,
     read_logo_content,
@@ -19,10 +19,8 @@ from bracket.models.db.team import (
     FullTeamWithPlayers,
     Team,
     TeamBody,
-    TeamImportBody,
     TeamInsertable,
     TeamMultiBody,
-    TeamStyle,
 )
 from bracket.models.db.tournament import Tournament
 from bracket.models.db.user import UserPublic
@@ -32,7 +30,6 @@ from bracket.routes.auth import (
 )
 from bracket.routes.models import (
     PaginatedTeams,
-    ReusableTeamsResponse,
     SingleTeamResponse,
     SuccessResponse,
     TeamsWithPlayersResponse,
@@ -49,8 +46,6 @@ from bracket.sql.teams import (
     get_team_count,
     get_teams_with_members,
     sql_delete_team,
-    sql_get_reusable_teams,
-    sql_get_teams_for_user,
 )
 from bracket.sql.validation import check_foreign_keys_belong_to_tournament
 from bracket.utils.db import fetch_one_parsed
@@ -260,52 +255,5 @@ async def create_multiple_teams(
             for player in players:
                 player_body = PlayerBody(name=player, active=team_body.active)
                 await insert_player(player_body, tournament_id)
-
-    return SuccessResponse()
-
-
-@router.get("/tournaments/{tournament_id}/reusable_teams", response_model=ReusableTeamsResponse)
-async def get_reusable_teams(
-    tournament_id: TournamentId,
-    user: UserPublic = Depends(user_authenticated_for_tournament),
-) -> ReusableTeamsResponse:
-    return ReusableTeamsResponse(data=await sql_get_reusable_teams(tournament_id, user.id))
-
-
-@router.post("/tournaments/{tournament_id}/reusable_teams", response_model=SuccessResponse)
-async def import_teams(
-    tournament_id: TournamentId,
-    body: TeamImportBody,
-    user: UserPublic = Depends(user_authenticated_for_tournament),
-    _: Tournament = Depends(disallow_archived_tournament),
-) -> SuccessResponse:
-    source_teams = await sql_get_teams_for_user(body.team_ids, user.id)
-    if len(source_teams) != len(set(body.team_ids)):
-        raise HTTPException(404, "No se encontró alguno de los equipos elegidos")
-
-    existing_teams = await get_teams_with_members(tournament_id)
-    names = {team.name.lower() for team in existing_teams}
-    new_teams = []
-    for team in source_teams:
-        if team.name.lower() not in names:
-            names.add(team.name.lower())
-            new_teams.append(team)
-
-    check_requirement(existing_teams, user, "max_teams", additions=len(new_teams))
-
-    async with database.transaction():
-        for team in new_teams:
-            style = TeamStyle.model_validate(team.model_dump())
-            await database.execute(
-                query=teams.insert(),
-                values=TeamInsertable(
-                    **style.model_dump(),
-                    name=team.name,
-                    active=True,
-                    created=datetime_utc.now(),
-                    tournament_id=tournament_id,
-                    logo_path=await copy_team_logo(team.logo_path),
-                ).model_dump(),
-            )
 
     return SuccessResponse()

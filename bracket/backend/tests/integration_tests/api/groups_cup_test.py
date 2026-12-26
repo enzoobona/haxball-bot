@@ -3,7 +3,14 @@ from typing import Any
 import pytest
 
 from bracket.database import database
-from bracket.schema import matches, rounds, stage_item_inputs, stage_items, stages
+from bracket.schema import (
+    matches,
+    rounds,
+    stage_item_inputs,
+    stage_items,
+    stages,
+    tournament_results,
+)
 from bracket.utils.dummy_records import DUMMY_TEAM1
 from bracket.utils.http import HTTPMethod
 from tests.integration_tests.api.shared import SUCCESS_RESPONSE, send_tournament_request
@@ -36,7 +43,7 @@ async def load_result(auth: AuthContext, match: Any, score1: int, score2: int) -
 
 
 async def clear_tournament() -> None:
-    for table in (matches, rounds, stage_item_inputs, stage_items, stages):
+    for table in (tournament_results, matches, rounds, stage_item_inputs, stage_items, stages):
         await database.execute(table.delete())
 
 

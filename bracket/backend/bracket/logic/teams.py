@@ -17,18 +17,18 @@ async def get_team_logo_path(tournament_id: TournamentId, team_id: TeamId) -> st
     return logo_path
 
 
-async def copy_team_logo(logo_path: str | None) -> str | None:
-    """Duplica el archivo del logo: borrar o cambiar el original no afecta a la copia."""
-    if logo_path is None:
+async def copy_image(filename: str | None, source_folder: str, target_folder: str) -> str | None:
+    """Duplica una imagen subida: borrar o cambiar el original no afecta a la copia."""
+    if filename is None:
         return None
 
-    source = STATIC_ROOT / "team-logos" / logo_path
-    if not source.is_file() and not await restore_uploaded_file(f"team-logos/{logo_path}"):
+    source = STATIC_ROOT / source_folder / filename
+    if not source.is_file() and not await restore_uploaded_file(f"{source_folder}/{filename}"):
         return None
 
     async with aiofiles.open(source, "rb") as f:
         content = await f.read()
 
-    filename = f"{uuid4()}{source.suffix}"
-    await save_uploaded_file(f"static/team-logos/{filename}", content)
-    return filename
+    copy_name = f"{uuid4()}{source.suffix}"
+    await save_uploaded_file(f"static/{target_folder}/{copy_name}", content)
+    return copy_name

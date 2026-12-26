@@ -29,7 +29,7 @@ from bracket.models.db.stage_item_inputs import (
     StageItemInputOptionTentative,
 )
 from bracket.models.db.stats import PlayerProfile, PlayerStatsRow, TeamProfile
-from bracket.models.db.team import FullTeamWithPlayers, ReusableTeam, Team
+from bracket.models.db.team import FullTeamWithPlayers, Team
 from bracket.models.db.tournament import Tournament
 from bracket.models.db.user import UserPublic
 from bracket.models.db.util import StageWithStageItems
@@ -212,8 +212,4 @@ class TournamentResultResponse(DataResponse[TournamentResult]):
 
 
 class GroupsCupStatusResponse(DataResponse[GroupsCupStatus | None]):
-    pass
-
-
-class ReusableTeamsResponse(DataResponse[list[ReusableTeam]]):
     pass

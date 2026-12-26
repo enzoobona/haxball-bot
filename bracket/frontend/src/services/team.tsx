@@ -47,12 +47,6 @@ export async function updateTeam(
   );
 }
 
-export async function importTeams(tournament_id: number, team_ids: number[]) {
-  return createAxios()
-    .post(`tournaments/${tournament_id}/reusable_teams`, { team_ids })
-    .catch((response: any) => handleRequestError(response));
-}
-
 export async function uploadTeamLogo(tournament_id: number, team_id: number, file: File) {
   const data = new FormData();
   data.append('file', file, file.name);

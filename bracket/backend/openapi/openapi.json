@@ -85,7 +85,7 @@
         "title": "Body_update_team_logo_tournaments__tournament_id__teams__team_id__logo_post",
         "type": "object"
       },
-      "Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post": {
+      "Body_upload_catalog_team_image_catalog_teams__catalog_team_id__image_post": {
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
@@ -96,7 +96,7 @@
         "required": [
           "file"
         ],
-        "title": "Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post",
+        "title": "Body_upload_catalog_team_image_catalog_teams__catalog_team_id__image_post",
         "type": "object"
       },
       "Body_upload_logo_tournaments__tournament_id__logo_post": {
@@ -118,6 +118,24 @@
           "file"
         ],
         "title": "Body_upload_logo_tournaments__tournament_id__logo_post",
+        "type": "object"
+      },
+      "CatalogSelectionBody": {
+        "properties": {
+          "catalog_team_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Catalog Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "catalog_team_ids"
+        ],
+        "title": "CatalogSelectionBody",
         "type": "object"
       },
       "CatalogTeam": {
@@ -166,6 +184,11 @@
             "minLength": 1,
             "title": "Name",
             "type": "string"
+          },
+          "tournament_count": {
+            "default": 0,
+            "title": "Tournament Count",
+            "type": "integer"
           }
         },
         "required": [
@@ -174,7 +197,8 @@
           "emoji",
           "id",
           "club_id",
-          "image_path"
+          "image_path",
+          "tournament_count"
         ],
         "title": "CatalogTeam",
         "type": "object"
@@ -3150,70 +3174,6 @@
         "title": "RankingsResponse",
         "type": "object"
       },
-      "ReusableTeam": {
-        "description": "Equipo de otro torneo que se puede copiar (sin sus jugadores).",
-        "properties": {
-          "emoji": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Emoji"
-          },
-          "id": {
-            "title": "Id",
-            "type": "integer"
-          },
-          "logo_path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Logo Path"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "tournament_name": {
-            "title": "Tournament Name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "logo_path",
-          "emoji",
-          "tournament_name"
-        ],
-        "title": "ReusableTeam",
-        "type": "object"
-      },
-      "ReusableTeamsResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/ReusableTeam"
-            },
-            "title": "Data",
-            "type": "array"
-          }
-        },
-        "required": [
-          "data"
-        ],
-        "title": "ReusableTeamsResponse",
-        "type": "object"
-      },
       "RoundCreateBody": {
         "properties": {
           "name": {
@@ -4548,24 +4508,6 @@
         "title": "TeamBody",
         "type": "object"
       },
-      "TeamImportBody": {
-        "properties": {
-          "team_ids": {
-            "items": {
-              "type": "integer"
-            },
-            "maxItems": 100,
-            "minItems": 1,
-            "title": "Team Ids",
-            "type": "array"
-          }
-        },
-        "required": [
-          "team_ids"
-        ],
-        "title": "TeamImportBody",
-        "type": "object"
-      },
       "TeamMatchEntry": {
         "properties": {
           "court_name": {
@@ -5422,6 +5364,236 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/catalog_teams": {
+      "get": {
+        "operationId": "get_catalog_teams_catalog_teams_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Catalog Teams",
+        "tags": [
+          "Catalog"
+        ]
+      },
+      "post": {
+        "operationId": "create_catalog_team_catalog_teams_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogTeamBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/catalog_teams/{catalog_team_id}": {
+      "delete": {
+        "description": "Los torneos que ya lo usan conservan su copia.",
+        "operationId": "delete_catalog_team_catalog_teams__catalog_team_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      },
+      "put": {
+        "operationId": "update_catalog_team_catalog_teams__catalog_team_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogTeamBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update Catalog Team",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/catalog_teams/{catalog_team_id}/image": {
+      "post": {
+        "operationId": "upload_catalog_team_image_catalog_teams__catalog_team_id__image_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "catalog_team_id",
+            "required": true,
+            "schema": {
+              "title": "Catalog Team Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_catalog_team_image_catalog_teams__catalog_team_id__image_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Upload Catalog Team Image",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
     "/clubs": {
       "get": {
         "operationId": "get_clubs_clubs_get",
@@ -5591,299 +5763,6 @@
         "summary": "Update Club",
         "tags": [
           "Clubs"
-        ]
-      }
-    },
-    "/clubs/{club_id}/catalog_teams": {
-      "get": {
-        "description": "Cat\u00e1logo de la organizaci\u00f3n.",
-        "operationId": "get_catalog_teams_clubs__club_id__catalog_teams_get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "club_id",
-            "required": true,
-            "schema": {
-              "title": "Club Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CatalogTeamsResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Get Catalog Teams",
-        "tags": [
-          "Catalog"
-        ]
-      },
-      "post": {
-        "description": "Alta.",
-        "operationId": "create_catalog_team_clubs__club_id__catalog_teams_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "club_id",
-            "required": true,
-            "schema": {
-              "title": "Club Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CatalogTeamBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CatalogTeamResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Create Catalog Team",
-        "tags": [
-          "Catalog"
-        ]
-      }
-    },
-    "/clubs/{club_id}/catalog_teams/{catalog_team_id}": {
-      "delete": {
-        "description": "Baja.",
-        "operationId": "delete_catalog_team_clubs__club_id__catalog_teams__catalog_team_id__delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "club_id",
-            "required": true,
-            "schema": {
-              "title": "Club Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "catalog_team_id",
-            "required": true,
-            "schema": {
-              "title": "Catalog Team Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Delete Catalog Team",
-        "tags": [
-          "Catalog"
-        ]
-      },
-      "put": {
-        "description": "Edici\u00f3n.",
-        "operationId": "update_catalog_team_clubs__club_id__catalog_teams__catalog_team_id__put",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "club_id",
-            "required": true,
-            "schema": {
-              "title": "Club Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "catalog_team_id",
-            "required": true,
-            "schema": {
-              "title": "Catalog Team Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CatalogTeamBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CatalogTeamResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Update Catalog Team",
-        "tags": [
-          "Catalog"
-        ]
-      }
-    },
-    "/clubs/{club_id}/catalog_teams/{catalog_team_id}/image": {
-      "post": {
-        "description": "Imagen para la web.",
-        "operationId": "upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "club_id",
-            "required": true,
-            "schema": {
-              "title": "Club Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "catalog_team_id",
-            "required": true,
-            "schema": {
-              "title": "Catalog Team Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CatalogTeamResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Upload Catalog Team Image",
-        "tags": [
-          "Catalog"
         ]
       }
     },
@@ -6253,6 +6132,33 @@
         "summary": "Get Home",
         "tags": [
           "Overview"
+        ]
+      }
+    },
+    "/import_tournament_teams": {
+      "post": {
+        "description": "Pasa a generales los equipos que ya exist\u00edan dentro de torneos (uno por nombre).",
+        "operationId": "import_tournament_teams_import_tournament_teams_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Import Tournament Teams",
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6755,6 +6661,108 @@
         "summary": "Get Available Inputs",
         "tags": [
           "Stages"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/catalog_teams": {
+      "get": {
+        "operationId": "get_available_catalog_teams_tournaments__tournament_id__catalog_teams_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogTeamsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Available Catalog Teams",
+        "tags": [
+          "Catalog"
+        ]
+      },
+      "post": {
+        "operationId": "add_catalog_teams_to_tournament_tournaments__tournament_id__catalog_teams_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogSelectionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Add Catalog Teams To Tournament",
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -8705,108 +8713,6 @@
         "summary": "Get Result",
         "tags": [
           "Overview"
-        ]
-      }
-    },
-    "/tournaments/{tournament_id}/reusable_teams": {
-      "get": {
-        "operationId": "get_reusable_teams_tournaments__tournament_id__reusable_teams_get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "tournament_id",
-            "required": true,
-            "schema": {
-              "title": "Tournament Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReusableTeamsResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Get Reusable Teams",
-        "tags": [
-          "Teams"
-        ]
-      },
-      "post": {
-        "operationId": "import_teams_tournaments__tournament_id__reusable_teams_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "tournament_id",
-            "required": true,
-            "schema": {
-              "title": "Tournament Id",
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TeamImportBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Import Teams",
-        "tags": [
-          "Teams"
         ]
       }
     },

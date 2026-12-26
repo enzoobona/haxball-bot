@@ -16,7 +16,7 @@ ALLOWED_LOGO_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
 MAX_LOGO_SIZE_BYTES = 5 * 1024**2
 
 # Carpetas dentro de `static/` cuyo contenido se replica en la base de datos.
-UPLOAD_FOLDERS = ("team-logos", "tournament-logos")
+UPLOAD_FOLDERS = ("team-logos", "tournament-logos", "catalog-images")
 
 _table_ready = False
 

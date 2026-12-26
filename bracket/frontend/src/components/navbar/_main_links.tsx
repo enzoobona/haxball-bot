@@ -11,6 +11,7 @@ import {
   IconHome,
   IconScoreboard,
   IconSettings,
+  IconShirtSport,
   IconTrophy,
   IconUser,
   IconUsers,
@@ -22,7 +23,7 @@ import { useLocation } from 'react-router';
 
 import PreloadLink from '@components/utils/link';
 import { capitalize } from '@components/utils/util';
-import { getBaseApiUrl } from '@services/adapter';
+import { getBaseApiUrl, getUser } from '@services/adapter';
 import classes from './_main_links.module.css';
 
 interface MainLinkProps {
@@ -74,8 +75,13 @@ function MainLink({ item, pathName }: { item: MainLinkProps; pathName: String })
 
 export function getBaseLinksDict() {
   const { t } = useTranslation();
+  const user = getUser().data?.data;
+  const isGlobalAdmin = user?.role === 'ADMIN' && user.account_type === 'REGULAR';
 
   return [
+    ...(isGlobalAdmin
+      ? [{ link: '/equipos', label: t('catalog_title'), links: [], icon: IconShirtSport }]
+      : []),
     { link: '/clubs', label: capitalize(t('clubs_title')), links: [], icon: IconUsers },
     { link: '/torneos', label: t('public_site_view'), links: [], icon: IconWorld },
     { link: '/', label: capitalize(t('tournaments_title')), links: [], icon: IconHome },

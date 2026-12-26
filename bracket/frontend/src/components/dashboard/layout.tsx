@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next';
 import QRCode from 'react-qr-code';
 import { useLocation } from 'react-router';
 
+import ChampionCelebration from '@components/public/champion_celebration';
 import PublicLayout from '@components/public/public_layout';
 import PreloadLink from '@components/utils/link';
 import { getBaseURL } from '@components/utils/util';
@@ -216,6 +217,7 @@ export function DashboardShell({
   return (
     <PublicLayout>
       <DoubleHeader tournamentData={tournamentData} />
+      <ChampionCelebration tournamentId={tournamentData.id} tournamentName={tournamentData.name} />
       <Container size={size} py="lg">
         {children}
       </Container>

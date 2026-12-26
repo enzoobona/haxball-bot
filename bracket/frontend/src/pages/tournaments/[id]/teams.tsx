@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import TeamCreateModal from '@components/modals/team_create_modal';
-import TeamImportModal from '@components/modals/team_import_modal';
+import TeamCatalogModal from '@components/modals/team_catalog_modal';
 import { getTableState, tableStateToPagination } from '@components/tables/table';
 import TeamsTable from '@components/tables/teams';
 import { capitalize, getTournamentIdFromRouter, responseIsValid } from '@components/utils/util';
 import { FullTeamWithPlayers, StageItemWithRounds } from '@openapi';
 import TournamentLayout from '@pages/tournaments/_tournament_layout';
-import { getStages, getTeamsPaginated } from '@services/adapter';
+import { getStages, getTeamsPaginated, getUser } from '@services/adapter';
 import { getStageItemList, getStageItemTeamIdsLookup } from '@services/lookups';
 
 function StageItemSelect({
@@ -44,6 +44,8 @@ export default function TeamsPage() {
   const { tournamentData } = getTournamentIdFromRouter();
   const swrTeamsResponse = getTeamsPaginated(tournamentData.id, tableStateToPagination(tableState));
   const swrStagesResponse = getStages(tournamentData.id);
+  const user = getUser().data?.data;
+  const isGlobalAdmin = user?.role === 'ADMIN' && user.account_type === 'REGULAR';
   const stageItemInputLookup = responseIsValid(swrStagesResponse)
     ? getStageItemList(swrStagesResponse)
     : [];
@@ -77,17 +79,21 @@ export default function TeamsPage() {
               />
             </Grid.Col>
             <Grid.Col span="content">
-              <TeamImportModal
+              <TeamCatalogModal
                 swrTeamsResponse={swrTeamsResponse}
                 tournament_id={tournamentData.id}
+                canCreate={isGlobalAdmin}
               />
             </Grid.Col>
-            <Grid.Col span="content">
-              <TeamCreateModal
-                swrTeamsResponse={swrTeamsResponse}
-                tournament_id={tournamentData.id}
-              />
-            </Grid.Col>
+            {/* El administrador general crea equipos en su propia pantalla. */}
+            {user != null && !isGlobalAdmin ? (
+              <Grid.Col span="content">
+                <TeamCreateModal
+                  swrTeamsResponse={swrTeamsResponse}
+                  tournament_id={tournamentData.id}
+                />
+              </Grid.Col>
+            ) : null}
           </Grid>
         </Grid.Col>
       </Grid>

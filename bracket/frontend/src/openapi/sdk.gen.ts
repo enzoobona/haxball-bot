@@ -14,15 +14,18 @@ import type {
   ActivateNextStageTournamentsTournamentIdStagesActivatePostData,
   ActivateNextStageTournamentsTournamentIdStagesActivatePostErrors,
   ActivateNextStageTournamentsTournamentIdStagesActivatePostResponses,
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostData,
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors,
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses,
   AdvanceGroupsCupTournamentsTournamentIdGroupsCupAdvancePostData,
   AdvanceGroupsCupTournamentsTournamentIdGroupsCupAdvancePostErrors,
   AdvanceGroupsCupTournamentsTournamentIdGroupsCupAdvancePostResponses,
   ChangeStatusTournamentsTournamentIdChangeStatusPostData,
   ChangeStatusTournamentsTournamentIdChangeStatusPostErrors,
   ChangeStatusTournamentsTournamentIdChangeStatusPostResponses,
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostData,
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors,
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses,
+  CreateCatalogTeamCatalogTeamsPostData,
+  CreateCatalogTeamCatalogTeamsPostErrors,
+  CreateCatalogTeamCatalogTeamsPostResponses,
   CreateCourtTournamentsTournamentIdCourtsPostData,
   CreateCourtTournamentsTournamentIdCourtsPostErrors,
   CreateCourtTournamentsTournamentIdCourtsPostResponses,
@@ -73,9 +76,9 @@ import type {
   CreateTournamentTournamentsPostData,
   CreateTournamentTournamentsPostErrors,
   CreateTournamentTournamentsPostResponses,
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteData,
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors,
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses,
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteData,
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors,
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses,
   DeleteClubClubsClubIdDeleteData,
   DeleteClubClubsClubIdDeleteErrors,
   DeleteClubClubsClubIdDeleteResponses,
@@ -115,12 +118,14 @@ import type {
   FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostData,
   FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostErrors,
   FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses,
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetData,
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors,
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses,
   GetAvailableInputsTournamentsTournamentIdAvailableInputsGetData,
   GetAvailableInputsTournamentsTournamentIdAvailableInputsGetErrors,
   GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses,
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetData,
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors,
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses,
+  GetCatalogTeamsCatalogTeamsGetData,
+  GetCatalogTeamsCatalogTeamsGetResponses,
   GetClubsClubsGetData,
   GetClubsClubsGetResponses,
   GetCourtsTournamentsTournamentIdCourtsGetData,
@@ -182,9 +187,6 @@ import type {
   GetResultTournamentsTournamentIdResultGetData,
   GetResultTournamentsTournamentIdResultGetErrors,
   GetResultTournamentsTournamentIdResultGetResponses,
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData,
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
   GetSignupsTournamentsTournamentIdSignupsGetData,
   GetSignupsTournamentsTournamentIdSignupsGetErrors,
   GetSignupsTournamentsTournamentIdSignupsGetResponses,
@@ -205,9 +207,8 @@ import type {
   GetTournamentTournamentsTournamentIdGetResponses,
   GetUserUsersMeGetData,
   GetUserUsersMeGetResponses,
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostData,
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
+  ImportTournamentTeamsImportTournamentTeamsPostData,
+  ImportTournamentTeamsImportTournamentTeamsPostResponses,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostData,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostErrors,
   IncrementPlayerStatsTournamentsTournamentIdPlayersPlayerIdStatsIncrementPostResponses,
@@ -249,9 +250,9 @@ import type {
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutData,
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors,
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses,
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutData,
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors,
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses,
   UpdateClubClubsClubIdPutData,
   UpdateClubClubsClubIdPutErrors,
   UpdateClubClubsClubIdPutResponses,
@@ -297,9 +298,9 @@ import type {
   UpdateUserDetailsUsersUserIdPutData,
   UpdateUserDetailsUsersUserIdPutErrors,
   UpdateUserDetailsUsersUserIdPutResponses,
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostData,
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors,
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses,
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostData,
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors,
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses,
   UploadLogoTournamentsTournamentIdLogoPostData,
   UploadLogoTournamentsTournamentIdLogoPostErrors,
   UploadLogoTournamentsTournamentIdLogoPostResponses,
@@ -322,6 +323,122 @@ export type Options<
    */
   meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * Get Catalog Teams
+ */
+export const getCatalogTeamsCatalogTeamsGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetCatalogTeamsCatalogTeamsGetData, ThrowOnError>,
+): RequestResult<GetCatalogTeamsCatalogTeamsGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetCatalogTeamsCatalogTeamsGetResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/catalog_teams',
+    ...options,
+  });
+
+/**
+ * Create Catalog Team
+ */
+export const createCatalogTeamCatalogTeamsPost = <ThrowOnError extends boolean = false>(
+  options: Options<CreateCatalogTeamCatalogTeamsPostData, ThrowOnError>,
+): RequestResult<
+  CreateCatalogTeamCatalogTeamsPostResponses,
+  CreateCatalogTeamCatalogTeamsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    CreateCatalogTeamCatalogTeamsPostResponses,
+    CreateCatalogTeamCatalogTeamsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/catalog_teams',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Catalog Team
+ *
+ * Los torneos que ya lo usan conservan su copia.
+ */
+export const deleteCatalogTeamCatalogTeamsCatalogTeamIdDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteData, ThrowOnError>,
+): RequestResult<
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses,
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses,
+    DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/catalog_teams/{catalog_team_id}',
+    ...options,
+  });
+
+/**
+ * Update Catalog Team
+ */
+export const updateCatalogTeamCatalogTeamsCatalogTeamIdPut = <ThrowOnError extends boolean = false>(
+  options: Options<UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutData, ThrowOnError>,
+): RequestResult<
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses,
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses,
+    UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/catalog_teams/{catalog_team_id}',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Upload Catalog Team Image
+ */
+export const uploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostData, ThrowOnError>,
+): RequestResult<
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses,
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses,
+    UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors,
+    ThrowOnError
+  >({
+    ...formDataBodySerializer,
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/catalog_teams/{catalog_team_id}/image',
+    ...options,
+    headers: {
+      'Content-Type': null,
+      ...options.headers,
+    },
+  });
 
 /**
  * Get Clubs
@@ -395,143 +512,6 @@ export const updateClubClubsClubIdPut = <ThrowOnError extends boolean = false>(
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Get Catalog Teams
- *
- * Catálogo de la organización.
- */
-export const getCatalogTeamsClubsClubIdCatalogTeamsGet = <ThrowOnError extends boolean = false>(
-  options: Options<GetCatalogTeamsClubsClubIdCatalogTeamsGetData, ThrowOnError>,
-): RequestResult<
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses,
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses,
-    GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/clubs/{club_id}/catalog_teams',
-    ...options,
-  });
-
-/**
- * Create Catalog Team
- *
- * Alta.
- */
-export const createCatalogTeamClubsClubIdCatalogTeamsPost = <ThrowOnError extends boolean = false>(
-  options: Options<CreateCatalogTeamClubsClubIdCatalogTeamsPostData, ThrowOnError>,
-): RequestResult<
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses,
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses,
-    CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/clubs/{club_id}/catalog_teams',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Delete Catalog Team
- *
- * Baja.
- */
-export const deleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDelete = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteData, ThrowOnError>,
-): RequestResult<
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses,
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).delete<
-    DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses,
-    DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}',
-    ...options,
-  });
-
-/**
- * Update Catalog Team
- *
- * Edición.
- */
-export const updateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPut = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutData, ThrowOnError>,
-): RequestResult<
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses,
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses,
-    UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
-
-/**
- * Upload Catalog Team Image
- *
- * Imagen para la web.
- */
-export const uploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostData,
-    ThrowOnError
-  >,
-): RequestResult<
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses,
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses,
-    UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors,
-    ThrowOnError
-  >({
-    ...formDataBodySerializer,
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}/image',
-    ...options,
-    headers: {
-      'Content-Type': null,
       ...options.headers,
     },
   });
@@ -727,6 +707,27 @@ export const getHomeHomeGet = <ThrowOnError extends boolean = false>(
   (options?.client ?? client).get<GetHomeHomeGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
     url: '/home',
+    ...options,
+  });
+
+/**
+ * Import Tournament Teams
+ *
+ * Pasa a generales los equipos que ya existían dentro de torneos (uno por nombre).
+ */
+export const importTournamentTeamsImportTournamentTeamsPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<ImportTournamentTeamsImportTournamentTeamsPostData, ThrowOnError>,
+): RequestResult<ImportTournamentTeamsImportTournamentTeamsPostResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    ImportTournamentTeamsImportTournamentTeamsPostResponses,
+    unknown,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/import_tournament_teams',
     ...options,
   });
 
@@ -992,6 +993,62 @@ export const getAvailableInputsTournamentsTournamentIdAvailableInputsGet = <
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/tournaments/{tournament_id}/available_inputs',
     ...options,
+  });
+
+/**
+ * Get Available Catalog Teams
+ */
+export const getAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetData,
+    ThrowOnError
+  >,
+): RequestResult<
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses,
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses,
+    GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/catalog_teams',
+    ...options,
+  });
+
+/**
+ * Add Catalog Teams To Tournament
+ */
+export const addCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses,
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses,
+    AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/catalog_teams',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
   });
 
 /**
@@ -1874,56 +1931,6 @@ export const getResultTournamentsTournamentIdResultGet = <ThrowOnError extends b
     responseType: 'json',
     url: '/tournaments/{tournament_id}/result',
     ...options,
-  });
-
-/**
- * Get Reusable Teams
- */
-export const getReusableTeamsTournamentsTournamentIdReusableTeamsGet = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData, ThrowOnError>,
-): RequestResult<
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses,
-    GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/tournaments/{tournament_id}/reusable_teams',
-    ...options,
-  });
-
-/**
- * Import Teams
- */
-export const importTeamsTournamentsTournamentIdReusableTeamsPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ImportTeamsTournamentsTournamentIdReusableTeamsPostData, ThrowOnError>,
-): RequestResult<
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).post<
-    ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses,
-    ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors,
-    ThrowOnError
-  >({
-    responseType: 'json',
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/tournaments/{tournament_id}/reusable_teams',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
   });
 
 /**

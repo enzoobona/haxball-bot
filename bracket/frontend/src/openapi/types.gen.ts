@@ -45,9 +45,9 @@ export type BodyUpdateTeamLogoTournamentsTournamentIdTeamsTeamIdLogoPost = {
 };
 
 /**
- * Body_upload_catalog_team_image_clubs__club_id__catalog_teams__catalog_team_id__image_post
+ * Body_upload_catalog_team_image_catalog_teams__catalog_team_id__image_post
  */
-export type BodyUploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePost = {
+export type BodyUploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePost = {
   /**
    * File
    */
@@ -62,6 +62,16 @@ export type BodyUploadLogoTournamentsTournamentIdLogoPost = {
    * File
    */
   file: Blob | File | null;
+};
+
+/**
+ * CatalogSelectionBody
+ */
+export type CatalogSelectionBody = {
+  /**
+   * Catalog Team Ids
+   */
+  catalog_team_ids: Array<number>;
 };
 
 /**
@@ -92,6 +102,10 @@ export type CatalogTeam = {
    * Name
    */
   name: string;
+  /**
+   * Tournament Count
+   */
+  tournament_count: number;
 };
 
 /**
@@ -1761,44 +1775,6 @@ export type RankingsResponse = {
 };
 
 /**
- * ReusableTeam
- *
- * Equipo de otro torneo que se puede copiar (sin sus jugadores).
- */
-export type ReusableTeam = {
-  /**
-   * Emoji
-   */
-  emoji: string | null;
-  /**
-   * Id
-   */
-  id: number;
-  /**
-   * Logo Path
-   */
-  logo_path: string | null;
-  /**
-   * Name
-   */
-  name: string;
-  /**
-   * Tournament Name
-   */
-  tournament_name: string;
-};
-
-/**
- * ReusableTeamsResponse
- */
-export type ReusableTeamsResponse = {
-  /**
-   * Data
-   */
-  data: Array<ReusableTeam>;
-};
-
-/**
  * RoundCreateBody
  */
 export type RoundCreateBody = {
@@ -2572,16 +2548,6 @@ export type TeamBody = {
 };
 
 /**
- * TeamImportBody
- */
-export type TeamImportBody = {
-  /**
-   * Team Ids
-   */
-  team_ids: Array<number>;
-};
-
-/**
  * TeamMatchEntry
  */
 export type TeamMatchEntry = {
@@ -3158,6 +3124,146 @@ export type StagesWithStageItemsResponseWritable = {
   data: Array<StageWithStageItemsWritable>;
 };
 
+export type GetCatalogTeamsCatalogTeamsGetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/catalog_teams';
+};
+
+export type GetCatalogTeamsCatalogTeamsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: CatalogTeamsResponse;
+};
+
+export type GetCatalogTeamsCatalogTeamsGetResponse =
+  GetCatalogTeamsCatalogTeamsGetResponses[keyof GetCatalogTeamsCatalogTeamsGetResponses];
+
+export type CreateCatalogTeamCatalogTeamsPostData = {
+  body: CatalogTeamBody;
+  path?: never;
+  query?: never;
+  url: '/catalog_teams';
+};
+
+export type CreateCatalogTeamCatalogTeamsPostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type CreateCatalogTeamCatalogTeamsPostError =
+  CreateCatalogTeamCatalogTeamsPostErrors[keyof CreateCatalogTeamCatalogTeamsPostErrors];
+
+export type CreateCatalogTeamCatalogTeamsPostResponses = {
+  /**
+   * Successful Response
+   */
+  200: CatalogTeamResponse;
+};
+
+export type CreateCatalogTeamCatalogTeamsPostResponse =
+  CreateCatalogTeamCatalogTeamsPostResponses[keyof CreateCatalogTeamCatalogTeamsPostResponses];
+
+export type DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteData = {
+  body?: never;
+  path: {
+    /**
+     * Catalog Team Id
+     */
+    catalog_team_id: number;
+  };
+  query?: never;
+  url: '/catalog_teams/{catalog_team_id}';
+};
+
+export type DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteError =
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors[keyof DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteErrors];
+
+export type DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponse =
+  DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses[keyof DeleteCatalogTeamCatalogTeamsCatalogTeamIdDeleteResponses];
+
+export type UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutData = {
+  body: CatalogTeamBody;
+  path: {
+    /**
+     * Catalog Team Id
+     */
+    catalog_team_id: number;
+  };
+  query?: never;
+  url: '/catalog_teams/{catalog_team_id}';
+};
+
+export type UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutError =
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors[keyof UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutErrors];
+
+export type UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses = {
+  /**
+   * Successful Response
+   */
+  200: CatalogTeamResponse;
+};
+
+export type UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponse =
+  UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses[keyof UpdateCatalogTeamCatalogTeamsCatalogTeamIdPutResponses];
+
+export type UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostData = {
+  body: BodyUploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePost;
+  path: {
+    /**
+     * Catalog Team Id
+     */
+    catalog_team_id: number;
+  };
+  query?: never;
+  url: '/catalog_teams/{catalog_team_id}/image';
+};
+
+export type UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostError =
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors[keyof UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostErrors];
+
+export type UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses = {
+  /**
+   * Successful Response
+   */
+  200: CatalogTeamResponse;
+};
+
+export type UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponse =
+  UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses[keyof UploadCatalogTeamImageCatalogTeamsCatalogTeamIdImagePostResponses];
+
 export type GetClubsClubsGetData = {
   body?: never;
   path?: never;
@@ -3264,178 +3370,6 @@ export type UpdateClubClubsClubIdPutResponses = {
 
 export type UpdateClubClubsClubIdPutResponse =
   UpdateClubClubsClubIdPutResponses[keyof UpdateClubClubsClubIdPutResponses];
-
-export type GetCatalogTeamsClubsClubIdCatalogTeamsGetData = {
-  body?: never;
-  path: {
-    /**
-     * Club Id
-     */
-    club_id: number;
-  };
-  query?: never;
-  url: '/clubs/{club_id}/catalog_teams';
-};
-
-export type GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type GetCatalogTeamsClubsClubIdCatalogTeamsGetError =
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors[keyof GetCatalogTeamsClubsClubIdCatalogTeamsGetErrors];
-
-export type GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses = {
-  /**
-   * Successful Response
-   */
-  200: CatalogTeamsResponse;
-};
-
-export type GetCatalogTeamsClubsClubIdCatalogTeamsGetResponse =
-  GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses[keyof GetCatalogTeamsClubsClubIdCatalogTeamsGetResponses];
-
-export type CreateCatalogTeamClubsClubIdCatalogTeamsPostData = {
-  body: CatalogTeamBody;
-  path: {
-    /**
-     * Club Id
-     */
-    club_id: number;
-  };
-  query?: never;
-  url: '/clubs/{club_id}/catalog_teams';
-};
-
-export type CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type CreateCatalogTeamClubsClubIdCatalogTeamsPostError =
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors[keyof CreateCatalogTeamClubsClubIdCatalogTeamsPostErrors];
-
-export type CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses = {
-  /**
-   * Successful Response
-   */
-  200: CatalogTeamResponse;
-};
-
-export type CreateCatalogTeamClubsClubIdCatalogTeamsPostResponse =
-  CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses[keyof CreateCatalogTeamClubsClubIdCatalogTeamsPostResponses];
-
-export type DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteData = {
-  body?: never;
-  path: {
-    /**
-     * Club Id
-     */
-    club_id: number;
-    /**
-     * Catalog Team Id
-     */
-    catalog_team_id: number;
-  };
-  query?: never;
-  url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}';
-};
-
-export type DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteError =
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors[keyof DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteErrors];
-
-export type DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses = {
-  /**
-   * Successful Response
-   */
-  200: SuccessResponse;
-};
-
-export type DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponse =
-  DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses[keyof DeleteCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdDeleteResponses];
-
-export type UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutData = {
-  body: CatalogTeamBody;
-  path: {
-    /**
-     * Club Id
-     */
-    club_id: number;
-    /**
-     * Catalog Team Id
-     */
-    catalog_team_id: number;
-  };
-  query?: never;
-  url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}';
-};
-
-export type UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutError =
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors[keyof UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutErrors];
-
-export type UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses = {
-  /**
-   * Successful Response
-   */
-  200: CatalogTeamResponse;
-};
-
-export type UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponse =
-  UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses[keyof UpdateCatalogTeamClubsClubIdCatalogTeamsCatalogTeamIdPutResponses];
-
-export type UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostData = {
-  body: BodyUploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePost;
-  path: {
-    /**
-     * Club Id
-     */
-    club_id: number;
-    /**
-     * Catalog Team Id
-     */
-    catalog_team_id: number;
-  };
-  query?: never;
-  url: '/clubs/{club_id}/catalog_teams/{catalog_team_id}/image';
-};
-
-export type UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostError =
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors[keyof UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostErrors];
-
-export type UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses = {
-  /**
-   * Successful Response
-   */
-  200: CatalogTeamResponse;
-};
-
-export type UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponse =
-  UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses[keyof UploadCatalogTeamImageClubsClubIdCatalogTeamsCatalogTeamIdImagePostResponses];
 
 export type GetIdentitiesHaxballIdentitiesGetData = {
   body?: never;
@@ -3656,6 +3590,23 @@ export type GetHomeHomeGetResponses = {
 };
 
 export type GetHomeHomeGetResponse = GetHomeHomeGetResponses[keyof GetHomeHomeGetResponses];
+
+export type ImportTournamentTeamsImportTournamentTeamsPostData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/import_tournament_teams';
+};
+
+export type ImportTournamentTeamsImportTournamentTeamsPostResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type ImportTournamentTeamsImportTournamentTeamsPostResponse =
+  ImportTournamentTeamsImportTournamentTeamsPostResponses[keyof ImportTournamentTeamsImportTournamentTeamsPostResponses];
 
 export type GetLeaderboardLeaderboardGetData = {
   body?: never;
@@ -3992,6 +3943,70 @@ export type GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses
 
 export type GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponse =
   GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses[keyof GetAvailableInputsTournamentsTournamentIdAvailableInputsGetResponses];
+
+export type GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/catalog_teams';
+};
+
+export type GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetError =
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors[keyof GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetErrors];
+
+export type GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: CatalogTeamsResponse;
+};
+
+export type GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponse =
+  GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses[keyof GetAvailableCatalogTeamsTournamentsTournamentIdCatalogTeamsGetResponses];
+
+export type AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostData = {
+  body: CatalogSelectionBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/catalog_teams';
+};
+
+export type AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostError =
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors[keyof AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostErrors];
+
+export type AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponse =
+  AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses[keyof AddCatalogTeamsToTournamentTournamentsTournamentIdCatalogTeamsPostResponses];
 
 export type ChangeStatusTournamentsTournamentIdChangeStatusPostData = {
   body: TournamentChangeStatusBody;
@@ -5184,70 +5199,6 @@ export type GetResultTournamentsTournamentIdResultGetResponses = {
 
 export type GetResultTournamentsTournamentIdResultGetResponse =
   GetResultTournamentsTournamentIdResultGetResponses[keyof GetResultTournamentsTournamentIdResultGetResponses];
-
-export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetData = {
-  body?: never;
-  path: {
-    /**
-     * Tournament Id
-     */
-    tournament_id: number;
-  };
-  query?: never;
-  url: '/tournaments/{tournament_id}/reusable_teams';
-};
-
-export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetError =
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors[keyof GetReusableTeamsTournamentsTournamentIdReusableTeamsGetErrors];
-
-export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses = {
-  /**
-   * Successful Response
-   */
-  200: ReusableTeamsResponse;
-};
-
-export type GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponse =
-  GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses[keyof GetReusableTeamsTournamentsTournamentIdReusableTeamsGetResponses];
-
-export type ImportTeamsTournamentsTournamentIdReusableTeamsPostData = {
-  body: TeamImportBody;
-  path: {
-    /**
-     * Tournament Id
-     */
-    tournament_id: number;
-  };
-  query?: never;
-  url: '/tournaments/{tournament_id}/reusable_teams';
-};
-
-export type ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors = {
-  /**
-   * Validation Error
-   */
-  422: HttpValidationError;
-};
-
-export type ImportTeamsTournamentsTournamentIdReusableTeamsPostError =
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors[keyof ImportTeamsTournamentsTournamentIdReusableTeamsPostErrors];
-
-export type ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses = {
-  /**
-   * Successful Response
-   */
-  200: SuccessResponse;
-};
-
-export type ImportTeamsTournamentsTournamentIdReusableTeamsPostResponse =
-  ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses[keyof ImportTeamsTournamentsTournamentIdReusableTeamsPostResponses];
 
 export type CreateRoundTournamentsTournamentIdRoundsPostData = {
   body: RoundCreateBody;

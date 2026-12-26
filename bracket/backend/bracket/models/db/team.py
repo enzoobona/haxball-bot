@@ -105,17 +105,3 @@ class TeamBody(TeamStyle):
 class TeamMultiBody(BaseModelORM):
     names: str = Field(..., min_length=1)
     active: bool
-
-
-class ReusableTeam(BaseModelORM):
-    """Equipo de otro torneo que se puede copiar (sin sus jugadores)."""
-
-    id: TeamId
-    name: str
-    logo_path: str | None = None
-    emoji: str | None = None
-    tournament_name: str
-
-
-class TeamImportBody(BaseModelORM):
-    team_ids: list[TeamId] = Field(..., min_length=1, max_length=100)

@@ -14,6 +14,7 @@ from starlette.responses import JSONResponse, Response
 from bracket.config import Environment, config, environment, init_sentry
 from bracket.cronjobs.scheduling import start_cronjobs
 from bracket.database import database
+from bracket.logic.champion import backfill_tournament_results
 from bracket.logic.uploaded_files import StaticFilesWithDatabaseFallback, init_uploaded_files
 from bracket.models.metrics import RequestDefinition, get_request_metrics
 from bracket.routes import (
@@ -56,6 +57,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         alembic_run_migrations()
 
     await init_uploaded_files()
+
+    if environment is not Environment.CI:
+        await backfill_tournament_results()
 
     if environment is Environment.PRODUCTION:
         start_cronjobs()

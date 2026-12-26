@@ -5,17 +5,18 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from starlette import status
 
 from bracket.config import config
+from bracket.database import database
+from bracket.logic.champion import sync_tournament_result
+from bracket.logic.planning.matches import update_start_times_of_matches
+from bracket.logic.subscriptions import check_requirement
+from bracket.logic.tournament_profiles import plan_profiles_for_tournament
+from bracket.logic.tournaments import get_tournament_logo_path
 from bracket.logic.uploaded_files import (
     get_logo_extension,
     read_logo_content,
     remove_uploaded_file,
     save_uploaded_file,
 )
-from bracket.database import database
-from bracket.logic.planning.matches import update_start_times_of_matches
-from bracket.logic.subscriptions import check_requirement
-from bracket.logic.tournament_profiles import plan_profiles_for_tournament
-from bracket.logic.tournaments import get_tournament_logo_path
 from bracket.models.db.ranking import RankingCreateBody
 from bracket.models.db.tournament import (
     Tournament,
@@ -34,6 +35,7 @@ from bracket.routes.auth import (
 from bracket.routes.models import SuccessResponse, TournamentResponse, TournamentsResponse
 from bracket.routes.util import disallow_archived_tournament, get_profiles_or_404
 from bracket.schema import tournaments
+from bracket.sql.clubs import get_all_clubs
 from bracket.sql.players import sql_add_profiles_to_tournament
 from bracket.sql.rankings import (
     get_all_rankings_in_tournament,
@@ -43,14 +45,13 @@ from bracket.sql.rankings import (
 from bracket.sql.tournaments import (
     sql_create_tournament,
     sql_delete_tournament,
-    sql_get_tournament,
     sql_get_public_tournaments,
+    sql_get_tournament,
     sql_get_tournament_by_endpoint_name,
     sql_get_tournaments,
     sql_update_tournament,
     sql_update_tournament_status,
 )
-from bracket.sql.clubs import get_all_clubs
 from bracket.sql.users import get_which_clubs_has_user_access_to, user_can_manage_club
 from bracket.utils.errors import (
     ForeignKey,
@@ -176,6 +177,7 @@ async def change_status(
         )
 
     await sql_update_tournament_status(tournament_id, body)
+    await sync_tournament_result(tournament_id)
     return SuccessResponse()
 
 

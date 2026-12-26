@@ -15,7 +15,6 @@ import {
   StageItemInputOptionsResponse,
   StageRankingResponse,
   StagesWithStageItemsResponse,
-  ReusableTeamsResponse,
   TeamsWithPlayersResponse,
   TournamentResponse,
   TournamentsResponse,
@@ -183,10 +182,6 @@ export function getTeams(tournament_id: number | undefined): SWRResponse<TeamsWi
     tournament_id == null ? null : `tournaments/${tournament_id}/teams?limit=100`,
     fetcher,
   );
-}
-
-export function getReusableTeams(tournament_id: number): SWRResponse<ReusableTeamsResponse> {
-  return useSWR(`tournaments/${tournament_id}/reusable_teams`, fetcher);
 }
 
 export function getTeamsPaginated(

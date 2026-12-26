@@ -4,6 +4,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DashboardShell, getTournamentHeadTitle } from '@components/dashboard/layout';
+import { replayChampion } from '@components/public/champion_celebration';
 import { PlayerLink } from '@components/public/entity_links';
 import MatchSummaryCard from '@components/public/match_summary';
 import { EmptyState, Section } from '@components/shared/section';
@@ -54,6 +55,9 @@ function Champion({ result }: { result: TournamentResult }) {
       {topScorer ? (
         <Text mt="xs">{t('ui_top_scorer', { name: topScorer.name, count: topScorer.goals })}</Text>
       ) : null}
+      <Button mt="md" variant="default" onClick={replayChampion}>
+        {t('champion_replay')}
+      </Button>
     </Paper>
   );
 }

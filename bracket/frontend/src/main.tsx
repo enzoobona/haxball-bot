@@ -19,6 +19,7 @@ import HomePage from './pages';
 import LeaderboardPage from './pages/leaderboard';
 import NotFoundPage from './pages/404';
 const ClubsPage = lazy(() => import('./pages/clubs'));
+const GeneralTeamsPage = lazy(() => import('./pages/equipos'));
 const CreateAccountPage = lazy(() => import('./pages/create_account'));
 const CreateDemoAccountPage = lazy(() => import('./pages/demo'));
 const LoginPage = lazy(() => import('./pages/login'));
@@ -101,6 +102,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/torneos" element={<PublicHomePage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/clubs" element={<ClubsPage />} />
+              <Route path="/equipos" element={<GeneralTeamsPage />} />
               <Route path="/demo" element={<CreateDemoAccountPage />} />
               <Route path="/user" element={<UserPage />} />
               <Route path="/jugador" element={<PlayerPage />} />

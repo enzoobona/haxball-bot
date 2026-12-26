@@ -1,5 +1,7 @@
 import { Grid } from '@mantine/core';
 import React from 'react';
+
+import ChampionCelebration from '@components/public/champion_celebration';
 import { useTranslation } from 'react-i18next';
 
 import CourtsLarge, { CourtBadge } from '@components/brackets/courts_large';
@@ -64,6 +66,11 @@ export default function CourtsPresentPage() {
 
   return (
     <>
+      <ChampionCelebration
+        stream
+        tournamentId={tournamentDataFull.id}
+        tournamentName={tournamentDataFull.name}
+      />
       <Grid style={{ margin: '1rem' }} gutter="2rem">
         <Grid.Col span={{ base: 12, lg: 2 }}>
           <TournamentTitle tournamentDataFull={tournamentDataFull} />
