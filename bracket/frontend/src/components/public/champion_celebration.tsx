@@ -4,6 +4,7 @@ import { IconRepeat, IconTrophy } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import ShareChampionButton from '@components/public/share_champion_button';
 import { TeamCrest } from '@components/shared/team_crest';
 import { getResult } from '@services/overview';
 
@@ -139,6 +140,9 @@ export default function ChampionCelebration({
             >
               {t('champion_replay')}
             </Button>
+            {result ? (
+              <ShareChampionButton size="md" result={result} tournamentName={tournamentName} />
+            ) : null}
             <Button size="md" onClick={() => setOpened(false)} data-autofocus>
               {t('champion_close')}
             </Button>

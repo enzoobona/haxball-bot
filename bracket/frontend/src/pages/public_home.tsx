@@ -28,6 +28,7 @@ import { useTranslation } from 'react-i18next';
 
 import { NoContent } from '@components/no_content/empty_table_info';
 import Countdown from '@components/public/countdown';
+import LiveMatches from '@components/public/live_match';
 import { EmptyState, Section } from '@components/shared/section';
 import PublicLayout from '@components/public/public_layout';
 import { DateTime } from '@components/utils/datetime';
@@ -236,9 +237,14 @@ function NextPremiere({ premiere }: { premiere: Premiere }) {
               : t('ui_signup_open')}
           </Text>
         ) : null}
-        <Button component={PreloadLink} href={dashboardHref(premiere)} variant="default">
-          {t('ui_view_premiere')}
-        </Button>
+        <Group gap="sm">
+          <Button component={PreloadLink} href="/estrenos">
+            {premiere.signup_open ? t('signup_button') : t('signup_premieres_title')}
+          </Button>
+          <Button component={PreloadLink} href={dashboardHref(premiere)} variant="default">
+            {t('ui_view_premiere')}
+          </Button>
+        </Group>
       </Stack>
     </Card>
   );
@@ -288,6 +294,10 @@ export default function PublicHomePage() {
 
   return (
     <PublicLayout>
+      {/* Arriba de todo: es lo que un viewer entra a mirar. */}
+      <Container size="lg" className={classes.liveSlot}>
+        <LiveMatches />
+      </Container>
       <Hero current={home?.current_tournament} />
 
       <Container size="lg" py="xl">

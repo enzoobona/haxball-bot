@@ -10,9 +10,19 @@ import { obtenerJugadores } from "./bracket-api/players.js";
 import { obtenerEquipos } from "./bracket-api/teams.js";
 import { obtenerPartidoPorNumero, finalizarPartido, resetearPartido } from "./bracket-api/matches.js";
 import { obtenerIdentidades, vincularHaxball } from "./bracket-api/identities.js";
+import {
+    cerrarProde,
+    informarEnVivo,
+    obtenerFiguras,
+    obtenerResultadoTorneo,
+    quitarEnVivo,
+    votarFigura
+} from "./bracket-api/fan.js";
 import { getApiErrorMessage } from "./bracket-api/api.js";
 
 import { createAuthStore, normalizeName } from "./lib/authStore.js";
+import { createChampionAnnouncer, findCandidate } from "./lib/fan.js";
+import { createLiveReporter } from "./lib/live.js";
 import { checkJoin, createIdentityDirectory, resolveRosterPlayer } from "./lib/identity.js";
 import { createResultQueue, flushQueue, isAlreadyRegisteredError } from "./lib/resultQueue.js";
 import { hasAdminAuthConfigured, loadSettings } from "./lib/settings.js";
@@ -243,6 +253,71 @@ HaxballJS().then(async (HBInit) => {
     // Reintenta los resultados que quedaron pendientes (Bracket caído, sin internet, etc.).
     let flushingQueue = false;
 
+    const announceIfChampion = createChampionAnnouncer({
+        getResult: () => obtenerResultadoTorneo(tournamentId),
+        announce: lines => {
+            for (const line of lines) {
+                room.sendAnnouncement(line, null, 0xFFD700, "bold", 2);
+            }
+        }
+    });
+
+    // El anuncio es un extra: si falla, el partido igual quedó registrado.
+    async function announceChampionIfDecided() {
+        try {
+            await announceIfChampion();
+        } catch (error) {
+            console.error("No se pudo consultar el campeón:", error.message);
+        }
+    }
+
+    async function handleFigura(player, args) {
+        const matches = await obtenerFiguras(tournamentId);
+        const match = matches.find(found => found.open);
+
+        if (!match) {
+            sendError(player, "No hay una votación de figura abierta.");
+            return;
+        }
+
+        if (args.length === 0) {
+            const options = match.candidates
+                .map(candidate => `${candidate.name} (${candidate.votes})`)
+                .join(", ");
+
+            room.sendAnnouncement(
+                `🗳️ ${match.team1.name} ${match.score1}-${match.score2} ${match.team2.name}. ` +
+                `Votá con !figura NOMBRE: ${options}`,
+                player.id,
+                0xFFD700
+            );
+            return;
+        }
+
+        const { candidate, matches: similar } = findCandidate(match.candidates, args.join(" "));
+
+        if (!candidate) {
+            sendError(
+                player,
+                similar.length > 1
+                    ? `¿Cuál? ${similar.map(found => found.name).join(", ")}.`
+                    : "Ese jugador no jugó el partido. Escribí !figura para ver la lista."
+            );
+            return;
+        }
+
+        const auth = authByPlayerId.get(player.id) ?? player.auth;
+
+        if (!auth) {
+            sendError(player, "Haxball no te entregó una identidad (auth), así que no se puede contar tu voto.");
+            return;
+        }
+
+        await votarFigura(tournamentId, match.match_id, auth, candidate.player_id);
+
+        room.sendAnnouncement(`✅ Votaste a ${candidate.name} como figura.`, player.id, 0x00FF00);
+    }
+
     async function retryPendingResults() {
         if (flushingQueue || resultQueue.size() === 0) return null;
 
@@ -260,6 +335,10 @@ HaxballJS().then(async (HBInit) => {
                     0xFFFFFF,
                     "bold"
                 );
+            }
+
+            if (result.sent.length + result.alreadyRegistered.length > 0) {
+                await announceChampionIfDecided();
             }
 
             return result;
@@ -931,6 +1010,38 @@ HaxballJS().then(async (HBInit) => {
         });
     }
 
+    // Lo que se ve en la portada de la web mientras se juega. El marcador sigue el orden del
+    // partido en Bracket, no el color de la camiseta.
+    function liveSnapshot() {
+        if (!currentMatch || finishingMatch) return null;
+
+        const phase = halftimeTimer
+            ? "HALFTIME"
+            : { 1: "FIRST_HALF", 2: "SECOND_HALF", 3: "OVERTIME" }[currentHalf];
+
+        if (!phase) return null;
+
+        return {
+            matchId: currentMatch.id,
+            state: {
+                score1: score[0],
+                score2: score[1],
+                phase,
+                clock_seconds: phase === "HALFTIME" ? 0 : Math.floor(room.getScores()?.time ?? 0),
+                half_seconds: phase === "OVERTIME" ? overtimeSeconds : halfTime,
+                running: phase !== "HALFTIME" && halfRunning && Boolean(room.getScores())
+            }
+        };
+    }
+
+    const reportLive = createLiveReporter({
+        getSnapshot: liveSnapshot,
+        send: (matchId, state) => informarEnVivo(tournamentId, matchId, state),
+        remove: matchId => quitarEnVivo(tournamentId, matchId)
+    });
+
+    setInterval(reportLive, 1000);
+
     function startHalftime() {
         halfRunning = false;
         currentHalf = 0;
@@ -1039,6 +1150,12 @@ HaxballJS().then(async (HBInit) => {
                     0xFFFFFF,
                     "bold"
                 );
+                room.sendAnnouncement(
+                    "🗳️ Votá la figura del partido con !figura NOMBRE (30 minutos).",
+                    null,
+                    0xFFD700
+                );
+                await announceChampionIfDecided();
             } catch (error) {
                 if (isAlreadyRegisteredError(error)) {
                     room.sendAnnouncement(
@@ -1360,7 +1477,7 @@ HaxballJS().then(async (HBInit) => {
 
     function showHelp(player) {
         room.sendAnnouncement(
-            "📖 !score | !teams | !lineup | !time | !stats | !mvp | !players | !vincular CODIGO | !yo | !help",
+            "📖 !score | !teams | !lineup | !time | !stats | !mvp | !figura | !players | !vincular CODIGO | !yo | !help",
             player.id,
             0xFFFFFF
         );
@@ -2002,6 +2119,16 @@ HaxballJS().then(async (HBInit) => {
                 return false;
             }
 
+            case "figura": {
+                try {
+                    await handleFigura(player, args);
+                } catch (error) {
+                    sendError(player, getApiErrorMessage(error));
+                }
+
+                return false;
+            }
+
             case "players": {
                 if (!requireArgCount(player, args, 0, "!players")) {
                     return false;
@@ -2132,6 +2259,13 @@ HaxballJS().then(async (HBInit) => {
                 }
 
                 enforceRosters();
+
+                // Con el partido en juego ya no se puede pronosticar.
+                if (currentMatch) {
+                    cerrarProde(tournamentId, currentMatch.id).catch(error => {
+                        console.error("No se pudo cerrar el prode:", error.message);
+                    });
+                }
 
                 startFirstHalf();
                 return false;

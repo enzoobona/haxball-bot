@@ -469,3 +469,55 @@ tournament_results = Table(
     _fk("third_place_team_id", "teams.id", "SET NULL", nullable=True),
     Column("decided_at", DateTimeTZ, nullable=False, server_default=func.now()),
 )
+
+# Prode: pronóstico de cada cuenta para cada partido. Los puntos no se guardan: se calculan con
+# el resultado actual, así que corregir un resultado corrige la tabla sola.
+prode_predictions = Table(
+    "prode_predictions",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    _fk("match_id", "matches.id", nullable=False, index=True),
+    _fk("user_id", "users.id", nullable=False, index=True),
+    Column("score1", Integer, nullable=False),
+    Column("score2", Integer, nullable=False),
+    Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
+    UniqueConstraint("match_id", "user_id"),
+)
+
+# Figura del partido: un voto por persona y partido. `voter_key` es "user:<id>" o, para quien
+# vota desde la sala sin cuenta, "auth:<hash>".
+mvp_votes = Table(
+    "mvp_votes",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    _fk("match_id", "matches.id", nullable=False, index=True),
+    _fk("player_id", "players.id", nullable=False),
+    Column("voter_key", String, nullable=False),
+    Column("created", DateTimeTZ, nullable=False, server_default=func.now()),
+    UniqueConstraint("match_id", "voter_key"),
+)
+
+# Momentos de cada partido que importan a los viewers: cuándo se cerró el prode (arrancó el
+# partido) y cuándo terminó (abre la votación de la figura).
+match_fan_state = Table(
+    "match_fan_state",
+    metadata,
+    _fk("match_id", "matches.id", primary_key=True, autoincrement=False),
+    Column("predictions_closed_at", DateTimeTZ, nullable=True),
+    Column("finished_at", DateTimeTZ, nullable=True),
+)
+
+# Lo último que informó el bot del partido que se está jugando. Si deja de actualizarse, el
+# partido deja de mostrarse en vivo.
+match_live = Table(
+    "match_live",
+    metadata,
+    _fk("match_id", "matches.id", primary_key=True, autoincrement=False),
+    Column("score1", Integer, nullable=False),
+    Column("score2", Integer, nullable=False),
+    Column("phase", String, nullable=False),
+    Column("clock_seconds", Integer, nullable=False),
+    Column("half_seconds", Integer, nullable=False),
+    Column("running", Boolean, nullable=False),
+    Column("updated_at", DateTimeTZ, nullable=False, server_default=func.now()),
+)

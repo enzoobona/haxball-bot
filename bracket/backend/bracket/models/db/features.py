@@ -127,3 +127,94 @@ class Home(BaseModelORM):
 
 class CatalogSelectionBody(BaseModel):
     catalog_team_ids: list[int] = Field(min_length=1, max_length=100)
+
+
+class PredictionBody(BaseModel):
+    score1: int = Field(ge=0, le=99)
+    score2: int = Field(ge=0, le=99)
+
+
+class ProdeMatch(BaseModelORM):
+    match_id: int
+    start_time: datetime_utc | None = None
+    team1: TeamSummary
+    team2: TeamSummary
+    score1: int
+    score2: int
+    played: bool
+    open: bool
+    my_score1: int | None = None
+    my_score2: int | None = None
+    my_points: int | None = None
+
+
+class ProdeRow(BaseModelORM):
+    name: str
+    points: int
+    exact: int
+    hits: int
+    predictions: int
+    is_me: bool = False
+
+
+class Prode(BaseModelORM):
+    matches: list[ProdeMatch] = []
+    ranking: list[ProdeRow] = []
+
+
+class MvpCandidate(BaseModelORM):
+    player_id: int
+    name: str
+    team_id: int | None = None
+    team_name: str | None = None
+    votes: int = 0
+
+
+class MvpMatch(BaseModelORM):
+    match_id: int
+    team1: TeamSummary
+    team2: TeamSummary
+    score1: int
+    score2: int
+    open: bool
+    closes_at: datetime_utc
+    candidates: list[MvpCandidate] = []
+    total_votes: int = 0
+    my_player_id: int | None = None
+
+
+class MvpVoteBody(BaseModel):
+    player_id: int
+
+
+class BotMvpVoteBody(BaseModel):
+    auth: str = Field(min_length=1, max_length=200)
+    player_id: int
+
+
+LivePhase = Literal["FIRST_HALF", "HALFTIME", "SECOND_HALF", "OVERTIME"]
+
+
+class LiveStateBody(BaseModel):
+    score1: int = Field(ge=0, le=999)
+    score2: int = Field(ge=0, le=999)
+    phase: LivePhase
+    clock_seconds: int = Field(ge=0)
+    half_seconds: int = Field(ge=0)
+    running: bool
+
+
+class LiveMatch(BaseModelORM):
+    match_id: int
+    tournament_id: int
+    tournament_name: str
+    dashboard_endpoint: str
+    stage_name: str
+    team1: TeamSummary
+    team2: TeamSummary
+    score1: int
+    score2: int
+    phase: LivePhase
+    clock_seconds: int
+    half_seconds: int
+    running: bool

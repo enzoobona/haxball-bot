@@ -5,11 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { SWRResponse } from 'swr';
 
 import DeleteButton from '@components/buttons/delete';
-import { formatMatchInput1, formatMatchInput2 } from '@components/utils/match';
-import MatchPlayerStatsTable from '@components/utils/match_player_stats';
+import MatchResultForm from '@components/forms/match_result_form';
 import { TournamentMinimal } from '@components/utils/tournament';
 import { MatchWithDetails, RoundWithMatches, StagesWithStageItemsResponse } from '@openapi';
-import { getMatchLookup, getStageItemLookup } from '@services/lookups';
 import { deleteMatch, updateMatch } from '@services/match';
 
 function MatchDeleteButton({
@@ -59,18 +57,14 @@ function MatchModalForm({
   }
 
   const { t } = useTranslation();
+  // El marcador se carga aparte (arriba): acá solo quedan la duración y el margen.
   const form = useForm({
     initialValues: {
-      stage_item_input1_score: match.stage_item_input1_score,
-      stage_item_input2_score: match.stage_item_input2_score,
       custom_duration_minutes: match.custom_duration_minutes,
       custom_margin_minutes: match.custom_margin_minutes,
-      played: match.played,
     },
 
     validate: {
-      stage_item_input1_score: (value) => (value >= 0 ? null : t('negative_score_validation')),
-      stage_item_input2_score: (value) => (value >= 0 ? null : t('negative_score_validation')),
       custom_duration_minutes: (value) =>
         value == null || value >= 0 ? null : t('negative_match_duration_validation'),
       custom_margin_minutes: (value) =>
@@ -85,58 +79,40 @@ function MatchModalForm({
     match.custom_margin_minutes != null,
   );
 
-  const stageItemsLookup = getStageItemLookup(swrStagesResponse);
-  const matchesLookup = getMatchLookup(swrStagesResponse);
-
-  const team1Name = formatMatchInput1(t, stageItemsLookup, matchesLookup, match);
-  const team2Name = formatMatchInput2(t, stageItemsLookup, matchesLookup, match);
+  async function refresh() {
+    await swrStagesResponse.mutate();
+    if (swrUpcomingMatchesResponse != null) await swrUpcomingMatchesResponse.mutate();
+  }
 
   return (
     <>
-      {match.played && (
-        <MatchPlayerStatsTable tournamentId={tournamentData.id} matchId={match.id} />
-      )}
+      <MatchResultForm
+        tournamentId={tournamentData.id}
+        match={match}
+        onDone={async () => {
+          await refresh();
+          setOpened(false);
+        }}
+      />
+      <Divider mt="xl" label={t('result_schedule_section')} />
       <form
         onSubmit={form.onSubmit(async (values) => {
           const updatedMatch = {
             id: match.id,
             round_id: match.round_id,
-            stage_item_input1_score: values.stage_item_input1_score,
-            stage_item_input2_score: values.stage_item_input2_score,
+            // Mismo marcador: el partido no cambia de estado.
+            stage_item_input1_score: match.stage_item_input1_score,
+            stage_item_input2_score: match.stage_item_input2_score,
             court_id: match.court_id || null,
             custom_duration_minutes: customDurationEnabled ? values.custom_duration_minutes : null,
             custom_margin_minutes: customMarginEnabled ? values.custom_margin_minutes : null,
-            // null: el backend lo marca como jugado solo si cambió el resultado.
-            played: values.played ? true : null,
+            played: null,
           };
           await updateMatch(tournamentData.id, match.id, updatedMatch);
-          await swrStagesResponse.mutate();
-          if (swrUpcomingMatchesResponse != null) await swrUpcomingMatchesResponse.mutate();
+          await refresh();
           setOpened(false);
         })}
       >
-        <NumberInput
-          withAsterisk
-          label={`${t('score_of_label')} ${team1Name}`}
-          placeholder={`${t('score_of_label')} ${team1Name}`}
-          {...form.getInputProps('stage_item_input1_score')}
-        />
-        <NumberInput
-          withAsterisk
-          mt="lg"
-          label={`${t('score_of_label')} ${team2Name}`}
-          placeholder={`${t('score_of_label')} ${team2Name}`}
-          {...form.getInputProps('stage_item_input2_score')}
-        />
-        {!match.played && (
-          <Checkbox
-            mt="lg"
-            label={t('groups_match_played_label')}
-            {...form.getInputProps('played', { type: 'checkbox' })}
-          />
-        )}
-        <Divider mt="lg" />
-
         <Text size="sm" mt="lg">
           {t('custom_match_duration_label')}
         </Text>
@@ -189,8 +165,8 @@ function MatchModalForm({
           </Grid.Col>
         </Grid>
 
-        <Button fullWidth style={{ marginTop: 20 }} type="submit">
-          {t('save_button')}
+        <Button fullWidth variant="default" style={{ marginTop: 20 }} type="submit">
+          {t('result_save_schedule')}
         </Button>
       </form>
       {round && round.is_draft && (

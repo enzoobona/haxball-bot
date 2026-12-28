@@ -39,6 +39,9 @@ import DashboardStatsPage from './pages/tournaments/[id]/dashboard/stats';
 import DashboardTeamPage from './pages/tournaments/[id]/dashboard/team';
 import DashboardTeamsPage from './pages/tournaments/[id]/dashboard/teams';
 import PublicHomePage from './pages/public_home';
+import PremieresPage from './pages/premieres';
+import DashboardProdePage from './pages/tournaments/[id]/dashboard/prode';
+import OverlayPage from './pages/tournaments/[id]/dashboard/present/overlay';
 import { isAdminSession } from '@services/local_storage';
 import { theme } from './theme';
 const PlayersPage = lazy(() => import('./pages/tournaments/[id]/players'));
@@ -100,6 +103,7 @@ createRoot(document.getElementById('root')!).render(
             <Routes>
               <Route index element={<HomePage />} />
               <Route path="/torneos" element={<PublicHomePage />} />
+              <Route path="/estrenos" element={<PremieresPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/clubs" element={<ClubsPage />} />
               <Route path="/equipos" element={<GeneralTeamsPage />} />
@@ -128,6 +132,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route index element={<DashboardOverviewPage />} />
                     <Route path="matches" element={<DashboardMatchesPage />} />
                     <Route path="bracket" element={<DashboardBracketPage />} />
+                    <Route path="prode" element={<DashboardProdePage />} />
                     <Route path="standings" element={<DashboardStandingsPage />} />
                     <Route path="stats">
                       <Route index element={<DashboardStatsPage />} />
@@ -140,6 +145,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="present">
                       <Route path="courts" element={<CourtsPresentPage />} />
                       <Route path="standings" element={<StandingsPresentPage />} />
+                      <Route path="overlay" element={<OverlayPage />} />
                     </Route>
                     <Route path="*" element={<DashboardNotFoundPage />} />
                   </Route>

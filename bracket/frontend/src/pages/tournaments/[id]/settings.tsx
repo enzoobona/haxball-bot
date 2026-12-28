@@ -24,6 +24,7 @@ import { MdArchive } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { SWRResponse } from 'swr';
 
+import SignupPanel from '@components/settings/signup_panel';
 import { assert_not_none } from '@components/utils/assert';
 import { DropzoneButton } from '@components/utils/file_upload';
 import { GenericSkeletonThreeRows } from '@components/utils/skeletons';
@@ -376,7 +377,10 @@ export default function SettingsPage() {
 
   return (
     <TournamentLayout tournament_id={tournamentData.id}>
-      <Container>{content}</Container>
+      <Container>
+        {content}
+        {tournamentDataFull != null ? <SignupPanel tournamentId={tournamentData.id} /> : null}
+      </Container>
     </TournamentLayout>
   );
 }

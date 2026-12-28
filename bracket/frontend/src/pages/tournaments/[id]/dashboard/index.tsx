@@ -6,7 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { DashboardShell, getTournamentHeadTitle } from '@components/dashboard/layout';
 import { replayChampion } from '@components/public/champion_celebration';
 import { PlayerLink } from '@components/public/entity_links';
+import LiveMatches from '@components/public/live_match';
 import MatchSummaryCard from '@components/public/match_summary';
+import MvpVoting from '@components/public/mvp_voting';
+import ShareChampionButton from '@components/public/share_champion_button';
 import { EmptyState, Section } from '@components/shared/section';
 import { TeamBadge } from '@components/shared/team_badge';
 import RequestErrorAlert from '@components/utils/error_alert';
@@ -19,7 +22,13 @@ import { getOverview } from '@services/overview';
 import { TeamCrest } from '@components/shared/team_crest';
 import classes from './overview.module.css';
 
-function Champion({ result }: { result: TournamentResult }) {
+function Champion({
+  result,
+  tournamentName,
+}: {
+  result: TournamentResult;
+  tournamentName: string;
+}) {
   const { t } = useTranslation();
   const { champion, runner_up: runnerUp, top_scorer: topScorer } = result;
   if (champion == null) return null;
@@ -55,9 +64,12 @@ function Champion({ result }: { result: TournamentResult }) {
       {topScorer ? (
         <Text mt="xs">{t('ui_top_scorer', { name: topScorer.name, count: topScorer.goals })}</Text>
       ) : null}
-      <Button mt="md" variant="default" onClick={replayChampion}>
-        {t('champion_replay')}
-      </Button>
+      <Group mt="md" gap="sm">
+        <Button variant="default" onClick={replayChampion}>
+          {t('champion_replay')}
+        </Button>
+        <ShareChampionButton result={result} tournamentName={tournamentName} />
+      </Group>
     </Paper>
   );
 }
@@ -77,7 +89,11 @@ function Overview({ tournament }: { tournament: Tournament }) {
 
   return (
     <Stack gap="xl">
-      {overview.result ? <Champion result={overview.result} /> : null}
+      <LiveMatches tournamentId={tournament.id} />
+      {overview.result ? (
+        <Champion result={overview.result} tournamentName={tournament.name} />
+      ) : null}
+      <MvpVoting tournamentId={tournament.id} />
 
       {overview.next_match ? (
         <Section title={t('ui_next_match')}>

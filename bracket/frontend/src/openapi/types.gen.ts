@@ -65,6 +65,20 @@ export type BodyUploadLogoTournamentsTournamentIdLogoPost = {
 };
 
 /**
+ * BotMvpVoteBody
+ */
+export type BotMvpVoteBody = {
+  /**
+   * Auth
+   */
+  auth: string;
+  /**
+   * Player Id
+   */
+  player_id: number;
+};
+
+/**
  * CatalogSelectionBody
  */
 export type CatalogSelectionBody = {
@@ -599,6 +613,98 @@ export type LinkCodeResponse = {
 };
 
 /**
+ * LiveMatch
+ */
+export type LiveMatch = {
+  /**
+   * Clock Seconds
+   */
+  clock_seconds: number;
+  /**
+   * Dashboard Endpoint
+   */
+  dashboard_endpoint: string;
+  /**
+   * Half Seconds
+   */
+  half_seconds: number;
+  /**
+   * Match Id
+   */
+  match_id: number;
+  /**
+   * Phase
+   */
+  phase: 'FIRST_HALF' | 'HALFTIME' | 'SECOND_HALF' | 'OVERTIME';
+  /**
+   * Running
+   */
+  running: boolean;
+  /**
+   * Score1
+   */
+  score1: number;
+  /**
+   * Score2
+   */
+  score2: number;
+  /**
+   * Stage Name
+   */
+  stage_name: string;
+  team1: TeamSummary;
+  team2: TeamSummary;
+  /**
+   * Tournament Id
+   */
+  tournament_id: number;
+  /**
+   * Tournament Name
+   */
+  tournament_name: string;
+};
+
+/**
+ * LiveResponse
+ */
+export type LiveResponse = {
+  /**
+   * Data
+   */
+  data: Array<LiveMatch>;
+};
+
+/**
+ * LiveStateBody
+ */
+export type LiveStateBody = {
+  /**
+   * Clock Seconds
+   */
+  clock_seconds: number;
+  /**
+   * Half Seconds
+   */
+  half_seconds: number;
+  /**
+   * Phase
+   */
+  phase: 'FIRST_HALF' | 'HALFTIME' | 'SECOND_HALF' | 'OVERTIME';
+  /**
+   * Running
+   */
+  running: boolean;
+  /**
+   * Score1
+   */
+  score1: number;
+  /**
+   * Score2
+   */
+  score2: number;
+};
+
+/**
  * Match
  */
 export type Match = {
@@ -1118,6 +1224,92 @@ export type MatchWithDetailsDefinitive = {
 };
 
 /**
+ * MvpCandidate
+ */
+export type MvpCandidate = {
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Player Id
+   */
+  player_id: number;
+  /**
+   * Team Id
+   */
+  team_id: number | null;
+  /**
+   * Team Name
+   */
+  team_name: string | null;
+  /**
+   * Votes
+   */
+  votes: number;
+};
+
+/**
+ * MvpMatch
+ */
+export type MvpMatch = {
+  /**
+   * Candidates
+   */
+  candidates: Array<MvpCandidate>;
+  /**
+   * Closes At
+   */
+  closes_at: string;
+  /**
+   * Match Id
+   */
+  match_id: number;
+  /**
+   * My Player Id
+   */
+  my_player_id: number | null;
+  /**
+   * Open
+   */
+  open: boolean;
+  /**
+   * Score1
+   */
+  score1: number;
+  /**
+   * Score2
+   */
+  score2: number;
+  team1: TeamSummary;
+  team2: TeamSummary;
+  /**
+   * Total Votes
+   */
+  total_votes: number;
+};
+
+/**
+ * MvpResponse
+ */
+export type MvpResponse = {
+  /**
+   * Data
+   */
+  data: Array<MvpMatch>;
+};
+
+/**
+ * MvpVoteBody
+ */
+export type MvpVoteBody = {
+  /**
+   * Player Id
+   */
+  player_id: number;
+};
+
+/**
  * MyHaxball
  *
  * Todo lo que la pagina "Mi jugador" necesita en una sola respuesta.
@@ -1144,6 +1336,13 @@ export type MyHaxball = {
  */
 export type MyHaxballResponse = {
   data: MyHaxball;
+};
+
+/**
+ * MySignupResponse
+ */
+export type MySignupResponse = {
+  data: Signup | null;
 };
 
 /**
@@ -1559,6 +1758,20 @@ export type PlayersStatsResponse = {
 };
 
 /**
+ * PredictionBody
+ */
+export type PredictionBody = {
+  /**
+   * Score1
+   */
+  score1: number;
+  /**
+   * Score2
+   */
+  score2: number;
+};
+
+/**
  * Premiere
  */
 export type Premiere = {
@@ -1608,6 +1821,101 @@ export type PremieresResponse = {
    * Data
    */
   data: Array<Premiere>;
+};
+
+/**
+ * Prode
+ */
+export type Prode = {
+  /**
+   * Matches
+   */
+  matches: Array<ProdeMatch>;
+  /**
+   * Ranking
+   */
+  ranking: Array<ProdeRow>;
+};
+
+/**
+ * ProdeMatch
+ */
+export type ProdeMatch = {
+  /**
+   * Match Id
+   */
+  match_id: number;
+  /**
+   * My Points
+   */
+  my_points: number | null;
+  /**
+   * My Score1
+   */
+  my_score1: number | null;
+  /**
+   * My Score2
+   */
+  my_score2: number | null;
+  /**
+   * Open
+   */
+  open: boolean;
+  /**
+   * Played
+   */
+  played: boolean;
+  /**
+   * Score1
+   */
+  score1: number;
+  /**
+   * Score2
+   */
+  score2: number;
+  /**
+   * Start Time
+   */
+  start_time: string | null;
+  team1: TeamSummary;
+  team2: TeamSummary;
+};
+
+/**
+ * ProdeResponse
+ */
+export type ProdeResponse = {
+  data: Prode;
+};
+
+/**
+ * ProdeRow
+ */
+export type ProdeRow = {
+  /**
+   * Exact
+   */
+  exact: number;
+  /**
+   * Hits
+   */
+  hits: number;
+  /**
+   * Is Me
+   */
+  is_me: boolean;
+  /**
+   * Name
+   */
+  name: string;
+  /**
+   * Points
+   */
+  points: number;
+  /**
+   * Predictions
+   */
+  predictions: number;
 };
 
 /**
@@ -1885,6 +2193,13 @@ export type SignupSettingsBody = {
    * Signup Enabled
    */
   signup_enabled: boolean;
+};
+
+/**
+ * SignupSettingsResponse
+ */
+export type SignupSettingsResponse = {
+  data: SignupSettingsBody;
 };
 
 /**
@@ -3657,6 +3972,23 @@ export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponses = {
 export type GetLeaderboardTournamentsLeaderboardTournamentsGetResponse =
   GetLeaderboardTournamentsLeaderboardTournamentsGetResponses[keyof GetLeaderboardTournamentsLeaderboardTournamentsGetResponses];
 
+export type GetLiveMatchesLiveGetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/live';
+};
+
+export type GetLiveMatchesLiveGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: LiveResponse;
+};
+
+export type GetLiveMatchesLiveGetResponse =
+  GetLiveMatchesLiveGetResponses[keyof GetLiveMatchesLiveGetResponses];
+
 export type GetMetricsMetricsGetData = {
   body?: never;
   path?: never;
@@ -4516,6 +4848,150 @@ export type FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses 
 export type FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponse =
   FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses[keyof FinishMatchTournamentsTournamentIdMatchesMatchIdFinishPostResponses];
 
+export type DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/live';
+};
+
+export type DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteError =
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors[keyof DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors];
+
+export type DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponse =
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses[keyof DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses];
+
+export type UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutData = {
+  body: LiveStateBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/live';
+};
+
+export type UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutError =
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors[keyof UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors];
+
+export type UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponse =
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses[keyof UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses];
+
+export type VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutData = {
+  body: MvpVoteBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/mvp_vote';
+};
+
+export type VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutError =
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors[keyof VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors];
+
+export type VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponse =
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses[keyof VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses];
+
+export type VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostData = {
+  body: BotMvpVoteBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/mvp_vote/bot';
+};
+
+export type VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostError =
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors[keyof VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors];
+
+export type VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponse =
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses[keyof VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses];
+
 export type GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetData = {
   body?: never;
   path: {
@@ -4551,6 +5027,78 @@ export type GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsG
 
 export type GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponse =
   GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponses[keyof GetMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStatsGetResponses];
+
+export type SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutData = {
+  body: PredictionBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/prediction';
+};
+
+export type SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutError =
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors[keyof SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors];
+
+export type SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponse =
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses[keyof SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses];
+
+export type ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/prode/close';
+};
+
+export type ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostError =
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors[keyof ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors];
+
+export type ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponse =
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses[keyof ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses];
 
 export type RescheduleMatchTournamentsTournamentIdMatchesMatchIdReschedulePostData = {
   body: MatchRescheduleBody;
@@ -4623,6 +5171,74 @@ export type ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses = 
 
 export type ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponse =
   ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses[keyof ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses];
+
+export type SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutData = {
+  body: MatchFinishBody;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+    /**
+     * Match Id
+     */
+    match_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/matches/{match_id}/result';
+};
+
+export type SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutError =
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors[keyof SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors];
+
+export type SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses = {
+  /**
+   * Successful Response
+   */
+  200: SuccessResponse;
+};
+
+export type SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponse =
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses[keyof SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses];
+
+export type GetMvpTournamentsTournamentIdMvpGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/mvp';
+};
+
+export type GetMvpTournamentsTournamentIdMvpGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetMvpTournamentsTournamentIdMvpGetError =
+  GetMvpTournamentsTournamentIdMvpGetErrors[keyof GetMvpTournamentsTournamentIdMvpGetErrors];
+
+export type GetMvpTournamentsTournamentIdMvpGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: MvpResponse;
+};
+
+export type GetMvpTournamentsTournamentIdMvpGetResponse =
+  GetMvpTournamentsTournamentIdMvpGetResponses[keyof GetMvpTournamentsTournamentIdMvpGetResponses];
 
 export type GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetData = {
   body?: never;
@@ -5032,6 +5648,38 @@ export type CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponse
 export type CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponse =
   CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponses[keyof CreateMultiplePlayersTournamentsTournamentIdPlayersMultiPostResponses];
 
+export type GetProdeTournamentsTournamentIdProdeGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/prode';
+};
+
+export type GetProdeTournamentsTournamentIdProdeGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetProdeTournamentsTournamentIdProdeGetError =
+  GetProdeTournamentsTournamentIdProdeGetErrors[keyof GetProdeTournamentsTournamentIdProdeGetErrors];
+
+export type GetProdeTournamentsTournamentIdProdeGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: ProdeResponse;
+};
+
+export type GetProdeTournamentsTournamentIdProdeGetResponse =
+  GetProdeTournamentsTournamentIdProdeGetResponses[keyof GetProdeTournamentsTournamentIdProdeGetResponses];
+
 export type GetRankingsTournamentsTournamentIdRankingsGetData = {
   body?: never;
   path: {
@@ -5336,6 +5984,38 @@ export type ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses =
 export type ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponse =
   ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses[keyof ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses];
 
+export type GetSignupSettingsTournamentsTournamentIdSignupSettingsGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/signup_settings';
+};
+
+export type GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetSignupSettingsTournamentsTournamentIdSignupSettingsGetError =
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors[keyof GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors];
+
+export type GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: SignupSettingsResponse;
+};
+
+export type GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponse =
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses[keyof GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses];
+
 export type UpdateSignupSettingsTournamentsTournamentIdSignupSettingsPutData = {
   body: SignupSettingsBody;
   path: {
@@ -5463,6 +6143,38 @@ export type DeleteOwnSignupTournamentsTournamentIdSignupsMeDeleteResponses = {
 
 export type DeleteOwnSignupTournamentsTournamentIdSignupsMeDeleteResponse =
   DeleteOwnSignupTournamentsTournamentIdSignupsMeDeleteResponses[keyof DeleteOwnSignupTournamentsTournamentIdSignupsMeDeleteResponses];
+
+export type GetOwnSignupTournamentsTournamentIdSignupsMeGetData = {
+  body?: never;
+  path: {
+    /**
+     * Tournament Id
+     */
+    tournament_id: number;
+  };
+  query?: never;
+  url: '/tournaments/{tournament_id}/signups/me';
+};
+
+export type GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors = {
+  /**
+   * Validation Error
+   */
+  422: HttpValidationError;
+};
+
+export type GetOwnSignupTournamentsTournamentIdSignupsMeGetError =
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors[keyof GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors];
+
+export type GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses = {
+  /**
+   * Successful Response
+   */
+  200: MySignupResponse;
+};
+
+export type GetOwnSignupTournamentsTournamentIdSignupsMeGetResponse =
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses[keyof GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses];
 
 export type UpdateSignupTournamentsTournamentIdSignupsSignupIdPutData = {
   body: SignupStatusBody;

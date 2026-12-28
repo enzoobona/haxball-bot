@@ -16,6 +16,7 @@ import {
   IconChartBar,
   IconHome,
   IconListNumbers,
+  IconTarget,
   IconUsers,
 } from '@tabler/icons-react';
 import i18n from 'i18next';
@@ -94,10 +95,10 @@ export function TournamentTitle({ tournamentDataFull }: { tournamentDataFull: To
 // Primero lo que un viewer viene a buscar en cada momento del torneo.
 function getTabOrder(phase: TournamentPhase) {
   const order = {
-    upcoming: ['overview', 'teams', 'matches', 'bracket', 'standings', 'stats'],
-    groups: ['overview', 'matches', 'standings', 'stats', 'bracket', 'teams'],
-    cup: ['overview', 'bracket', 'matches', 'stats', 'standings', 'teams'],
-    finished: ['overview', 'bracket', 'standings', 'stats', 'teams', 'matches'],
+    upcoming: ['overview', 'teams', 'matches', 'prode', 'bracket', 'standings', 'stats'],
+    groups: ['overview', 'matches', 'prode', 'standings', 'stats', 'bracket', 'teams'],
+    cup: ['overview', 'bracket', 'matches', 'prode', 'stats', 'standings', 'teams'],
+    finished: ['overview', 'bracket', 'standings', 'stats', 'prode', 'teams', 'matches'],
   } as const;
   return order[phase];
 }
@@ -135,6 +136,7 @@ export function DoubleHeader({ tournamentData }: { tournamentData: Tournament })
     standings: { link: `${base}/standings`, label: t('standings_title'), icon: IconListNumbers },
     stats: { link: `${base}/stats`, label: t('stats_title'), icon: IconChartBar },
     teams: { link: `${base}/teams`, label: t('public_teams_title'), icon: IconUsers },
+    prode: { link: `${base}/prode`, label: t('prode_tab'), icon: IconTarget },
   };
   // Sin grupos ni suizo no hay tabla que mostrar.
   const onlyElimination =

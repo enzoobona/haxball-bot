@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from starlette import status
 
-from bracket.database import database
 from bracket.config import config
+from bracket.logic.match_result import reset_match_result, save_match_result
 from bracket.logic.planning.conflicts import handle_conflicts
 from bracket.logic.planning.matches import (
     get_scheduled_matches,
@@ -42,22 +42,18 @@ from bracket.routes.models import (
     UpcomingMatchesResponse,
 )
 from bracket.routes.util import disallow_archived_tournament, match_dependency
+from bracket.sql.fan import sql_mark_match_finished
 from bracket.sql.courts import get_all_courts_in_tournament
 from bracket.sql.matches import (
     sql_create_match,
     sql_delete_match,
-    sql_count_players_in_tournament,
-    sql_finish_match,
-    sql_get_match_for_update,
     sql_get_match_haxball,
     sql_get_match_haxball_by_number,
     sql_get_match_player_stats_detail,
-    sql_reset_match,
     sql_update_match,
 )
 from bracket.sql.rounds import get_round_by_id
 from bracket.sql.stage_items import get_stage_item
-from bracket.sql.stage_item_inputs import get_stage_item_input_by_id
 from bracket.sql.stages import get_full_tournament_details
 from bracket.sql.tournaments import sql_get_tournament
 from bracket.sql.validation import check_foreign_keys_belong_to_tournament
@@ -235,124 +231,27 @@ async def finish_match(
     __: Tournament = Depends(disallow_archived_tournament),
     match: Match = Depends(match_dependency),
 ) -> SuccessResponse:
-
-    player_ids = [
-        stat.player_id
-        for stat in body.player_stats
-    ]
-
-    if len(player_ids) != len(set(player_ids)):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="A player cannot appear more than once in player_stats",
-        )
-
-    if await sql_count_players_in_tournament(player_ids, tournament_id) != len(player_ids):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="One or more players in player_stats do not belong to this tournament",
-        )
-
-    tournament = await sql_get_tournament(tournament_id)
-
-    async with database.transaction():
-
-        locked_match = await sql_get_match_for_update(
-            match_id
-        )
-
-        if locked_match is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Match not found",
-            )
-
-        if locked_match.played:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Match has already been played",
-            )
-
-        if (
-            locked_match.stage_item_input1_id is None
-            or locked_match.stage_item_input2_id is None
-        ):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Match does not have two assigned teams",
-            )
-
-        stage_item_input1 = await get_stage_item_input_by_id(
-            tournament_id,
-            locked_match.stage_item_input1_id,
-        )
-
-        stage_item_input2 = await get_stage_item_input_by_id(
-            tournament_id,
-            locked_match.stage_item_input2_id,
-        )
-
-        if (
-            stage_item_input1 is None
-            or stage_item_input2 is None
-            or stage_item_input1.team_id is None
-            or stage_item_input2.team_id is None
-        ):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Match does not have two assigned teams",
-            )
-
-        team_1_id = stage_item_input1.team_id
-        team_2_id = stage_item_input2.team_id
-
-        valid_team_ids = {
-            team_1_id,
-            team_2_id,
-        }
-
-        for stat in body.player_stats:
-            if stat.team_id not in valid_team_ids:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=(
-                        f"Player {stat.player_id} "
-                        f"has an invalid team"
-                    ),
-                )
-
-        await sql_finish_match(
-            match_id=match_id,
-            team_1_id=team_1_id,
-            team_2_id=team_2_id,
-            team_1_score=body.stage_item_input1_score,
-            team_2_score=body.stage_item_input2_score,
-            player_stats=body.player_stats,
-        )
-
-        round_ = await get_round_by_id(
-            tournament_id,
-            locked_match.round_id,
-        )
-
-        stage_item = await get_stage_item(
-            tournament_id,
-            round_.stage_item_id,
-        )
-
-        await recalculate_ranking_for_stage_item(
-            tournament_id,
-            stage_item,
-        )
-
-        if stage_item.type == StageType.SINGLE_ELIMINATION:
-            await update_inputs_in_subsequent_elimination_rounds(
-                round_.id,
-                stage_item,
-                {match_id},
-            )
-
+    """Lo usa el bot al terminar un partido: no pisa un resultado ya cargado."""
+    await save_match_result(tournament_id, match_id, body, allow_correction=False)
     return SuccessResponse()
+
+
+@router.put(
+    "/tournaments/{tournament_id}/matches/{match_id}/result",
+    response_model=SuccessResponse,
+)
+async def set_match_result(
+    tournament_id: TournamentId,
+    match_id: MatchId,
+    body: MatchFinishBody,
+    _: UserPublic = Depends(user_authenticated_for_tournament),
+    __: Tournament = Depends(disallow_archived_tournament),
+    match: Match = Depends(match_dependency),
+) -> SuccessResponse:
+    """Carga manual del organizador: también corrige un resultado ya cargado."""
+    await save_match_result(tournament_id, match_id, body, allow_correction=True)
+    return SuccessResponse()
+
 
 @router.post(
     "/tournaments/{tournament_id}/matches/{match_id}/reset",
@@ -365,50 +264,9 @@ async def reset_match(
     __: Tournament = Depends(disallow_archived_tournament),
     match: Match = Depends(match_dependency),
 ) -> SuccessResponse:
-
-    async with database.transaction():
-
-        locked_match = await sql_get_match_for_update(
-            match_id
-        )
-
-        if locked_match is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Match not found",
-            )
-
-        if not locked_match.played:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Match has not been played",
-            )
-
-        round_ = await get_round_by_id(
-            tournament_id,
-            locked_match.round_id,
-        )
-
-        stage_item = await get_stage_item(
-            tournament_id,
-            round_.stage_item_id,
-        )
-
-        await sql_reset_match(match_id)
-
-        await recalculate_ranking_for_stage_item(
-            tournament_id,
-            stage_item,
-        )
-
-        if stage_item.type == StageType.SINGLE_ELIMINATION:
-            await update_inputs_in_subsequent_elimination_rounds(
-                round_.id,
-                stage_item,
-                {match_id},
-            )
-
+    await reset_match_result(tournament_id, match_id)
     return SuccessResponse()
+
 
 @router.put("/tournaments/{tournament_id}/matches/{match_id}", response_model=SuccessResponse)
 async def update_match_by_id(
@@ -434,6 +292,8 @@ async def update_match_by_id(
     )
 
     await sql_update_match(match_id, match_body, tournament)
+    if match_body.played and not match.played:
+        await sql_mark_match_finished(match_id)
 
     round_ = await get_round_by_id(tournament_id, match.round_id)
     stage_item = await get_stage_item(tournament_id, round_.stage_item_id)

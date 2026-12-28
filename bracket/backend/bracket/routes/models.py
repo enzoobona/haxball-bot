@@ -9,8 +9,12 @@ from bracket.models.db.features import (
     Home,
     LeaderboardRow,
     LeaderboardTournament,
+    LiveMatch,
+    MvpMatch,
     Premiere,
+    Prode,
     Signup,
+    SignupSettingsBody,
     TournamentOverview,
     TournamentResult,
 )
@@ -212,4 +216,24 @@ class TournamentResultResponse(DataResponse[TournamentResult]):
 
 
 class GroupsCupStatusResponse(DataResponse[GroupsCupStatus | None]):
+    pass
+
+
+class MySignupResponse(DataResponse[Signup | None]):
+    pass
+
+
+class SignupSettingsResponse(DataResponse[SignupSettingsBody]):
+    pass
+
+
+class ProdeResponse(DataResponse[Prode]):
+    pass
+
+
+class MvpResponse(DataResponse[list[MvpMatch]]):
+    pass
+
+
+class LiveResponse(DataResponse[list[LiveMatch]]):
     pass

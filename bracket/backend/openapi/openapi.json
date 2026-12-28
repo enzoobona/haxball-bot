@@ -120,6 +120,26 @@
         "title": "Body_upload_logo_tournaments__tournament_id__logo_post",
         "type": "object"
       },
+      "BotMvpVoteBody": {
+        "properties": {
+          "auth": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Auth",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "auth",
+          "player_id"
+        ],
+        "title": "BotMvpVoteBody",
+        "type": "object"
+      },
       "CatalogSelectionBody": {
         "properties": {
           "catalog_team_ids": {
@@ -1008,6 +1028,149 @@
           "data"
         ],
         "title": "LinkCodeResponse",
+        "type": "object"
+      },
+      "LiveMatch": {
+        "properties": {
+          "clock_seconds": {
+            "title": "Clock Seconds",
+            "type": "integer"
+          },
+          "dashboard_endpoint": {
+            "title": "Dashboard Endpoint",
+            "type": "string"
+          },
+          "half_seconds": {
+            "title": "Half Seconds",
+            "type": "integer"
+          },
+          "match_id": {
+            "title": "Match Id",
+            "type": "integer"
+          },
+          "phase": {
+            "enum": [
+              "FIRST_HALF",
+              "HALFTIME",
+              "SECOND_HALF",
+              "OVERTIME"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          },
+          "score1": {
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "title": "Score2",
+            "type": "integer"
+          },
+          "stage_name": {
+            "title": "Stage Name",
+            "type": "string"
+          },
+          "team1": {
+            "$ref": "#/components/schemas/TeamSummary"
+          },
+          "team2": {
+            "$ref": "#/components/schemas/TeamSummary"
+          },
+          "tournament_id": {
+            "title": "Tournament Id",
+            "type": "integer"
+          },
+          "tournament_name": {
+            "title": "Tournament Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "match_id",
+          "tournament_id",
+          "tournament_name",
+          "dashboard_endpoint",
+          "stage_name",
+          "team1",
+          "team2",
+          "score1",
+          "score2",
+          "phase",
+          "clock_seconds",
+          "half_seconds",
+          "running"
+        ],
+        "title": "LiveMatch",
+        "type": "object"
+      },
+      "LiveResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/LiveMatch"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "LiveResponse",
+        "type": "object"
+      },
+      "LiveStateBody": {
+        "properties": {
+          "clock_seconds": {
+            "minimum": 0.0,
+            "title": "Clock Seconds",
+            "type": "integer"
+          },
+          "half_seconds": {
+            "minimum": 0.0,
+            "title": "Half Seconds",
+            "type": "integer"
+          },
+          "phase": {
+            "enum": [
+              "FIRST_HALF",
+              "HALFTIME",
+              "SECOND_HALF",
+              "OVERTIME"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "running": {
+            "title": "Running",
+            "type": "boolean"
+          },
+          "score1": {
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Score2",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score1",
+          "score2",
+          "phase",
+          "clock_seconds",
+          "half_seconds",
+          "running"
+        ],
+        "title": "LiveStateBody",
         "type": "object"
       },
       "Match": {
@@ -2074,6 +2237,152 @@
         "title": "MatchWithDetailsDefinitive",
         "type": "object"
       },
+      "MvpCandidate": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "team_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Name"
+          },
+          "votes": {
+            "default": 0,
+            "title": "Votes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player_id",
+          "name",
+          "team_id",
+          "team_name",
+          "votes"
+        ],
+        "title": "MvpCandidate",
+        "type": "object"
+      },
+      "MvpMatch": {
+        "properties": {
+          "candidates": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/MvpCandidate"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "closes_at": {
+            "format": "date-time",
+            "title": "Closes At",
+            "type": "string"
+          },
+          "match_id": {
+            "title": "Match Id",
+            "type": "integer"
+          },
+          "my_player_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "My Player Id"
+          },
+          "open": {
+            "title": "Open",
+            "type": "boolean"
+          },
+          "score1": {
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "title": "Score2",
+            "type": "integer"
+          },
+          "team1": {
+            "$ref": "#/components/schemas/TeamSummary"
+          },
+          "team2": {
+            "$ref": "#/components/schemas/TeamSummary"
+          },
+          "total_votes": {
+            "default": 0,
+            "title": "Total Votes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "match_id",
+          "team1",
+          "team2",
+          "score1",
+          "score2",
+          "open",
+          "closes_at",
+          "candidates",
+          "total_votes",
+          "my_player_id"
+        ],
+        "title": "MvpMatch",
+        "type": "object"
+      },
+      "MvpResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MvpMatch"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "MvpResponse",
+        "type": "object"
+      },
+      "MvpVoteBody": {
+        "properties": {
+          "player_id": {
+            "title": "Player Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player_id"
+        ],
+        "title": "MvpVoteBody",
+        "type": "object"
+      },
       "MyHaxball": {
         "description": "Todo lo que la pagina \"Mi jugador\" necesita en una sola respuesta.",
         "properties": {
@@ -2140,6 +2449,25 @@
           "data"
         ],
         "title": "MyHaxballResponse",
+        "type": "object"
+      },
+      "MySignupResponse": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Signup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "MySignupResponse",
         "type": "object"
       },
       "PaginatedPlayers": {
@@ -2795,6 +3123,28 @@
         "title": "PlayersStatsResponse",
         "type": "object"
       },
+      "PredictionBody": {
+        "properties": {
+          "score1": {
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Score2",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score1",
+          "score2"
+        ],
+        "title": "PredictionBody",
+        "type": "object"
+      },
       "Premiere": {
         "properties": {
           "announcement": {
@@ -2893,6 +3243,173 @@
           "data"
         ],
         "title": "PremieresResponse",
+        "type": "object"
+      },
+      "Prode": {
+        "properties": {
+          "matches": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ProdeMatch"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "ranking": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ProdeRow"
+            },
+            "title": "Ranking",
+            "type": "array"
+          }
+        },
+        "required": [
+          "matches",
+          "ranking"
+        ],
+        "title": "Prode",
+        "type": "object"
+      },
+      "ProdeMatch": {
+        "properties": {
+          "match_id": {
+            "title": "Match Id",
+            "type": "integer"
+          },
+          "my_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "My Points"
+          },
+          "my_score1": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "My Score1"
+          },
+          "my_score2": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "My Score2"
+          },
+          "open": {
+            "title": "Open",
+            "type": "boolean"
+          },
+          "played": {
+            "title": "Played",
+            "type": "boolean"
+          },
+          "score1": {
+            "title": "Score1",
+            "type": "integer"
+          },
+          "score2": {
+            "title": "Score2",
+            "type": "integer"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "team1": {
+            "$ref": "#/components/schemas/TeamSummary"
+          },
+          "team2": {
+            "$ref": "#/components/schemas/TeamSummary"
+          }
+        },
+        "required": [
+          "match_id",
+          "start_time",
+          "team1",
+          "team2",
+          "score1",
+          "score2",
+          "played",
+          "open",
+          "my_score1",
+          "my_score2",
+          "my_points"
+        ],
+        "title": "ProdeMatch",
+        "type": "object"
+      },
+      "ProdeResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Prode"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "ProdeResponse",
+        "type": "object"
+      },
+      "ProdeRow": {
+        "properties": {
+          "exact": {
+            "title": "Exact",
+            "type": "integer"
+          },
+          "hits": {
+            "title": "Hits",
+            "type": "integer"
+          },
+          "is_me": {
+            "default": false,
+            "title": "Is Me",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "predictions": {
+            "title": "Predictions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "points",
+          "exact",
+          "hits",
+          "predictions",
+          "is_me"
+        ],
+        "title": "ProdeRow",
         "type": "object"
       },
       "ProfileStats": {
@@ -3368,6 +3885,18 @@
           "announcement"
         ],
         "title": "SignupSettingsBody",
+        "type": "object"
+      },
+      "SignupSettingsResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SignupSettingsBody"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "SignupSettingsResponse",
         "type": "object"
       },
       "SignupStatusBody": {
@@ -5353,7 +5882,7 @@
     }
   },
   "info": {
-    "description": "\n### Description\nThis API allows you to do everything the frontend of [Bracket](https://github.com/evroon/bracket)\nallows you to do (the frontend uses this API as well).\n\nFore more information, see the [documentation](https://docs.bracketapp.nl).\n\n### Table of Contents\n*(links only work for [ReDoc](https://api.bracketapp.nl/redoc), not for Swagger UI)*\n\n- [Auth](#tag/Auth)\n\n- [Clubs](#tag/Clubs)\n\n- [Courts](#tag/Courts)\n\n- [Haxball](#tag/Haxball)\n\n- [Internals](#tag/Internals)\n\n- [Matches](#tag/Matches)\n\n- [Players](#tag/Players)\n\n- [Rankings](#tag/Rankings)\n\n- [Rounds](#tag/Rounds)\n\n- [Stage Items](#tag/Stage-Items)\n\n- [Stage Item Inputs](#tag/Stage-Item-Inputs)\n\n- [Stages](#tag/Stages)\n\n- [Stats](#tag/Stats)\n\n- [Teams](#tag/Teams)\n\n- [Tournaments](#tag/Tournaments)\n\n- [Users](#tag/Users)\n\n- [Overview](#tag/Overview)\n\n- [Groups Cup](#tag/Groups-Cup)\n\n- [Signups](#tag/Signups)\n\n- [Catalog](#tag/Catalog)\n\n- [Leaderboard](#tag/Leaderboard)\n\n### Links\nGitHub: <https://github.com/evroon/bracket>\n\nDocs: <https://docs.bracketapp.nl>\n\nDemo: <https://www.bracketapp.nl/demo>\n\nAPI docs (Redoc): <https://api.bracketapp.nl/redoc>\n\nAPI docs (Swagger UI): <https://api.bracketapp.nl/docs>\n",
+    "description": "\n### Description\nThis API allows you to do everything the frontend of [Bracket](https://github.com/evroon/bracket)\nallows you to do (the frontend uses this API as well).\n\nFore more information, see the [documentation](https://docs.bracketapp.nl).\n\n### Table of Contents\n*(links only work for [ReDoc](https://api.bracketapp.nl/redoc), not for Swagger UI)*\n\n- [Auth](#tag/Auth)\n\n- [Clubs](#tag/Clubs)\n\n- [Courts](#tag/Courts)\n\n- [Haxball](#tag/Haxball)\n\n- [Internals](#tag/Internals)\n\n- [Matches](#tag/Matches)\n\n- [Players](#tag/Players)\n\n- [Rankings](#tag/Rankings)\n\n- [Rounds](#tag/Rounds)\n\n- [Stage Items](#tag/Stage-Items)\n\n- [Stage Item Inputs](#tag/Stage-Item-Inputs)\n\n- [Stages](#tag/Stages)\n\n- [Stats](#tag/Stats)\n\n- [Teams](#tag/Teams)\n\n- [Tournaments](#tag/Tournaments)\n\n- [Users](#tag/Users)\n\n- [Overview](#tag/Overview)\n\n- [Groups Cup](#tag/Groups-Cup)\n\n- [Signups](#tag/Signups)\n\n- [Catalog](#tag/Catalog)\n\n- [Fan](#tag/Fan)\n\n- [Live](#tag/Live)\n\n- [Leaderboard](#tag/Leaderboard)\n\n### Links\nGitHub: <https://github.com/evroon/bracket>\n\nDocs: <https://docs.bracketapp.nl>\n\nDemo: <https://www.bracketapp.nl/demo>\n\nAPI docs (Redoc): <https://api.bracketapp.nl/redoc>\n\nAPI docs (Swagger UI): <https://api.bracketapp.nl/docs>\n",
     "license": {
       "name": "AGPL-3.0",
       "url": "https://www.gnu.org/licenses/agpl-3.0.en.html"
@@ -6231,6 +6760,28 @@
         "summary": "Get Leaderboard Tournaments",
         "tags": [
           "Leaderboard"
+        ]
+      }
+    },
+    "/live": {
+      "get": {
+        "description": "P\u00fablico: solo torneos con dashboard_public.",
+        "operationId": "get_live_matches_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Live Matches",
+        "tags": [
+          "Live"
         ]
       }
     },
@@ -7534,6 +8085,7 @@
     },
     "/tournaments/{tournament_id}/matches/{match_id}/finish": {
       "post": {
+        "description": "Lo usa el bot al terminar un partido: no pisa un resultado ya cargado.",
         "operationId": "finish_match_tournaments__tournament_id__matches__match_id__finish_post",
         "parameters": [
           {
@@ -7598,6 +8150,260 @@
         ]
       }
     },
+    "/tournaments/{tournament_id}/matches/{match_id}/live": {
+      "delete": {
+        "description": "El partido se cancel\u00f3.",
+        "operationId": "delete_live_state_tournaments__tournament_id__matches__match_id__live_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Live State",
+        "tags": [
+          "Live"
+        ]
+      },
+      "put": {
+        "operationId": "update_live_state_tournaments__tournament_id__matches__match_id__live_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveStateBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update Live State",
+        "tags": [
+          "Live"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/matches/{match_id}/mvp_vote": {
+      "put": {
+        "operationId": "vote_mvp_tournaments__tournament_id__matches__match_id__mvp_vote_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MvpVoteBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Vote Mvp",
+        "tags": [
+          "Fan"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/matches/{match_id}/mvp_vote/bot": {
+      "post": {
+        "description": "Voto escrito en el chat de la sala. Lo manda el bot con el `auth` de quien vot\u00f3.",
+        "operationId": "vote_mvp_from_room_tournaments__tournament_id__matches__match_id__mvp_vote_bot_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BotMvpVoteBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Vote Mvp From Room",
+        "tags": [
+          "Fan"
+        ]
+      }
+    },
     "/tournaments/{tournament_id}/matches/{match_id}/player_stats": {
       "get": {
         "description": "Goles, asistencias y goles en contra de cada jugador en un partido ya jugado.",
@@ -7647,6 +8453,129 @@
         "summary": "Get Match Player Stats",
         "tags": [
           "Matches"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/matches/{match_id}/prediction": {
+      "put": {
+        "operationId": "save_prediction_tournaments__tournament_id__matches__match_id__prediction_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Save Prediction",
+        "tags": [
+          "Fan"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/matches/{match_id}/prode/close": {
+      "post": {
+        "description": "Lo llama el bot cuando arranca el partido.",
+        "operationId": "close_predictions_tournaments__tournament_id__matches__match_id__prode_close_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Close Predictions",
+        "tags": [
+          "Fan"
         ]
       }
     },
@@ -7769,6 +8698,115 @@
         "summary": "Reset Match",
         "tags": [
           "Matches"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/matches/{match_id}/result": {
+      "put": {
+        "description": "Carga manual del organizador: tambi\u00e9n corrige un resultado ya cargado.",
+        "operationId": "set_match_result_tournaments__tournament_id__matches__match_id__result_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "title": "Match Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchFinishBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Set Match Result",
+        "tags": [
+          "Matches"
+        ]
+      }
+    },
+    "/tournaments/{tournament_id}/mvp": {
+      "get": {
+        "operationId": "get_mvp_tournaments__tournament_id__mvp_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MvpResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Mvp",
+        "tags": [
+          "Fan"
         ]
       }
     },
@@ -8456,6 +9494,49 @@
         ]
       }
     },
+    "/tournaments/{tournament_id}/prode": {
+      "get": {
+        "description": "Partidos para pronosticar (con lo que puso quien consulta) y la tabla.",
+        "operationId": "get_prode_tournaments__tournament_id__prode_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProdeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Prode",
+        "tags": [
+          "Fan"
+        ]
+      }
+    },
     "/tournaments/{tournament_id}/rankings": {
       "get": {
         "operationId": "get_rankings_tournaments__tournament_id__rankings_get",
@@ -8941,6 +10022,51 @@
       }
     },
     "/tournaments/{tournament_id}/signup_settings": {
+      "get": {
+        "operationId": "get_signup_settings_tournaments__tournament_id__signup_settings_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupSettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Signup Settings",
+        "tags": [
+          "Signups"
+        ]
+      },
       "put": {
         "description": "Cupo, cierre y anuncio.",
         "operationId": "update_signup_settings_tournaments__tournament_id__signup_settings_put",
@@ -9046,7 +10172,7 @@
         ]
       },
       "post": {
-        "description": "Anotarse con la cuenta propia.",
+        "description": "Anotarse con la cuenta propia. Con el cupo lleno se entra en lista de espera.",
         "operationId": "create_signup_tournaments__tournament_id__signups_post",
         "parameters": [
           {
@@ -9138,11 +10264,56 @@
         "tags": [
           "Signups"
         ]
+      },
+      "get": {
+        "operationId": "get_own_signup_tournaments__tournament_id__signups_me_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "title": "Tournament Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MySignupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Own Signup",
+        "tags": [
+          "Signups"
+        ]
       }
     },
     "/tournaments/{tournament_id}/signups/{signup_id}": {
       "put": {
-        "description": "El admin confirma o rechaza.",
+        "description": "El admin confirma, rechaza o pasa a espera. Confirmar suma al jugador al torneo.",
         "operationId": "update_signup_tournaments__tournament_id__signups__signup_id__put",
         "parameters": [
           {

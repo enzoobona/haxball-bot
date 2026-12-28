@@ -22,8 +22,10 @@ from bracket.routes import (
     catalog,
     clubs,
     courts,
+    fan,
     groups_cup,
     haxball,
+    live,
     internals,
     leaderboard,
     matches,
@@ -96,6 +98,8 @@ routers = {
     "Groups Cup": groups_cup.router,
     "Signups": signups.router,
     "Catalog": catalog.router,
+    "Fan": fan.router,
+    "Live": live.router,
     "Leaderboard": leaderboard.router,
 }
 

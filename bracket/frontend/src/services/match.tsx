@@ -1,7 +1,12 @@
 import { showNotification } from '@mantine/notifications';
 
-import { MatchBody, MatchCreateBodyFrontend, MatchRescheduleBody } from '@openapi';
-import { createAxios, handleRequestError } from './adapter';
+import { MatchBody, MatchFinishBody, MatchCreateBodyFrontend, MatchRescheduleBody } from '@openapi';
+import {
+  awaitRequestAndHandleError,
+  createAxios,
+  handleRequestError,
+  requestSucceeded,
+} from './adapter';
 
 export async function createMatch(tournament_id: number, match: MatchCreateBodyFrontend) {
   return createAxios()
@@ -44,4 +49,23 @@ export async function scheduleMatches(tournament_id: number) {
   return createAxios()
     .post(`tournaments/${tournament_id}/schedule_matches`)
     .catch((response: any) => handleRequestError(response));
+}
+
+/** Carga o corrige el resultado a mano. Devuelve false si el servidor lo rechazó. */
+export async function setMatchResult(
+  tournament_id: number,
+  match_id: number,
+  result: MatchFinishBody,
+) {
+  const response = await awaitRequestAndHandleError((axios) =>
+    axios.put(`tournaments/${tournament_id}/matches/${match_id}/result`, result),
+  );
+  return requestSucceeded(response);
+}
+
+export async function resetMatchResult(tournament_id: number, match_id: number) {
+  const response = await awaitRequestAndHandleError((axios) =>
+    axios.post(`tournaments/${tournament_id}/matches/${match_id}/reset`, {}),
+  );
+  return requestSucceeded(response);
 }

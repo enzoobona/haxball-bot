@@ -1,0 +1,56 @@
+/* Fuente de navegador de OBS: fondo transparente y tarjetas opacas legibles sobre el juego. */
+:global(html[data-overlay]),
+:global(html[data-overlay] body) {
+  background: transparent !important;
+  color-scheme: normal !important;
+}
+
+.overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  font-size: 24px;
+  color: #fff;
+}
+
+.card {
+  min-width: 420px;
+  max-width: 640px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(24, 6, 9, 0.92);
+}
+
+.heading {
+  margin: 0;
+  padding: 8px 20px;
+  background: #b3121f;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.number {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

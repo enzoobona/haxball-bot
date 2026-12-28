@@ -33,3 +33,7 @@
   color: var(--mantine-color-cream-3);
   background: var(--mantine-color-brand-9);
 }
+
+.liveSlot:not(:empty) {
+  padding-block: var(--mantine-spacing-md);
+}

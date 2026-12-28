@@ -23,6 +23,9 @@ import type {
   ChangeStatusTournamentsTournamentIdChangeStatusPostData,
   ChangeStatusTournamentsTournamentIdChangeStatusPostErrors,
   ChangeStatusTournamentsTournamentIdChangeStatusPostResponses,
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostData,
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors,
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses,
   CreateCatalogTeamCatalogTeamsPostData,
   CreateCatalogTeamCatalogTeamsPostErrors,
   CreateCatalogTeamCatalogTeamsPostResponses,
@@ -85,6 +88,9 @@ import type {
   DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteData,
   DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteErrors,
   DeleteCourtTournamentsTournamentIdCourtsCourtIdDeleteResponses,
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteData,
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors,
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses,
   DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteData,
   DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteErrors,
   DeleteMatchTournamentsTournamentIdMatchesMatchIdDeleteResponses,
@@ -143,6 +149,8 @@ import type {
   GetLeaderboardLeaderboardGetResponses,
   GetLeaderboardTournamentsLeaderboardTournamentsGetData,
   GetLeaderboardTournamentsLeaderboardTournamentsGetResponses,
+  GetLiveMatchesLiveGetData,
+  GetLiveMatchesLiveGetResponses,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetData,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetErrors,
   GetMatchesToScheduleTournamentsTournamentIdStageItemsStageItemIdUpcomingMatchesGetResponses,
@@ -160,6 +168,9 @@ import type {
   GetMeUsersUserIdGetData,
   GetMeUsersUserIdGetErrors,
   GetMeUsersUserIdGetResponses,
+  GetMvpTournamentsTournamentIdMvpGetData,
+  GetMvpTournamentsTournamentIdMvpGetErrors,
+  GetMvpTournamentsTournamentIdMvpGetResponses,
   GetMyHaxballHaxballMeGetData,
   GetMyHaxballHaxballMeGetResponses,
   GetNextStageRankingsTournamentsTournamentIdNextStageRankingsGetData,
@@ -168,6 +179,9 @@ import type {
   GetOverviewTournamentsTournamentIdOverviewGetData,
   GetOverviewTournamentsTournamentIdOverviewGetErrors,
   GetOverviewTournamentsTournamentIdOverviewGetResponses,
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetData,
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors,
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses,
   GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetData,
   GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetErrors,
   GetPlayerProfileTournamentsTournamentIdPlayersPlayerIdProfileGetResponses,
@@ -179,6 +193,9 @@ import type {
   GetPlayersTournamentsTournamentIdPlayersGetResponses,
   GetPremieresPremieresGetData,
   GetPremieresPremieresGetResponses,
+  GetProdeTournamentsTournamentIdProdeGetData,
+  GetProdeTournamentsTournamentIdProdeGetErrors,
+  GetProdeTournamentsTournamentIdProdeGetResponses,
   GetPublicTournamentsPublicTournamentsGetData,
   GetPublicTournamentsPublicTournamentsGetResponses,
   GetRankingsTournamentsTournamentIdRankingsGetData,
@@ -187,6 +204,9 @@ import type {
   GetResultTournamentsTournamentIdResultGetData,
   GetResultTournamentsTournamentIdResultGetErrors,
   GetResultTournamentsTournamentIdResultGetResponses,
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetData,
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors,
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses,
   GetSignupsTournamentsTournamentIdSignupsGetData,
   GetSignupsTournamentsTournamentIdSignupsGetErrors,
   GetSignupsTournamentsTournamentIdSignupsGetResponses,
@@ -241,12 +261,18 @@ import type {
   ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostData,
   ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostErrors,
   ResetMatchTournamentsTournamentIdMatchesMatchIdResetPostResponses,
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutData,
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors,
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses,
   ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostData,
   ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostErrors,
   ScheduleMatchesTournamentsTournamentIdScheduleMatchesPostResponses,
   SearchProfilesHaxballProfilesGetData,
   SearchProfilesHaxballProfilesGetErrors,
   SearchProfilesHaxballProfilesGetResponses,
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutData,
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors,
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses,
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostData,
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostErrors,
   StartNextRoundTournamentsTournamentIdStageItemsStageItemIdStartNextRoundPostResponses,
@@ -259,6 +285,9 @@ import type {
   UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutData,
   UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutErrors,
   UpdateCourtByIdTournamentsTournamentIdCourtsCourtIdPutResponses,
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutData,
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors,
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses,
   UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutData,
   UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutErrors,
   UpdateMatchByIdTournamentsTournamentIdMatchesMatchIdPutResponses,
@@ -304,6 +333,12 @@ import type {
   UploadLogoTournamentsTournamentIdLogoPostData,
   UploadLogoTournamentsTournamentIdLogoPostErrors,
   UploadLogoTournamentsTournamentIdLogoPostResponses,
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostData,
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors,
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses,
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutData,
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors,
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses,
 } from './types.gen';
 
 export type Options<
@@ -774,6 +809,20 @@ export const getLeaderboardTournamentsLeaderboardTournamentsGet = <
   >({
     responseType: 'json',
     url: '/leaderboard/tournaments',
+    ...options,
+  });
+
+/**
+ * Get Live Matches
+ *
+ * Público: solo torneos con dashboard_public.
+ */
+export const getLiveMatchesLiveGet = <ThrowOnError extends boolean = false>(
+  options?: Options<GetLiveMatchesLiveGetData, ThrowOnError>,
+): RequestResult<GetLiveMatchesLiveGetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetLiveMatchesLiveGetResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/live',
     ...options,
   });
 
@@ -1407,6 +1456,8 @@ export const updateMatchByIdTournamentsTournamentIdMatchesMatchIdPut = <
 
 /**
  * Finish Match
+ *
+ * Lo usa el bot al terminar un partido: no pisa un resultado ya cargado.
  */
 export const finishMatchTournamentsTournamentIdMatchesMatchIdFinishPost = <
   ThrowOnError extends boolean = false,
@@ -1425,6 +1476,120 @@ export const finishMatchTournamentsTournamentIdMatchesMatchIdFinishPost = <
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/tournaments/{tournament_id}/matches/{match_id}/finish',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Delete Live State
+ *
+ * El partido se canceló.
+ */
+export const deleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDelete = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteData,
+    ThrowOnError
+  >,
+): RequestResult<
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses,
+  DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteResponses,
+    DeleteLiveStateTournamentsTournamentIdMatchesMatchIdLiveDeleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/live',
+    ...options,
+  });
+
+/**
+ * Update Live State
+ */
+export const updateLiveStateTournamentsTournamentIdMatchesMatchIdLivePut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutData, ThrowOnError>,
+): RequestResult<
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses,
+  UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutResponses,
+    UpdateLiveStateTournamentsTournamentIdMatchesMatchIdLivePutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/live',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Vote Mvp
+ */
+export const voteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutData, ThrowOnError>,
+): RequestResult<
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses,
+  VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutResponses,
+    VoteMvpTournamentsTournamentIdMatchesMatchIdMvpVotePutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/mvp_vote',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Vote Mvp From Room
+ *
+ * Voto escrito en el chat de la sala. Lo manda el bot con el `auth` de quien votó.
+ */
+export const voteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses,
+  VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostResponses,
+    VoteMvpFromRoomTournamentsTournamentIdMatchesMatchIdMvpVoteBotPostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/mvp_vote/bot',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1456,6 +1621,64 @@ export const getMatchPlayerStatsTournamentsTournamentIdMatchesMatchIdPlayerStats
   >({
     responseType: 'json',
     url: '/tournaments/{tournament_id}/matches/{match_id}/player_stats',
+    ...options,
+  });
+
+/**
+ * Save Prediction
+ */
+export const savePredictionTournamentsTournamentIdMatchesMatchIdPredictionPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutData,
+    ThrowOnError
+  >,
+): RequestResult<
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses,
+  SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutResponses,
+    SavePredictionTournamentsTournamentIdMatchesMatchIdPredictionPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/prediction',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Close Predictions
+ *
+ * Lo llama el bot cuando arranca el partido.
+ */
+export const closePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePost = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostData,
+    ThrowOnError
+  >,
+): RequestResult<
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses,
+  ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostResponses,
+    ClosePredictionsTournamentsTournamentIdMatchesMatchIdProdeClosePostErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/prode/close',
     ...options,
   });
 
@@ -1509,6 +1732,55 @@ export const resetMatchTournamentsTournamentIdMatchesMatchIdResetPost = <
     responseType: 'json',
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/tournaments/{tournament_id}/matches/{match_id}/reset',
+    ...options,
+  });
+
+/**
+ * Set Match Result
+ *
+ * Carga manual del organizador: también corrige un resultado ya cargado.
+ */
+export const setMatchResultTournamentsTournamentIdMatchesMatchIdResultPut = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutData, ThrowOnError>,
+): RequestResult<
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses,
+  SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutResponses,
+    SetMatchResultTournamentsTournamentIdMatchesMatchIdResultPutErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/matches/{match_id}/result',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get Mvp
+ */
+export const getMvpTournamentsTournamentIdMvpGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetMvpTournamentsTournamentIdMvpGetData, ThrowOnError>,
+): RequestResult<
+  GetMvpTournamentsTournamentIdMvpGetResponses,
+  GetMvpTournamentsTournamentIdMvpGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetMvpTournamentsTournamentIdMvpGetResponses,
+    GetMvpTournamentsTournamentIdMvpGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/mvp',
     ...options,
   });
 
@@ -1815,6 +2087,28 @@ export const createMultiplePlayersTournamentsTournamentIdPlayersMultiPost = <
   });
 
 /**
+ * Get Prode
+ *
+ * Partidos para pronosticar (con lo que puso quien consulta) y la tabla.
+ */
+export const getProdeTournamentsTournamentIdProdeGet = <ThrowOnError extends boolean = false>(
+  options: Options<GetProdeTournamentsTournamentIdProdeGetData, ThrowOnError>,
+): RequestResult<
+  GetProdeTournamentsTournamentIdProdeGetResponses,
+  GetProdeTournamentsTournamentIdProdeGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetProdeTournamentsTournamentIdProdeGetResponses,
+    GetProdeTournamentsTournamentIdProdeGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/tournaments/{tournament_id}/prode',
+    ...options,
+  });
+
+/**
  * Get Rankings
  */
 export const getRankingsTournamentsTournamentIdRankingsGet = <ThrowOnError extends boolean = false>(
@@ -2032,6 +2326,29 @@ export const scheduleMatchesTournamentsTournamentIdScheduleMatchesPost = <
   });
 
 /**
+ * Get Signup Settings
+ */
+export const getSignupSettingsTournamentsTournamentIdSignupSettingsGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetSignupSettingsTournamentsTournamentIdSignupSettingsGetData, ThrowOnError>,
+): RequestResult<
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses,
+  GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetSignupSettingsTournamentsTournamentIdSignupSettingsGetResponses,
+    GetSignupSettingsTournamentsTournamentIdSignupSettingsGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/signup_settings',
+    ...options,
+  });
+
+/**
  * Update Signup Settings
  *
  * Cupo, cierre y anuncio.
@@ -2086,7 +2403,7 @@ export const getSignupsTournamentsTournamentIdSignupsGet = <ThrowOnError extends
 /**
  * Create Signup
  *
- * Anotarse con la cuenta propia.
+ * Anotarse con la cuenta propia. Con el cupo lleno se entra en lista de espera.
  */
 export const createSignupTournamentsTournamentIdSignupsPost = <
   ThrowOnError extends boolean = false,
@@ -2134,9 +2451,32 @@ export const deleteOwnSignupTournamentsTournamentIdSignupsMeDelete = <
   });
 
 /**
+ * Get Own Signup
+ */
+export const getOwnSignupTournamentsTournamentIdSignupsMeGet = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<GetOwnSignupTournamentsTournamentIdSignupsMeGetData, ThrowOnError>,
+): RequestResult<
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses,
+  GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    GetOwnSignupTournamentsTournamentIdSignupsMeGetResponses,
+    GetOwnSignupTournamentsTournamentIdSignupsMeGetErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/tournaments/{tournament_id}/signups/me',
+    ...options,
+  });
+
+/**
  * Update Signup
  *
- * El admin confirma o rechaza.
+ * El admin confirma, rechaza o pasa a espera. Confirmar suma al jugador al torneo.
  */
 export const updateSignupTournamentsTournamentIdSignupsSignupIdPut = <
   ThrowOnError extends boolean = false,

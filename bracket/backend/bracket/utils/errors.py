@@ -22,6 +22,8 @@ class UniqueIndex(EnumAutoStr):
     stage_item_inputs_stage_item_id_winner_from_stage_item_id_w_key = auto()
     catalog_teams_club_id_name_key = auto()
     tournament_signups_tournament_id_profile_id_key = auto()
+    prode_predictions_match_id_user_id_key = auto()
+    mvp_votes_match_id_voter_key_key = auto()
 
 
 class ForeignKey(EnumAutoStr):
@@ -37,6 +39,8 @@ class ForeignKey(EnumAutoStr):
 
 
 unique_index_violation_error_lookup = {
+    UniqueIndex.prode_predictions_match_id_user_id_key: "You already predicted this match",
+    UniqueIndex.mvp_votes_match_id_voter_key_key: "You already voted in this match",
     UniqueIndex.catalog_teams_club_id_name_key: "This team is already in the catalog",
     UniqueIndex.tournament_signups_tournament_id_profile_id_key: "You are already signed up",
     UniqueIndex.haxball_link_codes_code_hash_key: (

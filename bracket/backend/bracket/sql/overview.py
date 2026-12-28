@@ -24,9 +24,9 @@ _HAS_PLAYED_MATCHES = """
 """
 
 
-async def _get_featured_tournament(condition: str, order_by: str) -> Premiere | None:
-    """Primer torneo público y abierto que cumple `condition` (SQL fijo, nunca del usuario)."""
-    result = await database.fetch_one(
+async def _get_public_tournaments(condition: str, order_by: str, limit: int) -> list[Premiere]:
+    """Torneos públicos y abiertos que cumplen `condition` (SQL fijo, nunca del usuario)."""
+    rows = await database.fetch_all(
         query=f"""
             SELECT
                 t.id AS tournament_id,
@@ -51,10 +51,15 @@ async def _get_featured_tournament(condition: str, order_by: str) -> Premiere | 
             AND t.status = 'OPEN'
             AND {condition}
             ORDER BY {order_by}
-            LIMIT 1
+            LIMIT {int(limit)}
         """
     )
-    return None if result is None else Premiere.model_validate(dict(result._mapping))
+    return [Premiere.model_validate(dict(row._mapping)) for row in rows]
+
+
+async def _get_featured_tournament(condition: str, order_by: str) -> Premiere | None:
+    found = await _get_public_tournaments(condition, order_by, 1)
+    return found[0] if found else None
 
 
 async def sql_get_current_tournament() -> Premiere | None:
@@ -64,10 +69,15 @@ async def sql_get_current_tournament() -> Premiere | None:
     )
 
 
+_IS_UPCOMING = f"t.start_time > NOW() AND NOT {_HAS_PLAYED_MATCHES}"
+
+
 async def sql_get_next_premiere() -> Premiere | None:
-    return await _get_featured_tournament(
-        f"t.start_time > NOW() AND NOT {_HAS_PLAYED_MATCHES}", "t.start_time, t.id"
-    )
+    return await _get_featured_tournament(_IS_UPCOMING, "t.start_time, t.id")
+
+
+async def sql_get_premieres() -> list[Premiere]:
+    return await _get_public_tournaments(_IS_UPCOMING, "t.start_time, t.id", 20)
 
 
 async def _get_matches(

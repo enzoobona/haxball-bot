@@ -157,28 +157,29 @@ function Schedule({
   matchesLookup: any;
 }) {
   const matches: any[] = Object.values(matchesLookup);
+  // Van todos, también los que no tienen hora (por ejemplo, las rondas finales de una llave).
   const sortedMatches = matches
-    .filter((m1: any) => m1.match.start_time != null)
     .sort((m1: any, m2: any) => (m1.match.court?.name > m2.match.court?.name ? 1 : -1))
-    .sort((m1: any, m2: any) => (m1.match.start_time > m2.match.start_time ? 1 : -1));
+    .sort((m1: any, m2: any) =>
+      (m1.match.start_time ?? '9999') > (m2.match.start_time ?? '9999') ? 1 : -1,
+    );
 
   const rows: React.JSX.Element[] = [];
 
   for (let c = 0; c < sortedMatches.length; c += 1) {
     const data = sortedMatches[c];
 
-    if (c < 1 || sortedMatches[c - 1].match.start_time) {
-      const startTime = formatTime(data.match.start_time);
+    const label = (match: any) =>
+      match.start_time != null ? formatTime(match.start_time) : t('result_unscheduled');
 
-      if (c < 1 || startTime !== formatTime(sortedMatches[c - 1].match.start_time)) {
-        rows.push(
-          <Center mt="md" key={`time-${c}`}>
-            <Text size="xl" fw={800}>
-              {startTime}
-            </Text>
-          </Center>,
-        );
-      }
+    if (c < 1 || label(data.match) !== label(sortedMatches[c - 1].match)) {
+      rows.push(
+        <Center mt="md" key={`time-${c}`}>
+          <Text size="xl" fw={800}>
+            {label(data.match)}
+          </Text>
+        </Center>,
+      );
     }
 
     rows.push(
